@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Environment Editor</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<a href="editor.html">Editor</a>
+<a href="parktab.html">Park Tab</a>
+<br>
+<br>
+<h2>Environment Editor</h2>
+
+
+<ul>
+  <li><a href="#introduction">Introduction</a></li>
+  <li><a href="#mainbuttons">Main Buttons</a></li>
+  <li><a href="#generaltab">General Tab</a></li>
+  <li><a href="#skyboxtab">Skybox Tab</a></li>
+  <li><a href="#dynamicskytab">Dynamic Sky Tab</a></li>
+  <li><a href="#suntab">Sun Tab</a></li>
+  <li><a href="#moontab">Moon Tab</a></li>
+  <li><a href="#cloudsandwindtab">Clouds and Wind Tab</a></li>
+  <li><a href="#fxtab">FX Tab</a></li>
+  <li><a href="#backgroundtab">Background Tab</a></li>
+  <li><a href="#bgobjectstab">Bg. Objects Tab</a></li>
+  <li><a href="scriptstab.html">Scripts Tab</a></li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="introduction"></a>
+<h3>Introduction</h3>
+The environment editor is used to create custom environment files (.nl2env). It is recommended to store custom environment files inside the park's folder. Environments have the following features:
+
+<ul>
+  <li>Custom skyboxes or dynamic sky</li>
+  <li>Custom cloud textures or dynamic clouds</li>
+  <li>Generated background</li>
+  <li>Custom background objects</li>  
+  <li>Default weather settings</li>
+  <li>Fog effect</li>
+  <li>Sun and Moon</li>  
+  <li>Scripts</li>  
+</ul>
+
+<br>
+
+<hr>
+
+<a name="mainbuttons"></a>
+<h3>Main Buttons</h3>
+
+<h4>New...</h4>
+Select a file path and file name for a new NL2ENV file.
+
+<br>
+<br>
+
+<h4>Open...</h4>
+Open an existing NL2ENV file.
+
+<br>
+<br>
+
+<h4>Save</h4>
+Save the current setting to the NL2ENV selected by <b>New...</b> or <b>Open...</b>.
+
+<br>
+<br>
+
+<h4>Save As...</h4>
+Save the current setting to another NL2ENV file and will use this file path from now on for upcoming <b>Save</b> commands.
+
+<br>
+<br>
+
+<h4>Close</h4>
+Close the currently opened NL2ENV file.
+
+<br>
+<br>
+
+<hr>
+
+<a name="generaltab"></a>
+<h3>General Tab</h3>
+
+<ul>
+  <li><b>Path</b> - Displays the directory path of the current .nl2env file</li>
+  <li><b>Preview Image</b> - Select an image to appear as the icon in the Select Environment dialog.</li>
+  <li><b>Description</b> - Enter a short description for this environment.</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="skyboxtab"></a>
+<h3>Skybox Tab</h3>
+These settings will be ignored when the dynamic sky is enabled.
+
+<ul>
+  <li><b>Skybox East</b> - Select an image to display on the east side of the skybox.</li>
+  <li><b>Skybox West</b> - Select an image to display on the west side of the skybox.</li>
+  <li><b>Skybox Up</b> - Select an image to display on the top side of the skybox.</li>
+  <li><b>Skybox Down</b> - Select an image to display on the bottom of the skybox.</li>
+  <li><b>Skybox North</b> - Select an image to appear on the north side of the skybox.</li>
+  <li><b>Skybox South</b> - Select an image to appear on the south side of the skybox.</li>
+  <li><b>Render upper half only</b> - Omits the bottom half of the skybox for faster rendering.</li>
+  <li><b>Rotate Up/Down Images by 90&deg;</b> - Rotates the Up and Down images by 90 degrees, for skyboxes whose up and down images are oriented differently, e.g. older skyboxes.</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="dynamicskytab"></a>
+<h3>Dynamic Sky Tab</h3>
+<ul>
+  <li><b>Enable Dynamic Sky</b> - Enable a dynamic sky for this environment. Enabling this feature will disable all Skybox settings.</li>
+  <li><b>Latitude</b> - Set the sun's latitudinal position; -90 south to 90 north.</li>
+  <li><b>Longitude</b> - Set the sun's longitudinal position; -360 west to 360 east.</li>
+  <li><b>Start Date</b> - Set the sun's starting position based on month and day.</li>
+  <li><b>Start Time</b> - Set the sun's starting position based on hour and minute.</li>
+  <li><b>Render upper half only</b> - Omits occluded areas of the dynamic environment for faster rendering.</li>
+  <li><b>Overcast</b> - Set the amount of saturation in the sky color for a sunny or overcast impression.</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="suntab"></a>
+<h3>Sun Tab</h3>
+The sun settings are used for custom skyboxes. They will be ignored when dynamic sky is enabled.
+<ul>
+  <li><b>Render Sun and Flares</b> - Enable the sun object and lens fare effects for this environment.</li>
+  <li><b>Azimuth</b> - Set the direction of the sun.</li>
+  <li><b>Elevation</b> - Set the height of the sun from the horizon.</li>
+  <li><b>Diffuse Color</b> - Select the color of direct sun light.</li>
+  <li><b>Specular Color</b> - Select the color of reflected sun light.</li>
+  <li><b>Ambient Color</b> - Select the color of indirect sun light. Also affects shadow color and intensity.</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="moontab"></a>
+<h3>Moon Tab</h3>
+The moon settings are used for custom skyboxes. They will be ignored when dynamic sky is enabled.
+<ul>
+  <li><b>Enable Moon</b> - Enable the moon object for this environment.</li>
+  <li><b>Azimuth</b> - Set the direction of the moon.</li>
+  <li><b>Elevation</b> - Set the height of the moon from the horizon.</li>
+  <li><b>State</b> - Set the state of the moon's shadow eclipsing its surface.</li>
+  <li><b>Rotation</b> - Set the rotational angle of the moon.</li>
+  <li><b>Intensity</b> - Set the brightness of the moon.</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="cloudsandwindtab"></a>
+<h3>Clouds and Wind Tab</h3>
+<ul>
+  <li><b>Wind Azimuth</b> - Set the wind direction.</li>
+  <li><b>Wind Speed</b> - Set the speed of the wind in meters per second.</li>
+  <li><b>Dynamic Clouds</b> - Enable procedurally generated clouds to appear in the sky.</li>
+  <li><b>Coverage</b> - Set the size/density of the dynamic clouds.</li>
+  <li><b>Layer1 Texture</b> - Select an image to act as a high-altitude cloud texture*.</li>
+  <li><b>Layer1 Scale</b> - Set the scale of the high-altitude cloud texture*.</li>
+  <li><b>Layer1 Scroll</b> - Set the scroll rate of the high-altitude cloud texture*.</li>
+  <li><b>Layer2 Texture</b> - Select an image to act as a low-altitude cloud texture*.</li>
+  <li><b>Layer2 Scale</b> - Set the scale of the low-altitude cloud texture*.</li>
+  <li><b>Layer2 Scroll</b> - Set the scroll rate of the low-altitude cloud texture*.</li>
+</ul>
+* Will be ignored when <b>Dynamic Clouds</b> is enabled.
+<br>
+<br>
+
+<hr>
+
+<a name="fxtab"></a>
+<h3>FX Tab</h3>
+<ul>
+  <li><b>Fog Density</b> - Set the fog thickness. Higher values will result in thicker fog.</li>
+  <li><b>Fog Color</b> - Select the color of the fog*.</li>
+  <li><b>Rain Intensity</b> - Set the severity of the rainfall.</li>
+  <li><b>Snow Intensity</b> - Set the severity of the snowfall.</li>
+  <li><b>Thunder Intensity</b> - Set the frequency of lightning and thunder.</li>
+</ul>
+* Will be ignored when <b>Dynamic Sky</b> is enabled.
+<br>
+<br>
+
+<hr>
+
+<a name="backgroundtab"></a>
+<h3>Background Tab</h3>
+<h4>Generated Background</h4>
+Enable a background terrain to appear in the distance beyond the work area.
+<ul>
+  <li><b>Min. Height</b> - Set the minimum height of the background terrain.</li>
+  <li><b>Max. Height</b> - Set the maximum height of the background terrain.</li>
+  <li><b>Perlin Size</b> - Set the intensity of the Perlin noise function.</li>
+  <li><b>Persistence</b> - Set the falloff parameter of the Perlin noise function. Lower values result in smoother terrain.</li>
+  <li><b>Perlin Offset X</b> - Set the X offset value for the Perlin noise function.</li>
+  <li><b>Perlin Offset Z</b> - Set the Z offset value for the Perlin noise function.</li>
+  <li><b>Inner Fade Slope</b> - Adjust the far depth profile of the terrain.</li>
+  <li><b>Outer Fade Slope</b> - Adjust the near depth profile of the terrain.</li>
+  <li><b>Fade Function</b> - Displays the depth profile of the terrain based on the Inner and Outer Fade parameters.</li>
+  <li><b>Layers</b> - Add or remove texture layers to the background terrain.</li>
+</ul>
+
+<h4>Background Object Layer Dialog</h4>
+<ul>
+  <li><b>Coverage</b> - Adjust the opacity of this texture layer on overlapping layers.</li>
+  <li><b>Texture</b> - Select an image file to act as a texture for this layer.</li>
+  <li><b>Plant Mask</b> - Select a black and white mask to determine where trees exist in the background terrain.</li>
+  <li><b>Repeats</b> - Set the effective size of this texture layers.</li>
+  <li><b>Min. Height</b> - Set the minimum terrain height this texture layer will appear.</li>
+  <li><b>Max. Height</b> - Set the maximum terrain height this texture layer will appear.</li>
+  <li><b>Min. Slope</b> - Set the minimum terrain slope on which this texture will appear.</li>
+  <li><b>Max. Slope</b> - Set the maximum terrain slope on which this texture will appear.</li>
+  <li><b>Noise</b> - Adjust the amount of random variation in this texture layer.</li>
+  <li><b>Noise Detail</b> - Adjust the feature size of the noise effect for this layer.</li>
+</ul>
+
+<h4>Rivers</h4>
+<ul>
+  <li><b>Rivers 1, 2, 3</b> - Enable a river to appear in the background terrain.</li>
+  <li><b>Start Azimuth</b> - Set the starting direction of the river.</li>
+  <li><b>End Azimuth</b> - Set the ending direction of the river.</li>
+  <li><b>Start Width</b> - Set the starting width of the river.</li>
+  <li><b>End Width</b> - Set the ending width of the river.</li>
+  <li><b>Shore Slope</b> - Set the steepness of the river shore line.</li>
+  <li><b>Update Preview</b> - Preview the effect of the selected parameters.</li> 
+</ul>
+
+<br>
+
+<hr>
+
+<a name="bgobjectstab"></a>
+<h3>Bg. Objects Tab</h3>
+
+<h4>Background Scene Objects</h4>
+Add or remove individual objects to the background scene.
+<ul>
+  <li><b>Azimuth</b> - Set the direction within the background panorama that the selected object will appear.</li>
+  <li><b>Distance</b> - Set the distance that the selected object will appear on the background terrain from the center of the work area. Note: Selecting low values placing the background object within the work area can result in undesirable effects due to rendering priority.</li>
+  <li><b>Height at Bg.-Terrain</b> - Snap the object elevation to the terrain height.</li>
+  <li><b>Height</b> - Set the elevation of the object. Disabled if "Height at Bg.-Terrain" is enabled.</li>
+  <li><b>Rotation</b> - Set the rotation angle the object is pointing.</li>
+</ul>
+<br>
+<h4>Generated Background Plants</h4>
+<ul>
+  <li><b>Plant 1,2,3</b> - Select an existing background plant file.</li>
+  <li><b>Slider</b> - Adjust the amount of this background plant that will appear on the tree mask.</li>
+</ul>
+
+<br>
+<br>
+
+</body>
+</html>

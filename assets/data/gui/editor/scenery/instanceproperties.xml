@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Scene Object Instance Properties" contentx="1736" contenty="495" contentwidth="368" contentheight="539" closeable="true" resizable="false" moveable="true" border="true" alwaysactive="true" shadow="true" centered="false">
+      <views>
+        <view type="scrollview" x="0" y="0" w="368" h="539" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <view type="view" preferredwidth="100" preferredheight="800" x="0" y="0" w="352" h="800">
+            <view type="buttonview" x="317" y="10" w="30" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="5" stickytopborder="0" stickybottomborder="0">
+              <customfocusorderpos x="10" y="0"/>
+              <title>...</title>
+              <event baseid="browsescopath.button"/>
+            </view>
+            <view type="textfieldview" readonly="true" border="true" alignright="false" x="9" y="11" w="303" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="9" stickyrightborder="40" stickytopborder="0" stickybottomborder="0">
+              <enabled>false</enabled>
+              <tooltip>The file path of the scene object</tooltip>
+              <customfocusorderpos x="9" y="0"/>
+              <event baseid="objectpath.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="69" y="47" w="214" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="69" stickyrightborder="69" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The name is typically used by scripts</tooltip>
+              <customfocusorderpos x="20" y="0"/>
+              <event baseid="entityname.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="21" y="49" w="37" h="13">
+              <title>Name:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="29" y="82" w="45" h="13">
+              <title>Position</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="149" y="82" w="31" h="13">
+              <title>Scale</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="269" y="82" w="46" h="13">
+              <title>Rotation</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="29" y="98" w="64">
+              <tooltip>The position on the x-axis</tooltip>
+              <customfocusorderpos x="0" y="1"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="posx.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="149" y="98" w="64">
+              <tooltip>The scale along the x-axis</tooltip>
+              <customfocusorderpos x="0" y="2"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="scalex.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="269" y="98" w="64">
+              <tooltip>The rotation around the x-axis</tooltip>
+              <customfocusorderpos x="0" y="3"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="rotx.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="13" y="103" w="7" h="13">
+              <title>X</title>
+              <event baseid="posx.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="100" y="103" w="22" h="13">
+              <title>Unit</title>
+              <event baseid="posxunit.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="133" y="103" w="7" h="13">
+              <title>X</title>
+              <event baseid="scalex.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="253" y="103" w="7" h="13">
+              <title>X</title>
+              <event baseid="rotx.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="340" y="103" w="6" h="13">
+              <title>°</title>
+              <event baseid="rotxunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="29" y="123" w="64">
+              <tooltip>The position on the y-axis</tooltip>
+              <customfocusorderpos x="1" y="1"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="posy.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="149" y="123" w="64">
+              <tooltip>The scale along the y-axis</tooltip>
+              <customfocusorderpos x="1" y="2"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="scaley.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="269" y="123" w="64">
+              <tooltip>The rotation around the y-axis</tooltip>
+              <customfocusorderpos x="1" y="3"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="roty.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="13" y="129" w="7" h="13">
+              <title>Y</title>
+              <event baseid="posy.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="100" y="129" w="22" h="13">
+              <title>Unit</title>
+              <event baseid="posyunit.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="133" y="129" w="7" h="13">
+              <title>Y</title>
+              <event baseid="scaley.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="253" y="129" w="7" h="13">
+              <title>Y</title>
+              <event baseid="roty.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="340" y="129" w="6" h="13">
+              <title>°</title>
+              <event baseid="rotyunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="29" y="149" w="64">
+              <tooltip>The position on the z-axis</tooltip>
+              <customfocusorderpos x="2" y="1"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="posz.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="149" y="149" w="64">
+              <tooltip>The scale along the z-axis</tooltip>
+              <customfocusorderpos x="2" y="2"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="scalez.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="269" y="149" w="64">
+              <tooltip>The rotation around the z-axis</tooltip>
+              <customfocusorderpos x="2" y="3"/>
+              <stringvalue>0</stringvalue>
+              <event baseid="rotz.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="11" y="153" w="9" h="13">
+              <title>Z</title>
+              <event baseid="posz.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="100" y="153" w="22" h="13">
+              <title>Unit</title>
+              <event baseid="poszunit.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="131" y="153" w="9" h="13">
+              <title>Z</title>
+              <event baseid="scalez.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="251" y="153" w="9" h="13">
+              <title>Z</title>
+              <event baseid="rotz.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="340" y="153" w="6" h="13">
+              <title>°</title>
+              <event baseid="rotzunit.label"/>
+            </view>
+            <view type="checkboxview" x="150" y="180" w="66">
+              <tooltip>Scales in all dimensions equally</tooltip>
+              <title>Uniform</title>
+              <event baseid="uniformscale.checkbox"/>
+            </view>
+            <view type="checkboxview" x="20" y="206" w="302">
+              <tooltip>Disallow moving or rotating the object inside the editor</tooltip>
+              <title>Lock (No Pos/Rot changes using mouse possible)</title>
+              <event baseid="lockinstance.checkbox"/>
+            </view>
+            <view type="checkboxview" x="20" y="227" w="110">
+              <title>Lock On Terrain</title>
+              <event baseid="lockonterrain.checkbox"/>
+            </view>
+            <view type="checkboxview" x="20" y="247" w="97">
+              <tooltip>Makes the object invisible in editor. It can be made visible again by the scenery overview panel.</tooltip>
+              <title>Hide in Editor</title>
+              <event baseid="hide.checkbox"/>
+            </view>
+            <view type="checkboxview" x="20" y="268" w="212">
+              <tooltip>Will render the object as if it is completely hidden from the sun (completely in shades, no ambient light)</tooltip>
+              <title>Dim object as if it was in a tunnel</title>
+              <event baseid="dimtunnel.checkbox"/>
+            </view>
+            <event baseid="base.view"/>
+          </view>
+          <event baseid="scroll"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

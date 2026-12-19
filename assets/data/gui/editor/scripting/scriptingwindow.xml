@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Scripting" contentx="622" contenty="298" contentwidth="148" contentheight="279" closeable="false" resizable="false" moveable="false" border="false" basewindow="true" alphachannel="false" fading="false" alwaysactive="true" shadow="false" centered="false">
+      <views>
+        <view type="scrollview" x="0" y="0" w="148" h="279" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <view type="view" preferredheight="140" x="0" y="0" w="148" h="279" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="buttonview" x="10" y="10" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Open the dialog for creating NL2Script description files</tooltip>
+              <title>NL2Script Descript.</title>
+              <event baseid="edit.scripting.nl2scripteditor"/>
+            </view>
+            <view type="buttonview" x="10" y="40" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Open the File Browser to select and execute an existing plugin script</tooltip>
+              <title>Execute Plugin...</title>
+              <event baseid="edit.scripting.executeplugin"/>
+            </view>
+            <view type="buttonview" x="10" y="70" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Decodes average colors for each frame of a video file and generates a script that controls a light source dynamically</tooltip>
+              <title>Video Colors Decode</title>
+              <event baseid="edit.scripting.videocolorsdecode"/>
+            </view>
+            <view type="buttonview" x="10" y="100" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Generates Scripting API stub files</tooltip>
+              <title>Generate API Stubs</title>
+              <event baseid="edit.scripting.generateapistubs"/>
+            </view>
+          </view>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

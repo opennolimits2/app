@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Editor Tab" contentx="561" contenty="549" contentwidth="798" contentheight="57" closeable="false" resizable="false" moveable="false" border="false" basewindow="true" alphachannel="false" fading="false" alwaysactive="true" shadow="false" centered="false">
+      <views>
+        <view type="menubarview" x="0" y="0" w="798" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <event baseid="menu.menubar"/>
+        </view>
+        <view type="tabview" taboffsetx="5" x="-2" y="24" w="802" h="43" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="-2" stickyrightborder="-2" stickytopborder="24" stickybottomborder="-10">
+          <view type="view" x="0" y="0">
+            <title>Park</title>
+            <event baseid="park.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Coaster</title>
+            <event baseid="coaster.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Track</title>
+            <event baseid="track.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Element</title>
+            <event baseid="element.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Supports</title>
+            <event baseid="supports.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Terrain</title>
+            <event baseid="terrain.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Scenery</title>
+            <event baseid="scenery.tab"/>
+          </view>
+          <view type="view" x="0" y="0" w="798" h="7" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <title>Paths</title>
+            <event baseid="paths.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Scripting</title>
+            <event baseid="scripting.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Import / Export</title>
+            <event baseid="importexport.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Develop</title>
+            <event baseid="develop.tab"/>
+          </view>
+          <view type="view" x="0" y="0">
+            <visible>false</visible>
+            <title>Experimental</title>
+            <event baseid="experimental.tab"/>
+          </view>
+          <event baseid="edit.tab.tabview"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

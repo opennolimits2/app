@@ -1,0 +1,161 @@
+package nlvm.util;
+
+/**
+ * A simple class for quering the current date and time
+ * @since 2.6.8.2
+ */
+public final class Date {
+  
+  private long m_nTime; // unix time * 1000
+  private long m_nFields; // encoded fields
+  
+  /**
+   * Constructs an object with the current date and time
+   */
+  public Date()
+  {
+    long nTime = internGetCurrentUnixTime();
+    m_nFields = internConvertUnixTimeToFields(nTime);
+    m_nTime = nTime * 1000;  // milliseconds resolution
+  }
+
+  /**
+   * Returns a year value subtracted by 1900.
+   * @return the year represented by this date, minus 1900.
+   */
+  public int getYear() { return (int)(m_nFields >>> 29); }  
+  
+  /**
+   * Returns a month value between 0..11
+   */
+  public int getMonth() { return ((int)m_nFields >>> 25) & 15; }
+  
+  /**
+   * Returns the day of month of this date, a value between 1..31
+   */  
+  public int getDate() { return ((int)m_nFields >>> 20) & 31; }
+  
+  /**
+   * Returns the day of the week of this date, a value between 0..6
+   * @return 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
+   */  
+  public int getDay() { return ((int)m_nFields >>> 17) & 7; }  
+  
+  /**
+   * Returns the hour of this date, a value between 0..23
+   */
+  public int getHours() { return ((int)m_nFields >>> 12) & 31; }
+  
+  /**
+   * Returns the minutes of this date, a value between 0..59
+   */
+  public int getMinutes() { return ((int)m_nFields >>> 6) & 63; }
+  
+  /**
+   * Returns the seconds of this date, a value between 0..59
+   */
+  public int getSeconds() { return (int)m_nFields & 63; }
+  
+  /**
+   * Returns the number of milliseconds since start of Unix time.
+   * The internal resolution might be only seconds.
+   * @return number of milliseconds since January 1, 1970, 00:00:00 GMT (start of Unix time),
+   */
+  public long getTime()
+  {
+    return m_nTime;
+  }
+
+  public bool equals(Object obj)
+  {
+    if (!(obj instanceof Date))
+    {
+      return false;
+    }
+   
+    return ((Date)obj).m_nTime == m_nTime; 
+  }  
+  
+  public int hashCode()
+  {
+    return (int)(m_nTime ^ (m_nTime >>> 32));
+  }
+  
+  public String toString()
+  {
+    String dow = null;
+    String mon = null;
+    
+    switch (getDay())
+    {
+    case 0: dow = "Sun"; break;
+    case 1: dow = "Mon"; break;
+    case 2: dow = "Tue"; break;
+    case 3: dow = "Wed"; break;
+    case 4: dow = "Thu"; break;
+    case 5: dow = "Fri"; break;
+    case 6: dow = "Sat"; break;
+    }
+    
+    switch (getMonth())
+    {
+    case 0: mon = "Jan"; break;
+    case 1: mon = "Feb"; break;
+    case 2: mon = "Mar"; break;
+    case 3: mon = "Apr"; break;
+    case 4: mon = "May"; break;
+    case 5: mon = "Jun"; break;
+    case 6: mon = "Jul"; break;
+    case 7: mon = "Aug"; break;
+    case 8: mon = "Sep"; break;
+    case 9: mon = "Oct"; break;
+    case 10: mon = "Nov"; break;
+    case 11: mon = "Dec"; break;
+    }    
+    
+    String ret = dow + ' ' + mon + ' ';
+    
+    int dom = getDate();
+    if (dom < 10)
+    {
+      ret = ret + '0';
+    }
+    ret = ret + dom;
+  
+    ret = ret + ' ';
+    
+    int hours = getHours();
+    if (hours < 10)
+    {
+      ret = ret + '0';
+    }
+    ret = ret + hours;
+    
+    ret = ret + ':';
+    
+    int mins = getMinutes();
+    if (mins < 10)
+    {
+      ret = ret + '0';
+    }
+    ret = ret + mins;
+    
+    ret = ret + ':';
+    
+    int secs = getSeconds();
+    if (secs < 10)
+    {
+      ret = ret + '0';
+    }
+    ret = ret + secs;
+    
+    ret = ret + ' ';    
+    
+    ret = ret + (getYear() + 1900);
+    
+    return ret;
+  }
+  
+  private static native long internGetCurrentUnixTime();
+  private static native long internConvertUnixTimeToFields(long nTime);
+}

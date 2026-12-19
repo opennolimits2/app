@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Import / Export" contentx="1846" contenty="545" contentwidth="148" contentheight="499" closeable="false" resizable="false" moveable="false" border="false" basewindow="true" alphachannel="false" fading="false" alwaysactive="true" shadow="false" centered="false">
+      <views>
+        <view type="scrollview" x="0" y="0" w="148" h="499" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <view type="view" preferredheight="432" x="0" y="0" w="148" h="499" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="buttonview" x="10" y="10" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Import a track from a series of points stored in a TEXT/CSV file</tooltip>
+              <title>Import Track</title>
+              <event baseid="edit.importexport.importtrack"/>
+            </view>
+            <view type="buttonview" x="10" y="40" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Export the current track to a series of points stored in a TEXT/CSV file</tooltip>
+              <title>Export Track</title>
+              <event baseid="edit.importexport.exporttrack"/>
+            </view>
+            <view type="buttonview" x="10" y="70" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Export a table of the speeds along the current track</tooltip>
+              <title>Export Track Speeds</title>
+              <event baseid="edit.importexport.exporttrackspeeds"/>
+            </view>
+            <view type="buttonview" x="10" y="100" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Export a table of the sections of the current track</tooltip>
+              <title>Export Track Sections</title>
+              <event baseid="edit.importexport.exporttracksections"/>
+            </view>
+            <view type="buttonview" x="10" y="145" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Import supports from an XML file and add to the current coaster</tooltip>
+              <title>Import Supports</title>
+              <event baseid="edit.importexport.importsupports"/>
+            </view>
+            <view type="buttonview" x="10" y="175" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Export the supports of the current coaster to an XML file</tooltip>
+              <title>Export Supports</title>
+              <event baseid="edit.importexport.exportsupports"/>
+            </view>
+            <view type="buttonview" x="10" y="220" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Imports the terrain from NL2 custom xml format, exported with &apos;Export Terrain&apos;</tooltip>
+              <title>Import Terrain</title>
+              <event baseid="edit.importexport.importterrain"/>
+            </view>
+            <view type="buttonview" x="10" y="250" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Exports the terrain (different formats available)</tooltip>
+              <title>Export Terrain</title>
+              <event baseid="edit.importexport.exportterrain"/>
+            </view>
+            <view type="buttonview" x="10" y="280" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Sets the terrain height by sampling height from a selected scenery object</tooltip>
+              <title>Terrain from Scenery</title>
+              <event baseid="edit.importexport.terrainfromscenery"/>
+            </view>
+            <view type="buttonview" x="10" y="310" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Exports the selected terrain layer as an NL2MAT material that is mapped like the layer</tooltip>
+              <title>Export Terrain Layer</title>
+              <event baseid="edit.importexport.exportterrainlayer"/>
+            </view>
+            <view type="buttonview" x="10" y="370" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Import scenery from definitions stored in an XML data file</tooltip>
+              <title>Import Scenery</title>
+              <event baseid="edit.importexport.importscenery"/>
+            </view>
+            <view type="buttonview" x="10" y="400" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Export scenery definitions to an XML data file</tooltip>
+              <title>Export Scenery</title>
+              <event baseid="edit.importexport.exportscenery"/>
+            </view>
+          </view>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

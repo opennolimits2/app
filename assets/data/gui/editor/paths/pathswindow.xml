@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Paths" contentx="1846" contenty="423" contentwidth="148" contentheight="684" closeable="false" resizable="false" moveable="false" border="false" basewindow="true" alphachannel="false" fading="false" alwaysactive="true" shadow="false" centered="false">
+      <views>
+        <view type="scrollview" processkeyboardscroll="false" x="0" y="0" w="148" h="684" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <view type="view" preferredheight="624" x="0" y="0" w="148" h="684" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="labelview" halign="left" valign="top" x="10" y="11" w="74" h="13">
+              <title>Path Material</title>
+            </view>
+            <view type="borderview" borderstyle="normal" x="7" y="27" w="135" h="200" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="7" stickyrightborder="6" stickytopborder="0" stickybottomborder="0">
+              <view type="scrollview" processkeyboardscroll="false" x="0" y="0" w="131" h="197" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="listview" wideselection="true" selectmode="single" eleminsettop="1" eleminsetbottom="1" eleminsetleft="1" eleminsetright="1" x="0" y="0" w="131" h="197" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                  <event baseid="edit.path.textures.list"/>
+                </view>
+              </view>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="10" y="239" w="59" h="13">
+              <title>Curb Style</title>
+            </view>
+            <view type="borderview" borderstyle="normal" x="7" y="255" w="135" h="115" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="7" stickyrightborder="6" stickytopborder="0" stickybottomborder="0">
+              <view type="scrollview" processkeyboardscroll="false" x="0" y="0" w="131" h="112" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="listview" wideselection="true" selectmode="single" eleminsettop="1" eleminsetbottom="1" eleminsetleft="1" eleminsetright="1" x="0" y="0" w="131" h="112">
+                  <event baseid="edit.path.curbstyle.list"/>
+                </view>
+              </view>
+            </view>
+            <view type="radiobuttongroupview" x="0" y="370" w="132" h="1000">
+              <view type="radiobuttonview" x="8" y="10" w="64" h="16">
+                <title>Straight</title>
+              </view>
+              <view type="radiobuttonview" x="8" y="30" w="52" h="16">
+                <title>Curve</title>
+              </view>
+              <event baseid="edit.path.curvedmode.radiogroup"/>
+            </view>
+            <view type="radiobuttongroupview" x="75" y="370" w="1000" h="1000">
+              <view type="radiobuttonview" x="10" y="10" w="54" h="16">
+                <title>Round</title>
+              </view>
+              <view type="radiobuttonview" x="10" y="30" w="43" h="16">
+                <title>Rect</title>
+              </view>
+              <event baseid="edit.path.endmode.radiogroup"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="50" y="430" w="50">
+              <stringvalue>0</stringvalue>
+              <event baseid="edit.path.width.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="12" y="432" w="34" h="13">
+              <title>Width:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="105" y="432" w="22" h="13">
+              <title>Unit</title>
+              <event baseid="edit.path.width.label"/>
+            </view>
+            <view type="sliderview" intmode="true" rightrangevalue="4" x="10" y="453" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <event baseid="edit.path.width.slider"/>
+            </view>
+            <view type="checkboxview" nofocusonclick="true" x="13" y="486" w="100" stickyleft="true" stickyright="false" stickytop="false" stickybottom="false" stickyleftborder="13" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+              <tooltip>When activated, when adding a path, the underlaying terrain will automatically be adjusted.</tooltip>
+              <title>Adjust Terrain</title>
+              <event baseid="edit.path.adjustterrain.checkbox"/>
+            </view>
+            <view type="checkboxview" nofocusonclick="true" x="13" y="516" w="98" stickyleft="true" stickyright="false" stickytop="false" stickybottom="false" stickyleftborder="13" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+              <tooltip>When activated, the &apos;Change Path&apos; edit mode will apply the current setting&apos;s width to the clicked path</tooltip>
+              <title>Change Width</title>
+              <event baseid="edit.path.changewidth.checkbox"/>
+            </view>
+            <view type="horizontallineview" x="10" y="546" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0"/>
+            <view type="toolbuttonview" x="10" y="560" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <visible>false</visible>
+              <title>Select/Modify</title>
+              <event baseid="edit.mode.selectmodify"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="560" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <title>Add Path</title>
+              <event baseid="edit.mode.addpath"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="590" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <title>Bulldoze Path</title>
+              <event baseid="edit.mode.bulldoze"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="620" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <title>Change Path</title>
+              <event baseid="edit.mode.changepath"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="650" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <title>Sample Path</title>
+              <event baseid="edit.mode.samplepath"/>
+            </view>
+          </view>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

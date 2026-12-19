@@ -1,0 +1,343 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Scripting API - The Basics</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_scriptingapi.png" alt="Scripting API">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="scriptingapi.html">Scripting API Index</a>
+<br>
+<br>
+<h2>The Basics</h2>
+
+<ul>
+  <li><a href="#classfiles">Class Files</a></li>
+  <li><a href="#nl2script">NL2Script Description Files</a></li>
+  <li><a href="#classpath">Classpaths</a></li>
+  <li><a href="#packages">Packages</a></li>
+  <li><a href="#playmodeandeditormode">Play Mode and Editor Mode</a></li>
+  <li><a href="#helloworld">Hello World Examples</a></li>
+  <li><a href="#playmodesceneobject">Scripts Designed for Play Mode</a></li>  
+  <li><a href="#playmodesceneobject">Scripts Attached to NL2SCO files</a></li>
+  <li><a href="#playmodecoasters">Scripts Attached to Coasters</a></li>
+</ul>
+
+<br>
+<hr>
+
+<a name="classfiles"></a>
+<h3>Class Files</h3>
+A script is made up of at least one main text file with the .nlvm file extension. 
+'nlvm' stands for NoLimits Virtual Machine. The script can be split up into multiple files. Each file holds exactly one class. 
+A class is a specific type of programming module in object oriented programming languages. 
+Node that the explanation of object oriented programming concepts is beyound the scope of this
+document.
+Each class needs to have a name and the file name must be identical with the class name.
+The name needs to follow <a href="scriptinglanguage.html#identifiers">Identifier Restrictions</a>.
+It is recommended but not required to start the name of a class using an uppercase letter and use camelcases (simulate spaces using upper case characeters) within the name.
+The main class of a script contains the starting point code of a script, it can make use of other classes, either custom classes or internal classes as part of the API.
+<br>
+<br>
+Example:<br>
+<br>
+Class name: <tt>MySuperCoolClass</tt><br>
+File name: <tt>MySuperCoolClass.nlvm</tt><br>
+
+<br>
+<br>
+<hr>
+
+<a name="nl2script"></a>
+<h3>NL2Script Description Files</h3>
+
+Scripts can be assigned to custom scene objects inside the <a href="nl2scoeditor.html">NL2SCO Editor</a>, 
+or to coasters inside the coaster property dialog,
+or to custom environments inside the <a href="environmenteditor.html">Environment Editor</a>.
+There are two methods to assign a script, either directly by selecting the main .nlvm class file,
+or by selecting a script description file (.nl2script).
+It is recommended to create a script description file using the <a href="scriptdescriptioneditor.html">Script Description Editor</a> when the
+script should be reused in the future. For specialized or simple scripts, it is sufficent to directly select the .nlvm class file.
+Node that plugins for the editor require a script description file.
+
+<br>
+<br>
+<hr>
+
+<a name="classpath"></a>
+<h3>Classpaths</h3>
+The classpath is the uppermost folder of all class files used by the script. If left empty, the classpath will be assumed to be identical
+to the folder of the main class.
+
+<br>
+<br>
+<hr>
+
+<a name="packages"></a>
+<h3>Packages</h3>
+Class files can be organized into optional packages, which are identical to folders in the file hierarchy. Each package is represented by a folder and optional 
+class files inside. Also it is possible to have packages inside packages. The name of a package must follow <a href="scriptinglanguage.html#identifiers">Identifier Restrictions</a>.
+Files that are stored on top level are assumed to be in the root package. The root package has no name. Inside the class files, packages that are inside packages are separated by dots '.'. 
+<br>
+<br>
+Here is an example without packages:<br>
+<br>
+Classpath: '<tt>c:\my script files</tt>'<br>
+Main class: '<tt>MyCoolScript</tt>'<br> 
+File path of main class: '<tt>c:\my script files\MyCoolScript.nlvm</tt>'<br>
+
+<br>
+Here is an example with the main class inside a single package:<br>
+<br>
+Classpath: '<tt>c:\my script files</tt>'<br>
+Package: '<tt>mypackage</tt>'<br>
+Main class: '<tt>mypackage.MyCoolScript</tt>'<br>
+File path of main class: '<tt>c:\my script files\mypackage\MyCoolScript.nlvm</tt>'<br>
+
+<br>
+<br>
+<hr>
+
+<a name="playmodeandeditormode"></a>
+<h4>Play Mode and Editor Mode</h4>
+
+There a differences between scripts designed for Play Mode and Editor Mode. Editor Mode scripts can only be used as <a href="scriptingtab.html">editor plugins</a> and can only access the editor API.
+Play Mode scripts have access to the simulator API only.
+
+<br>
+<br>
+<hr>
+
+<a name="helloworld"></a>
+<h4>Hello World Examples</h4>
+
+File name: <tt>HelloWorldPlay.nlvm</tt><br>
+<center>
+<table border="1" cellspacing="0" cellpadding="5" background="../graphics/background3.png">
+<tr>
+<td>
+<tt>
+public class HelloWorldPlay extends com.nolimitscoaster.Script<br>
+{<br>
+&nbsp;&nbsp;public bool onInit()<br>
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Hello World");<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return false;<br>
+&nbsp;&nbsp;}<br>
+}<br>
+</tt>
+</td>
+</tr>
+</table>
+<i>Hello World in Play Mode (displays to the message window)</i>
+</center>
+
+<br>
+<br>
+
+File name: <tt>HelloWorldEditor.nlvm</tt><br>
+
+<center>
+<table border="1" cellspacing="0" cellpadding="5" background="../graphics/background3.png">
+<tr>
+<td>
+<tt>
+public class HelloWorldEditor<br> 
+{<br>
+&nbsp;&nbsp;public static void main()<br> 
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println("Hello World");<br>
+&nbsp;&nbsp;}<br>
+}<br>
+</tt>
+</td>
+</tr>
+</table>
+<i>Hello World in Editor Mode (displays to the message window)</i>
+</center>
+
+<br>
+<br>
+<hr>
+
+<a name="playmode"></a>
+<h3>Scripts Designed for Play Mode</h3>
+
+Most objects (e.g. scene object instances, coasters, track triggers) are called 'Entities' inside the Play Mode and they are identified using a so called Entity ID. 
+It is represented by a value of type <tt>int</tt>.
+Some entities can have child entities. 
+Even a script is an entity and has its own ID. 
+A script that is attached to a scene object, will be a child entity of the scene object instance.
+The scene object instance will be the parent entity of the script entity.
+The same applies to scripts attached to coasters. The script will be the child entity of the coaster entity, which represents the coaster in Play Mode.
+<br>
+<br>
+Scripts that are designed for Play Mode need to implement the following:<br>
+<br>
+The main class needs to inherit from the <a href="../api/com/nolimitscoaster/Script.html">com.nolimitscoaster.Script</a> class using the <tt>extends</tt> directive:<br>
+<br>
+<table border="1" cellspacing="0" cellpadding="5" background="../graphics/background3.png">
+<tr>
+<td>
+<tt>public class MyScript extends com.nolimitscoaster.Script<br>
+{<br>
+&nbsp;&nbsp;...<br>
+}<br>
+</tt>
+</td>
+</tr>
+</table>
+<br>
+We recommend to use an import directive to abbreviate full class names...<br>
+<br>
+<table border="1" cellspacing="0" cellpadding="5" background="../graphics/background3.png">
+<tr>
+<td>
+<tt>
+import com.nolimitscoaster.*;<br>
+<br>
+public class MyScript extends Script<br>
+{<br>
+&nbsp;&nbsp;...<br>
+}<br>
+</tt>
+</td>
+</tr>
+</table>
+<br>
+<br>
+
+
+
+There are three methods declared in the <a href="../api/com/nolimitscoaster/Script.html">com.nolimitscoaster.Script</a> class that can be overridden:<br>
+<br>
+The <tt>public bool onInit()</tt> method will be called at park loading time. The script can do initialization in here. The returned value will decide if the initialization was successful and if the script should continue to run (<i>true</i>) or if the script should exit (<i>false</i>) after initialization.<br>
+<br>
+The <tt>public void onNextFrame(float tick)</tt> method will be called for each frame that will be computed when the <i>onInit</i> method previously returned <i>true</i>. The <i>tick</i> parameter represents the simulation delta time (in seconds) since the last frame. It can be used for animations etc.<br>
+<br>
+The <tt>public void onDeinit()</tt> method will be called when the play mode ends. Typically the engine will automatically clean up all resources created by the script, so there is not much to do in here in the current version. Maybe in the future it might be used to close file handles etc.<br>
+<br>
+The <tt>sim</tt> field of the <a href="../api/com/nolimitscoaster/Script.html">com.nolimitscoaster.Script</a> class can be used to access the simulator API.
+<br>
+<br>
+Typically the script will want to get a reference to its parent entity (either scene object instance or coaster) inside the <i>onInit()</i> method,
+so that it can modify (e.g. animate) this object inside the <i>onNextFrame()</i> method later on.
+
+
+<br>
+<br>
+<hr>
+
+<a name="playmodesceneobject"></a>
+<h3>Scripts Attached to Scene Objects (NL2SCO Files) in Play Mode</h3>
+A short example of a script designed for scene objects:<br>
+<br>
+<center>
+<table border="1" cellspacing="0" cellpadding="5" background="../graphics/background3.png">
+<tr>
+<td>
+<tt>
+import com.nolimitscoaster.*;<br>
+<br>
+public class DemoScript extends Script<br>
+{<br>
+&nbsp;&nbsp;// Reference to the scene object instance<br>
+&nbsp;&nbsp;private SceneObject sco;<br>
+<br>
+&nbsp;&nbsp;// Variable to sum up the total simulation time<br>
+&nbsp;&nbsp;private float totalTime;<br>
+<br>
+&nbsp;&nbsp;public bool onInit()<br>
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// Get the entity ID of the scene object instance this script is attached to...<br>
+&nbsp;&nbsp;&nbsp;&nbsp;int parentID = getParentEntityId();<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// Get a reference to the scene object instance<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sco = sim.getSceneObjectForEntityId(parentID);<br>
+<br>    
+&nbsp;&nbsp;&nbsp;&nbsp;if (sco == null)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Something is wrong, most likely this script is not attached to a scene object<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return false;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+<br>    
+&nbsp;&nbsp;&nbsp;&nbsp;// Everything fine<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return true;<br>
+&nbsp;&nbsp;}<br>
+<br>  
+&nbsp;&nbsp;public void onNextFrame(float tick)<br>
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// Demonstrate some animation by rotating the object...<br>
+<br>    
+&nbsp;&nbsp;&nbsp;&nbsp;totalTime += tick;<br>
+<br>    
+&nbsp;&nbsp;&nbsp;&nbsp;sco.setRotation(0, totalTime, 0);<br>
+&nbsp;&nbsp;}<br>
+}<br>
+
+</tt>
+</td>
+</tr>
+</table>
+<i>This script will rotate the scene object instance with a constant speed</i>
+</center>
+
+<br>
+<br>
+<hr>
+
+<a name="playmodecoasters"></a>
+<h3>Scripts Attached to Coasters in Play Mode</h3>
+
+Scripts that are attached to coasters, will typically get a reference to the coaster inside the <i>onInit()</i> method...<br>
+<br>
+
+<center>
+<table border="1" cellspacing="0" cellpadding="5" background="../graphics/background3.png">
+<tr>
+<td>
+<tt>
+import com.nolimitscoaster.*;<br>
+<br>
+public class DemoScript extends Script<br>
+{<br>
+&nbsp;&nbsp;// Reference to the coaster<br>
+&nbsp;&nbsp;private Coaster coaster;<br>
+<br>
+&nbsp;&nbsp;public bool onInit()<br>
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// Get the entity ID of the coaster this script is attached to...<br>
+&nbsp;&nbsp;&nbsp;&nbsp;int parentID = getParentEntityId();<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// Get a reference to the scene object instance<br>
+&nbsp;&nbsp;&nbsp;&nbsp;coaster = sim.getCoasterForEntityId(parentID);<br>
+<br>    
+&nbsp;&nbsp;&nbsp;&nbsp;if (coaster == null)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Something is wrong, most likely this script is not attached to a coaster<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return false;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+<br>    
+&nbsp;&nbsp;&nbsp;&nbsp;// Everything fine<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return true;<br>
+&nbsp;&nbsp;}<br>
+<br>  
+&nbsp;&nbsp;public void onNextFrame(float tick)<br>
+&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;//...<br>
+&nbsp;&nbsp;}<br>
+}<br>
+
+</tt>
+</td>
+</tr>
+</table>
+</center>
+
+
+
+</body>
+</html>

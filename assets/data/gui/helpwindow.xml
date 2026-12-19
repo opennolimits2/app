@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Help" contentx="1554" contenty="492" contentwidth="732" contentheight="545" closeable="true" resizable="true" mincontentwidth="520" mincontentheight="100" moveable="true" border="true" shadow="true" centered="true">
+      <views>
+        <view type="buttonview" x="12" y="10" w="45">
+          <tooltip>Go back to previous page</tooltip>
+          <title>Back</title>
+          <event baseid="back.button"/>
+        </view>
+        <view type="buttonview" x="62" y="10" w="45">
+          <tooltip>Go forward to previous page</tooltip>
+          <title>Forward</title>
+          <event baseid="forward.button"/>
+        </view>
+        <view type="buttonview" x="112" y="10" w="45">
+          <tooltip>Go to the first page</tooltip>
+          <title>Home</title>
+          <event baseid="home.button"/>
+        </view>
+        <view type="buttonview" x="187" y="10" w="70">
+          <tooltip>Open the help files in an external browser</tooltip>
+          <title>Browser</title>
+          <event baseid="externalbrowser.button"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="false" x="572" y="11" w="150" stickyleft="false" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="11" stickybottomborder="0">
+          <event baseid="search.textfield"/>
+        </view>
+        <view type="borderview" borderstyle="normal" x="10" y="40" w="712" h="495" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="10" stickyrightborder="10" stickytopborder="40" stickybottomborder="10">
+          <view type="scrollview" x="0" y="0" w="708" h="492" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="htmlview" x="0" y="0" w="708" h="492">
+              <event baseid="help.html"/>
+            </view>
+          </view>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

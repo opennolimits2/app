@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Terrain" contentx="1846" contenty="433" contentwidth="148" contentheight="664" closeable="false" resizable="false" moveable="false" border="false" basewindow="true" alphachannel="false" fading="false" alwaysactive="true" shadow="false" centered="false">
+      <views>
+        <view type="scrollview" x="0" y="0" w="148" h="664" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <view type="view" preferredheight="569" x="0" y="0" w="148" h="664" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="buttonview" x="10" y="10" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="10" stickybottomborder="0">
+              <tooltip>Open the terrain settings window</tooltip>
+              <title>Terrain Settings...</title>
+              <event baseid="edit.terrain.settings"/>
+            </view>
+            <view type="buttonview" x="10" y="50" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="55" stickybottomborder="0">
+              <tooltip>Open the terrain generator window</tooltip>
+              <title>Terrain Generator...</title>
+              <event baseid="edit.terrain.generate"/>
+            </view>
+            <view type="buttonview" x="10" y="90" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="100" stickybottomborder="0">
+              <tooltip>Recompute the background textures to adapt to the terrain (will be made automatically at next park loading)</tooltip>
+              <title>Recompute Backgrnd</title>
+              <event baseid="edit.terrain.recomputebackground"/>
+            </view>
+            <view type="buttonview" x="10" y="120" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="130" stickybottomborder="0">
+              <tooltip>Select a rectangular area of terrain markers. Two terrain markers need to be selected.</tooltip>
+              <title>Select Rect</title>
+              <event baseid="edit.terrain.selectrectmarkers"/>
+            </view>
+            <view type="buttonview" x="10" y="150" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="160" stickybottomborder="0">
+              <tooltip>Deselect all terrain markers</tooltip>
+              <title>Deselect Markers</title>
+              <event baseid="edit.terrain.clearmarkers"/>
+            </view>
+            <view type="buttonview" x="10" y="180" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="190" stickybottomborder="0">
+              <tooltip>Smooth the whole terrain or the area selected by terrain markers</tooltip>
+              <title>Smooth Terrain</title>
+              <event baseid="edit.terrain.smooth"/>
+            </view>
+            <view type="buttonview" x="10" y="210" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Averages the terrain height of selected terrain markers</tooltip>
+              <title>Flatten Terrain</title>
+              <event baseid="edit.terrain.flatten.button"/>
+            </view>
+            <view type="buttonview" x="10" y="240" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="220" stickybottomborder="0">
+              <tooltip>Set the height of the whole terrain or the area of selected terrain markers to a specified height</tooltip>
+              <title>Set Height</title>
+              <event baseid="edit.terrain.setheight"/>
+            </view>
+            <view type="buttonview" x="10" y="270" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="250" stickybottomborder="0">
+              <tooltip>Compute the layer intensities based on autopaint properties for the whole terrain or the area of selected terrain markers</tooltip>
+              <title>Apply Autopaint</title>
+              <event baseid="edit.terrain.autopaint"/>
+            </view>
+            <view type="comboboxview" x="10" y="300" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="280" stickybottomborder="0" nofocusonclick="true">
+              <tooltip>Select the current terrain layer (for painting)</tooltip>
+              <event baseid="edit.terrain.currentlayer.combobox"/>
+            </view>
+            <view type="comboboxview" x="10" y="330" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="310" stickybottomborder="0" nofocusonclick="true">
+              <visible>false</visible>
+              <tooltip>Choose the influence area of the terrain cursor</tooltip>
+              <event baseid="edit.terrain.markerarea.combobox"/>
+            </view>
+            <view type="labelview" halign="center" valign="top" x="0" y="332" w="148" h="13" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+              <title>Brush Size</title>
+            </view>
+            <view type="sliderview" x="10" y="345" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the influence area size</tooltip>
+              <event baseid="edit.terrain.markerarea.slider"/>
+            </view>
+            <view type="labelview" halign="center" valign="top" x="0" y="377" w="148" h="13" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+              <title>Brush Intensity</title>
+            </view>
+            <view type="sliderview" x="10" y="390" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the paint intensity</tooltip>
+              <event baseid="edit.terrain.intensity.slider"/>
+            </view>
+            <view type="checkboxview" x="15" y="427" w="123" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="15" stickyrightborder="10" stickytopborder="372" stickybottomborder="0" nofocusonclick="true">
+              <tooltip>When enabled, painting the layer will directly set the intensity as specified. When disabled, the intensities will be increased</tooltip>
+              <title>Paint Absolute</title>
+              <event baseid="edit.terrain.paintabsolute.checkbox"/>
+            </view>
+            <view type="checkboxview" x="15" y="453" w="123" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="15" stickyrightborder="10" stickytopborder="422" stickybottomborder="0" nofocusonclick="true">
+              <tooltip>When enabled, the terrain will be automatically smoothened when modified</tooltip>
+              <title>Auto Smooth</title>
+              <event baseid="edit.terrain.autosmooth.checkbox"/>
+            </view>
+            <view type="checkboxview" x="15" y="476" w="123" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="15" stickyrightborder="10" stickytopborder="422" stickybottomborder="0" nofocusonclick="true">
+              <tooltip>When enabled, the terrain will be automatically painted by auto-paint layers when modified</tooltip>
+              <title>Auto Paint</title>
+              <event baseid="edit.terrain.autopaint.checkbox"/>
+            </view>
+            <view type="horizontallineview" x="6" y="501" w="136" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="6" stickyrightborder="6" stickytopborder="450" stickybottomborder="0"/>
+            <view type="toolbuttonview" x="10" y="517" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="470" stickybottomborder="0">
+              <tooltip>Edit mode for selecting terrain markers</tooltip>
+              <title>Set Markers</title>
+              <event baseid="edit.mode.setterrainmarkers"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="547" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="500" stickybottomborder="0">
+              <tooltip>Edit mode for changing the height of terrain markers and the terrain cursor</tooltip>
+              <title>Modify Height</title>
+              <event baseid="edit.mode.modifyterrainmarkers"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="577" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="530" stickybottomborder="0">
+              <tooltip>Edit mode for painting (setting the intensity) of terrain layers</tooltip>
+              <title>Paint Layer</title>
+              <event baseid="edit.mode.paintterrainlayer"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="607" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="530" stickybottomborder="0">
+              <tooltip>Edit mode for erasing (subtracting the intensity) of terrain layers</tooltip>
+              <title>Erase Layer</title>
+              <event baseid="edit.mode.eraseterrainlayer"/>
+            </view>
+          </view>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

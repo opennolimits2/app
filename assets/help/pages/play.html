@@ -1,0 +1,228 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Play Mode</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<br>
+<br>
+<h2>Play Mode</h2>
+Play Mode is where you can explore the currently open park.  Play Mode allows you to walk around, fly around, ride coasters, and interact with scripted objects/scenery.
+
+<ul>
+<li><a href="#general">General Controls</a></li>
+<li><a href="#views">Views</a></li>
+<li><a href="#simpanel">Simulation Panel</a></li>
+<li><a href="#debugpanel">Debug Panel</a></li>
+<li><a href="#ridecontrolpanel">Ride Control Panel</a></li>
+<li><a href="#ridelistpanel">Ride List Panel</a></li>
+<li><a href="#weatherpanel">Weather Panel</a></li>
+<li><a href="#viewpanel">View Panel</a></li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="general"></a>
+<h3>General Controls</h3>
+<ul>
+  <li><i>Escape</i> - Exit the Play Mode to the main menu</li>
+  <li><i>F1</i> - Help window</li>
+  <li><i>Right Mouse Button</i> - Toggle mouse cursor</li>
+  <li><i>K</i> - Take screenshot</li>
+  <li><i>O</i> - Start/Stop video export recording</li>
+  <li><i>L</i> - Take high resolution poster screenshot</li>
+  <li><i>J</i> - Take cube map screenshots</li>
+  <li><i>Key below Esc</i> - Show messages</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="views"></a>
+<h3>Views</h3>
+Play Mode contains multiple views to view/interact with the coasters and many keyboard controls. There are onride views and offride views. Press <i>E</i> (which stands for Enter/Exit) to toggle between onride and offride views.
+Pressing <i>Q</i> will toggle between all views of the current view category (onride or offride).
+
+<h4>Onride Views</h4>
+You can enter onride views from offride views by pressing <i>E</i>. Once in any onride view mode, you can toggle between all onride views by pressing <i>Q</i>.
+<ul>
+<li><b>Ride View</b><br>Ride View mode allows you to ride coasters in the loaded park. While riding the camera will stay in the current seat. You can move the mouse to look around. Other important controls in Ride View are</li>
+  <ul>
+    <li><i>T</i> - Change trains</li>
+    <li><i>C</i> - Change car on the current train</li>
+    <li><i>V</i> - Change seats on the current car</li>
+  </ul>
+<li><b>Fly-by View</b><br>Fly-by View rides along with the selected train and seat, however the camera is not locked to a particular seat. You can move the camera around using the same keys as Fly mode. The camera will move in relation to the selected seat allowing for some very creative angles to watch the trains run through the track.</li>
+<li><b>Pursuit View</b><br>Pursuit View rides along with the selected train and seat, similar to Fly-By View. You can move the camera around using the same keys as Fly mode. In contrast to Fly-By View, the camera will maintain its orientation while ignoring the car's rotation.</li>
+<li><b>Target View</b><br>Target View keeps the camera focused on a single seat while keeping the camera stationary. The camera will pivot to watch the train from the last location used in Fly View/Walk View Mode.  
+
+<i>Q</i> will toggle Automatic Zoom in Target Mode.  When enabled, the camera will zoom in to keep a close view of the train. The zoom will adjust dynamically as the train gets closer or further from the camera.  When disabled, the camera will not zoom at all.
+</li>
+
+</ul>
+
+<h4>Offride Views</h4>
+You can enter offride view mode from onride views by pressing <i>E</i>. Once in any offride view mode, you can toggle between all offride views by pressing <i>Q</i>.
+<ul>
+<li><b>Fly View/Walk View</b><br>Fly Mode allows you to fly around your park and view it from any angle. Walk mode allows you to walk along the terrain, up/down stairs, along catwalks, in stations, and more. 
+Both modes use the same keys for navigation:</li>
+  <ul>
+    <li><i>W</i> - Walk/fly forward</li>
+    <li><i>A</i> - Walk/fly left</li>
+    <li><i>S</i> - Walk/fly backward</li>
+    <li><i>D</i> - Walk/fly right</li>
+    <li><i>Space Bar</i> - Jump/fly up</li>
+    <li><i>X</i> - Crouch/fly down</li>
+    <li><i>Shift</i> - Hold the key to walk/fly faster</li>
+    <li><i>Control</i> - Hold the key to walk/fly slower</li>
+  </ul>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="simpanel"></a>
+<h3>Simulation Panel</h3>
+Default key: <i>F2</i><br><br>
+This box features useful real-time information readouts during Play Mode.  Press <i>F2</i> to enable or hide this box.  Press <i>Right Mouse Button</i> to toggle the mouse cursor. This box shows:
+
+<ul>
+  <li>Current frame rate</li>
+  <li>Simulation speed controls (use the buttons or <i>Numpad Plus</i> and <i>Numpad Minus</i> to speed up and slow down the simulation speed). Press <i>P</i> to pause the simulation.</li>
+  <li>Current selected coaster - In parks with multiple coasters, the current selected coaster name is displayed.</li>
+  <li>Speed displays the current speed of the selected train.  Press <i>T</i> to change trains.</li>
+  <li>Vert. G-Force shows the vertical G-forces affecting the current selected seat.  Positive values push down on the rider while negative values pull up.</li>  
+  <li>Horz. G-Force shows the lateral G-forces affecting the current selected seat.  Positive values indicate forces pulling the rider to the left while negative values indicate forces pulling the rider to the right.</li>
+  <li>Acceleration shows forward and backward forces affecting the rider.  Positive values indicate forces pushing the rider backward while negative values indicate forces pulling the rider forward.</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="debugpanel"></a>
+<h3>Debug Panel</h3>
+Default key: <i>F3</i><br><br>
+The main purpose of this panel is to display timing information for optimization of large and complex parks. This panel shows:
+
+<ul>
+  <li>Current frame rate</li>
+  <li>Number of triangles rendered per frame</li>
+  <li>Number of triangles rendered per second</li>
+  <li>Number of transparent polygons rendered per frame that are alpha blended and require sorting back to front</li>
+  <li>Number of custom occluder polygons per frame rendered</li>  
+  <li>Number of Draw Calls sent to the graphics API per frame</li>
+  <li>Required memory in bytes for texture data</li>
+  <li>Required memory in bytes for 3D-geometry</li>
+  <li>Total time required for executing all scripts per frame</li>
+  <li>Total time required for executing scripting garbage collectors</li>
+  <li>Total time required for updating animated scene objects</li>
+  <li>Time required for computing and updating Audio/Video streams</li>
+  <li>Script profiling information window with timing of most time consuming virtual machines</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="ridecontrolpanel"></a>
+<h3>Ride Control Panel</h3>
+Default key: <i>F4</i><br><br>
+The Ride Control Panel features multiple controls to simulate operation of the current active coaster.  The panel has some main controls and multiple tabs of additional controls.  
+
+The controls take the form of buttons, indicator lights, and switches.  Buttons that are available for you to press will flash.
+
+<ul>
+<li><b>Main controls</b> - These controls are always visible on the Ride Control Panel.</li>
+ 
+  <ul>
+    <li>Operation Mode <b>Automatic</b> - When enabled, <i>Automatic Mode</i> controls all functions of the coaster automatically.  This is the default operation mode.</li>
+    <li>Operation Mode <b>Manual Block</b> - When enabled, <i>Manual Block Mode</i> requires you to manually advance the train around the track.  Trains will not advance automatically to the next block.  To advance the train, find the corresponding block on the Blocks tab and click on the blue button when flashing.  Note that all trains must come to a full stop before Manual Block mode takes effect. Note that this mode is not available for shuttle coasters.</li>
+    <li>Operation Mode <b>Full Manual</b> - When enabled, <i>Full Manual Mode</i> allows users to take complete manual control of the coaster.  Individual brakes, friction tires, lift hills, and LIM modules can be enabled as desired on the Devices tab.  You can also take direct control of individual trains with special controls on the Trains tab.  Note that you can only switch to Full Manual mode after switching to Manual Block mode.</li>
+    <li><b>Reset</b> - This button will reset the coaster to how it first loaded.  Trains will be returned to their starting blocks.  Note that this will only affect the currently active coaster.</li>
+    <li><b>Transparency</b> - This control changes how transparent the window is.</li>
+    <li><b>E-Stop</b> - This button will trigger an emergency stop of the coaster.  This will disable and close all brakes, tires, LIMs, and lift hills.  Note:  When E-Stop is disabled, the panel will switch to Full Manual mode automatically once all trains have stopped.</li>  
+  </ul>
+<li><b>Stations Tab</b> - The Stations Tab displays controls specific to each station on the active coaster.  A full set of controls will be present for each station on the active coaster.  You may have to scroll down to see all of the controls.</li>
+
+  <ul>
+    <li><b>Manual Dispatch/Auto Dispatch</b> selector chooses if trains will automatically dispatch or not.  Note that a coaster can be in Automatic mode and set to Manual Dispatch.  When set to Manual Dispatch you will have control over the full station controls.  Each station can be set to Auto or Manual dispatch.</li>
+    <li><b>Harness Open/Close</b> - These buttons will open and close harnesses on the train in this station.  Trains cannot dispatch until the harnesses are closed.</li>
+    <li><b>Gates Open/Close</b> - These buttons will open and close the station loading gates in this station.  Trains cannot dispatch until the gates are closed.</li>
+    <li><b>Raise/Lower Floor</b> (select styles) - These buttons will raise and lower the loading platforms.  Trains cannot dispatch until the loading platform is lowered completely.  Harnesses cannot be released unless the platform is raised.</li>
+    <li><b>Unlock/Lock Seats</b> (select flying coaster styles only) - These buttons unlock and lock seats into riding position.  Trains cannot dispatch until the seats are locked.  Harnesses cannot be unlocked until seats are unlocked.</li>
+    <li><b>Dispatch</b> - These buttons dispatch the train once these conditions are met:  gates are closed, harnesses are closed, floor platforms lowered (certain styles only), seats locked (certain styles only), and the next block is unoccupied.  You only have to click on one Dispatch button for the train to dispatch.</li>
+  </ul>
+<li><b>Blocks Tab</b> - This tab contains status lights and buttons to advance the train to the next block in Manual Block mode.  The status light next to each block indicates that block's status.  The light is off when the block is unoccupied.  The light is on when a train is occupying the block.  The light flashes when a train is approaching the block but not yet physically in the block.  The button marked FWD will advance the train to the next block when the coaster is in Manual Block mode.</li>
+
+
+<li><b>Switches Tab</b> - This tab allows the user to control the direction and movement of transfer tracks and switch tracks.  The ride must be in Manual Block or Full Manual mode for these controls to be available.</li>
+  
+
+<li><b>Trains Tab</b> - Each train on the coaster is listed here with 3 specific controls.  Each control has a button to enable/disable the function.  When the control is enabled the status light is illuminated.</li>
+  <ul>
+    <li><b>Move Train</b> allows you to manually move a train around the track.  When enabled you can move the control dial to power the train forwards or backwards at three different speeds.  When enabled the train will not roll freely.</li>
+    <li><b>Lashed To Track</b> allows you to lock a train in position on the track.  This is useful for ensuring a train on an angled storage track does not roll.</li>
+    <li><b>Harness</b> button will lock and unlock the trains harnesses.</li>
+  </ul>
+<li><b>Devices Tab</b> - This tab displays each of the devices on the active coaster.  Each brake, friction tire, lift hill, and LIM device is listed separately.  For example, a brake segment that has friction tires will show two entries; one for the brakes and one for the friction tires.  Status lights indicate if the specific device is currently functioning or off.  The coaster must be in Full Manual control for these controls to be enabled.</li>
+  <ul>
+    <li>Brakes and Lift Hills can be enabled or disabled with the provided button.</li>  
+    <li>Transports can be enabled either forward or backward.</li>
+  </ul>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="ridelistpanel"></a>
+<h3>Ride List Panel</h3>
+Default key: <i>F5</i><br><br>
+The Ride List Panel gives a list of all tracks in the park.  The selected track is the "active" coaster that will be displayed on the Ride Control Panel.  If the <b>Auto-Switch</b> check box is enabled, Open NoLimits 2 will automatically change the Ride Control Panel to control the coaster nearest to the camera.  If left disabled, you will manually control which coaster is active.
+
+<br>
+<br>
+
+<hr>
+
+<a name="weatherpanel"></a>
+<h3>Weather Panel</h3>
+Default key: <i>F6</i><br><br>
+The Weather Control Panel provides slider controls of weather effects in Open NoLimits 2.  You can disable an effect by sliding the control down to the bottom.  Raising the control increases the effect of that weather item.  Note that some parks have pre-configured weather settings chosen by the park's creator.
+
+<br>
+<br>
+
+<hr>
+
+<a name="viewpanel"></a>
+<h3>View Panel</h3>
+Default key: <i>F7</i><br><br>
+This panel enables various aspects of the camera view.
+
+<ul>
+  <li><b>Ride View Shake Effect</b> enables simulated shaking of a rough coaster.</li>
+  <li><b>Ride View Spring-Damper Effect</b> simulates a smoother ride with shocks to dampen rough shaking and sudden track jolts.</li>
+  <li><b>Ride View Look Ahead Effect</b> will automatically turn the camera to look in the direction of the track as the ride runs.  (This effect does not work on certain train styles)</li>
+  <li><b>Fly View Collision Detection</b> will prevent the camera in Fly View from passing through terrain, track, supports, scenery objects, and trains.  Disable this feature to allow flight through all objects.</li>
+  <li><b>Field of View Angle</b> allows you to choose between a wide-angle view and a telephoto view.  Center is the default normal position.</li>
+  <li><b>Depth of Field Effect</b> will display an auto-focused blur effect (Requires enabling of <i>Advanced Effects</i> in the <a href="setup.html#detailtab">Setup</a>).</li>
+</ul>
+
+<br>
+<br>
+
+
+</body>
+</html>

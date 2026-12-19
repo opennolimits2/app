@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Layer Settings" contentx="351" contenty="124" contentwidth="521" contentheight="509" closeable="true" resizable="false" mincontentwidth="0" mincontentheight="0" moveable="true" border="true" shadow="true" centered="false">
+      <views>
+        <view type="tabview" taboffsetx="0" x="10" y="15" w="500" h="449" stickyleft="false" stickyright="false" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="15" stickybottomborder="45">
+          <view type="view" x="0" y="0" w="496" h="413" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="100" y="21" w="180">
+              <tooltip>The name of the terrain layer</tooltip>
+              <event baseid="name.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="17" y="23" w="73" h="14">
+              <title>Layer Name:</title>
+            </view>
+            <view type="borderview" borderstyle="normal" x="426" y="52" w="60" h="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <view type="imageview" x="0" y="0" w="56" h="57" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="texture.image"/>
+              </view>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="80" y="70" w="296" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="80" stickyrightborder="120" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the base texture</tooltip>
+              <event baseid="texture.textfield"/>
+            </view>
+            <view type="buttonview" x="381" y="70" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="80" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the base texture file</tooltip>
+              <title>...</title>
+              <event baseid="browsetexture.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="22" y="72" w="48" h="14">
+              <title>Texture:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="120" y="130" w="80">
+              <stringvalue>0</stringvalue>
+              <event baseid="basetexturesize.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="35" y="132" w="75" h="14">
+              <title>Texture Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="210" y="132" w="30" h="14">
+              <title>Label</title>
+              <event baseid="basetexturesize.unitlabel"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" multiline="true" autowrap="false" x="10" y="220" w="476" h="183" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="10" stickyrightborder="10" stickytopborder="220" stickybottomborder="10">
+              <tooltip>The name of the terrain layer</tooltip>
+              <event baseid="description.textfield"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="12" y="203" w="103" h="14">
+              <title>Layer Description:</title>
+            </view>
+            <title>Base Settings</title>
+          </view>
+          <view type="view" x="0" y="0" w="496" h="413" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="checkboxview" x="15" y="15" w="144">
+              <tooltip>Will multiply the detail texture with the base texture when enabled</tooltip>
+              <title>Enable Detailmapping</title>
+              <event baseid="detail.checkbox"/>
+            </view>
+            <view type="borderview" borderstyle="normal" x="426" y="32" w="60" h="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <view type="imageview" x="0" y="0" w="56" h="57" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="detail.image"/>
+              </view>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="80" y="50" w="296" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="80" stickyrightborder="120" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the detail texture</tooltip>
+              <event baseid="detail.textfield"/>
+            </view>
+            <view type="buttonview" x="381" y="50" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="80" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the detail texture file</tooltip>
+              <title>...</title>
+              <event baseid="browsedetail.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="25" y="52" w="48" h="14">
+              <title>Texture:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="120" y="90" w="80">
+              <stringvalue>0</stringvalue>
+              <event baseid="detailtexturesize.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="35" y="92" w="75" h="14">
+              <title>Texture Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="210" y="92" w="30" h="14">
+              <title>Label</title>
+              <event baseid="detailtexturesize.unitlabel"/>
+            </view>
+            <view type="radiobuttongroupview" x="10" y="125" w="1000" h="1000">
+              <view type="radiobuttonview" x="10" y="5" w="98" h="16">
+                <title>Multiply Mode</title>
+              </view>
+              <view type="radiobuttonview" x="10" y="30" w="150" h="16">
+                <title>Detail Mask/Fade Mode</title>
+              </view>
+              <event baseid="detailmode.radiogroup"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="305" y="165" w="70">
+              <stringvalue>0</stringvalue>
+              <event baseid="detailfadestart.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="181" y="167" w="114" h="14">
+              <title>Fade Start Distance:</title>
+              <event baseid="detailfadestart1.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="385" y="167" w="21" h="14">
+              <title>dist</title>
+              <event baseid="detailfadestart2.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="305" y="190" w="70">
+              <stringvalue>0</stringvalue>
+              <event baseid="detailfadeend.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="187" y="192" w="108" h="14">
+              <title>Fade End Distance:</title>
+              <event baseid="detailfadeend1.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="385" y="192" w="21" h="14">
+              <title>dist</title>
+              <event baseid="detailfadeend2.label"/>
+            </view>
+            <view type="borderview" borderstyle="normal" x="426" y="202" w="60" h="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <view type="imageview" x="0" y="0" w="56" h="57" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="detailmask.image"/>
+              </view>
+              <event baseid="detailmaskimage.border"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="85" y="220" w="291" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="85" stickyrightborder="120" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the detail texture</tooltip>
+              <event baseid="detailmask.textfield"/>
+            </view>
+            <view type="buttonview" x="381" y="220" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="80" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the detail texture file</tooltip>
+              <title>...</title>
+              <event baseid="browsedetailmask.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="10" y="222" w="68" h="14">
+              <title>Detail Mask:</title>
+              <event baseid="detailmask.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="120" y="260" w="80">
+              <stringvalue>0</stringvalue>
+              <event baseid="detailmasktexturesize.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="35" y="262" w="75" h="14">
+              <title>Texture Size:</title>
+              <event baseid="detailmasktexturesize.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="210" y="262" w="30" h="14">
+              <title>Label</title>
+              <event baseid="detailmasktexturesize.unitlabel"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="10" y="394" w="317" h="14" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="5">
+              <title>Set Texture Size to 0 for the same size as the Basemap</title>
+            </view>
+            <title>Detailmap</title>
+          </view>
+          <view type="view" x="0" y="0" w="496" h="413" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="checkboxview" x="15" y="15" w="385">
+              <tooltip>Will apply a bump map effect using a texture when enabled</tooltip>
+              <title>Enable Bumpmapping (affects FPS stronger than Detailmapping)</title>
+              <event baseid="bump.checkbox"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="80" y="50" w="296" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="80" stickyrightborder="120" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the bump texture</tooltip>
+              <event baseid="bump.textfield"/>
+            </view>
+            <view type="buttonview" x="381" y="50" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="80" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the bump texture file</tooltip>
+              <title>...</title>
+              <event baseid="browsebump.button"/>
+            </view>
+            <view type="borderview" borderstyle="normal" x="426" y="34" w="60" h="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <view type="imageview" x="0" y="0" w="56" h="57" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="bump.image"/>
+              </view>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="22" y="52" w="48" h="14">
+              <title>Texture:</title>
+            </view>
+            <view type="radiobuttongroupview" x="70" y="80" w="340" h="100">
+              <view type="radiobuttonview" x="10" y="10" w="89" h="16">
+                <tooltip>The bump texture is a normal map (RGB components map to corresponding XYZ components from -1 to +1)</tooltip>
+                <title>Normal Map</title>
+              </view>
+              <view type="radiobuttonview" x="10" y="35" w="84" h="16">
+                <tooltip>The bump texture is a height map (luminosity corresponds to heights)</tooltip>
+                <title>Height Map</title>
+              </view>
+              <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="200" y="35" w="50">
+                <tooltip>Controls the maximum slope from two neighboring pixels</tooltip>
+                <stringvalue>0</stringvalue>
+                <event baseid="heightmapscale.textfield"/>
+              </view>
+              <view type="labelview" halign="right" valign="top" x="121" y="37" w="74" h="14">
+                <title>Height Scale:</title>
+                <event baseid="heightmapscale.label"/>
+              </view>
+              <event baseid="bumpmode.radiogroup"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="100" y="160" w="276" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="100" stickyrightborder="120" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path to an optional specular map</tooltip>
+              <event baseid="specular.textfield"/>
+            </view>
+            <view type="buttonview" x="381" y="160" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="80" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the specular map file</tooltip>
+              <title>...</title>
+              <event baseid="browsespecular.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="10" y="162" w="80" h="14">
+              <title>Specular Map:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="15" y="222" w="75" h="14">
+              <title>Texture Size:</title>
+            </view>
+            <view type="borderview" borderstyle="normal" x="426" y="144" w="60" h="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <view type="imageview" x="0" y="0" w="56" h="57" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="specular.image"/>
+              </view>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="220" w="80">
+              <stringvalue>0</stringvalue>
+              <event baseid="bumptexturesize.textfield"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="190" y="222" w="30" h="14">
+              <title>Label</title>
+              <event baseid="bumptexturesize.unitlabel"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="10" y="394" w="317" h="14" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="5">
+              <title>Set Texture Size to 0 for the same size as the Basemap</title>
+            </view>
+            <title>Bumpmap</title>
+          </view>
+          <view type="view" x="0" y="0" w="496" h="413" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="checkboxview" x="15" y="15" w="118">
+              <tooltip>Generate the layer intensity automatically by using the following parameters</tooltip>
+              <title>Enable Autopaint</title>
+              <event baseid="autopaint"/>
+            </view>
+            <view type="sliderview" x="160" y="45" w="150">
+              <tooltip>The global coverage</tooltip>
+              <event baseid="coverage.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="91" y="47" w="59" h="14">
+              <title>Coverage:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="320" y="47" w="30" h="14">
+              <title>Label</title>
+              <event baseid="coveragepercent.label"/>
+            </view>
+            <view type="borderview" borderstyle="smallWithTitle" x="25" y="80" w="220" h="190">
+              <view type="view" x="0" y="0" w="218" h="172" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="labelview" halign="left" valign="top" x="10" y="8" w="42" h="14">
+                  <title>Fade IN</title>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="39" y="32" w="51" h="14">
+                  <title>Start (A):</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="30" w="70">
+                  <tooltip>The minimum height of the terrain this layer will be painted at (Start height of Fading in)</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="autominheight"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="180" y="32" w="22" h="14">
+                  <title>unit</title>
+                  <event baseid="autominheightunit.label"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="45" y="62" w="45" h="14">
+                  <title>End (B):</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="60" w="70">
+                  <tooltip>The minimum height of the terrain this layer will be painted at (End height of Fading in)</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="autominheightinner"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="180" y="62" w="22" h="14">
+                  <title>unit</title>
+                  <event baseid="autominheightinnerunit.label"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="10" y="88" w="55" h="14">
+                  <title>Fade OUT</title>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="39" y="112" w="51" h="14">
+                  <title>Start (C):</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="110" w="70">
+                  <tooltip>The maximum height of the terrain this layer will be painted at (Start height of Fading out)</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="automaxheightinner"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="180" y="112" w="22" h="14">
+                  <title>unit</title>
+                  <event baseid="automaxheightinnerunit.label"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="45" y="142" w="45" h="14">
+                  <title>End (D):</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="140" w="70">
+                  <tooltip>The maximum height of the terrain this layer will be painted at (End height of Fading out)</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="automaxheight"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="180" y="142" w="22" h="14">
+                  <title>unit</title>
+                  <event baseid="automaxheightunit.label"/>
+                </view>
+              </view>
+              <title>Height Range</title>
+            </view>
+            <view type="borderview" borderstyle="smallWithTitle" x="260" y="80" w="220" h="190">
+              <view type="view" x="0" y="0" w="218" h="172" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="labelview" halign="left" valign="top" x="10" y="8" w="42" h="14">
+                  <title>Fade IN</title>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="39" y="32" w="51" h="14">
+                  <title>Start (A):</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="30" w="70">
+                  <tooltip>The minimum slope of the terrain this layer will be painted at</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="autominslope"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="180" y="32" w="6" h="14">
+                  <title>°</title>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="45" y="62" w="45" h="14">
+                  <title>End (B):</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="60" w="70">
+                  <tooltip>The minimum slope of the terrain this layer will be painted at</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="autominslopeinner"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="180" y="62" w="6" h="14">
+                  <title>°</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="10" y="90" w="55" h="14">
+                  <title>Fade OUT</title>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="39" y="112" w="51" h="14">
+                  <title>Start (C):</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="110" w="70">
+                  <tooltip>The maximum slope of the terrain this layer will be painted at</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="automaxslopeinner"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="180" y="112" w="6" h="14">
+                  <title>°</title>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="45" y="142" w="45" h="14">
+                  <title>End (D):</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="140" w="70">
+                  <tooltip>The maximum slope of the terrain this layer will be painted at</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="automaxslope"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="180" y="142" w="6" h="14">
+                  <title>°</title>
+                </view>
+              </view>
+              <title>Slope Range</title>
+            </view>
+            <view type="sliderview" x="160" y="290" w="150">
+              <tooltip>The intensity of the applied noise</tooltip>
+              <event baseid="noise.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="115" y="292" w="35" h="14">
+              <title>Noise:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="320" y="292" w="44" h="14">
+              <title>percent</title>
+              <event baseid="noisepercent.label"/>
+            </view>
+            <view type="sliderview" x="160" y="320" w="150">
+              <tooltip>The size of the noise base frequency</tooltip>
+              <event baseid="noisedetail.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="79" y="322" w="71" h="14">
+              <title>Noise Detail:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="320" y="322" w="44" h="14">
+              <title>percent</title>
+              <event baseid="noisedetailpercent.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="63" y="352" w="87" h="14">
+              <title>Noise Contrast:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="160" y="350">
+              <tooltip>The contrast of the applied noise (default = 1)</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="noisecontrast.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="35" y="382" w="115" h="14">
+              <title>Noise Contrast Bias:</title>
+            </view>
+            <view type="sliderview" x="160" y="380" w="150">
+              <tooltip>The bias of the applied noise contrast (default = 0.5)</tooltip>
+              <event baseid="noisebias.slider"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="320" y="382" w="31" h="14">
+              <title>value</title>
+              <event baseid="noisebias.label"/>
+            </view>
+            <title>Autopaint</title>
+          </view>
+          <view type="view" x="0" y="0" w="496" h="413" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="buttonview" x="451" y="20" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the 4 footstep sounds</tooltip>
+              <title>...</title>
+              <event baseid="browsefootstepsounds.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="15" y="22" w="97" h="14">
+              <title>Footstep Sounds:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="120" y="102" w="207" h="14">
+              <title>Enter 4 soundfiles in separated lines</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="120" y="140" w="326" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="120" stickyrightborder="50" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the auto plant scene object</tooltip>
+              <event baseid="autoplantobject.textfield"/>
+            </view>
+            <view type="buttonview" x="451" y="140" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the auto plant scene object</tooltip>
+              <title>...</title>
+              <event baseid="browseautoplantobject.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="8" y="142" w="102" h="14">
+              <title>Auto-Plant Object:</title>
+            </view>
+            <view type="borderview" borderstyle="normal" x="120" y="20" w="326" h="80" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="120" stickyrightborder="50" stickytopborder="0" stickybottomborder="0">
+              <view type="scrollview" x="0" y="0" w="322" h="77" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="textfieldview" readonly="false" border="false" alignright="false" multiline="true" autowrap="false" x="0" y="0" w="322" h="77">
+                  <tooltip>The list of the 4 footstep sounds</tooltip>
+                  <event baseid="footstepsounds.textfield"/>
+                </view>
+              </view>
+            </view>
+            <title>Extras</title>
+          </view>
+        </view>
+        <view type="buttonview" x="340" y="475" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="10" default="true">
+          <title>OK</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="buttonview" x="430" y="475" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="10">
+          <title>Cancel</title>
+          <event baseid="gui.cancel"/>
+        </view>
+        <view type="buttonview" x="251" y="475" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="190" stickytopborder="0" stickybottomborder="10">
+          <title>Help</title>
+          <event baseid="gui.help"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>
