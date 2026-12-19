@@ -1,0 +1,451 @@
+/*
+===============================================================================
+ Copyright (c) Ole Lange Hard- und Software Dienstleistungen 
+===============================================================================
+*/
+package nlvm.lang;
+
+/**
+ * Represents a character string. Instances of this class are immutable.
+ */ 
+public final class String extends Object 
+{
+
+  /**
+   * Constructs an empty string
+   */
+  public String() { m_aValue = new char[0]; }
+
+  /**
+   * Constructs a copy of value
+   */
+  public String(String value) 
+  { 
+    //m_aValue = value.toCharArray(); 
+    
+    // Strings are immutable, so we can simply share the internal value
+    m_aValue = value.m_aValue;
+  }
+
+  /**
+   * Constructs a copy of value
+   */
+  public String(char[] value) 
+  { 
+    int c = value.length;
+    char [] newValue = new char[c];
+    m_aValue = newValue;
+    System.arraycopy(value, 0, newValue, 0, c);
+  }
+  
+  /**
+   * Package private: special version that does not create a copy of array
+   */
+  private String(char[] array, bool dummy)
+  {
+    m_aValue = array;
+  }
+  
+  /**
+   * Constructs a copy of value, starting from offset, using count characters
+   */
+  public String(char[] value, int offset, int count)
+  {
+    int nLength = value.length;
+    int nEnd = offset + count;
+        
+    if ((offset < 0) || (offset > nLength) || (count < 0) || (nEnd > value.length))
+    {
+      System.throwRuntimeException("StringIndexOutOfBoundsException: offset " + offset + ", count " + count + ", length " + nLength);
+    }
+    
+    char[] newValue = new char[count];
+    m_aValue = newValue;
+    System.arraycopy(value, offset, newValue, 0, count);
+  }
+  
+  /**
+   * Constructs a copy using the content of builder
+   */
+  public String(StringBuilder builder)
+  {
+    int c = builder.length();
+    char[] value = new char[c];
+    m_aValue = value;
+    System.arraycopy(builder.internalBuf(), 0, value, 0, c);
+  }
+  
+  /**
+   * Constructs a string from a sequence of bytes.
+   * The encoding format is specified using a named character set name. Only "UTF-8" is supported right now.
+   * @param bytes The bytes to be decoded   
+   * @param charsetName type of encoding. Must be "UTF-8"
+   * @since 2.6.8.2
+   */    
+  public String(byte[] bytes, String charsetName)
+  {
+    m_aValue = bytesToChars(bytes, charsetName);
+  }
+
+  /////  
+
+  /**
+   * Returns true if obj is a string with the same content as this
+   */
+  public bool equals(Object obj) 
+  { 
+    if (obj == this)
+    {
+      return true;
+    }
+    if (obj instanceof String)
+    {
+      String str = (String)obj;
+
+      char[] arr1 = m_aValue;
+      char[] arr2 = str.m_aValue;
+      
+      int c = arr2.length;
+      if (c == arr1.length)
+      {
+        return 0 == internalStrCmp(c, arr1, 0, arr2, 0);
+      }
+    }
+    return false; 
+  }
+
+  /**
+   * Trivial implementation of toString(), returns this
+   */
+  public String toString() { return this; }
+
+  /**
+   * Returns the number of characters in this string
+   */
+  public int length() { return m_aValue.length; }
+
+  /**
+   * Returns the character at index
+   *
+   * index: 0..length()-1
+   */
+  public char charAt(int index) { return m_aValue[index]; }
+
+  /**
+   * Returns a copy of this string as a char array
+   */
+  public char[] toCharArray() 
+  {
+    char[] thisVal = m_aValue;
+    int c = thisVal.length;
+    char[] ret = new char[c];
+    System.arraycopy(thisVal, 0, ret, 0, c);
+    return ret;
+  }
+
+  /**
+   *  Returns a new string from concatening this and str
+   */
+  public String concat(String str) 
+  {
+    char[] thisVal = m_aValue;
+    char[] otherVal = str.m_aValue;
+    int c = thisVal.length;
+    int d = otherVal.length;
+    char[] array = new char[c + d];
+    System.arraycopy(thisVal, 0, array, 0, c);
+    System.arraycopy(otherVal, 0, array, c, d);
+    return new String(array, false);
+  }
+
+  /**
+   * Returns a string representation of b
+   */
+  public static String valueOf(bool b) 
+  {
+    if (b) 
+    {
+      return "true";
+    }
+    else 
+    {
+      return "false";
+    }
+  }
+
+  /**
+   * Returns a string representation of c
+   */
+  public static String valueOf(char c) 
+  {
+    char array[] = new char[1];
+    array[0] = c;
+    return new String(array, false);
+  }
+  
+  
+  /**
+   * Returns a string representation of n (decimal)
+   */
+  public static native String valueOf(int n);
+
+  
+  /**
+   * Returns a string representation of f (decimal)
+   */
+  public static native String valueOf(float f);
+
+  
+  /**
+   * Returns a string representation of d (decimal)
+   */
+  public static native String valueOf(double d);
+
+  
+  /**
+   * Returns a string representation of l (decimal)
+   */
+  public static native String valueOf(long l);
+
+  
+  /**
+   * Returns true if the string contains a prefix at the specified index
+   * @param offset the index in this string where to look for the prefix
+   * @param prefix the prefix
+   * @since 2.6.5.6
+   */
+  public bool startsWith(String prefix, int offset)
+  {
+    if (offset < 0)
+    { 
+      return false;
+    }
+  
+    char[] thisValue = m_aValue;
+  
+    if (offset > thisValue.length)
+    {
+      return false;
+    }
+    
+    char[] prefixValue = prefix.m_aValue;
+    int c = prefixValue.length;
+    if (c == 0)
+    {
+      // prefix is empty string
+      return true;
+    }
+    
+    if (c > (thisValue.length + offset))
+    {
+      return false;
+    }
+    
+    return 0 == internalStrCmp(c, thisValue, offset, prefixValue, 0);
+  }
+  
+  /**
+   * Returns true if the string starts with a prefix
+   * @param prefix the prefix
+   */
+  public bool startsWith(String prefix)
+  {
+    return startsWith(prefix, 0);
+  }
+  
+  /**
+   * Returns true if the string ends with postfix
+   */
+  public bool endsWith(String postfix)
+  {
+    if (postfix.equals(this))
+    {
+      return true;
+    }
+
+    char[] postfixValue = postfix.m_aValue;
+    int c = postfixValue.length;
+    if (c == 0)
+    {
+      // postfix is empty string
+      return true;
+    }
+   
+    char[] thisValue = m_aValue;
+    if (c > thisValue.length)
+    {
+      return false;
+    }
+    int d = thisValue.length - c;
+    
+    return 0 == internalStrCmp(c, thisValue, d, postfixValue, 0);
+  }
+  
+  
+  /**
+   * Returns a sub string starting from at beginIndex
+   */
+  public String substring(int beginIndex)
+  {
+    if (beginIndex == 0)
+    {
+      return this;
+    }
+  
+    char[] str = m_aValue;
+    int nLen = str.length;
+    
+    if (beginIndex == nLen)
+    {
+      return "";
+    }    
+    
+    if ((beginIndex < 0) || (beginIndex > nLen))
+    {
+      System.throwRuntimeException("IndexOutOfBoundsException");
+    }
+          
+    return new String(str, beginIndex, nLen - beginIndex);    
+  }
+  
+  
+  /**
+   * Returns a sub string (beginIndex...endIndex-1)
+   */
+  public String substring(int beginIndex, int endIndex)
+  {
+    char[] str = m_aValue;
+    int nLen = str.length;
+    
+    if ((beginIndex == 0) && (endIndex == nLen))
+    {
+      return this;
+    }    
+    
+    if ((beginIndex < 0) || (endIndex > nLen) || (beginIndex > endIndex))
+    {
+      System.throwRuntimeException("IndexOutOfBoundsException");
+    }
+    
+    if (endIndex == beginIndex)
+    {
+      return "";
+    }
+   
+    return new String(str, beginIndex, endIndex - beginIndex);
+  }
+
+  /**
+   * Returns the index of the first occurance of a character starting from an index
+   * @param ch the character to look for   
+   * @param fromIndex the starting index
+   * @return the index of the first occurrence, or -1 of not found
+   * @since 2.6.5.6
+   */
+  public int indexOf(char ch, int fromIndex)
+  {
+    char[] str = m_aValue;
+    int c = str.length;
+    if (fromIndex < 0) fromIndex = 0;
+    for (int i = fromIndex; i < c; ++i)
+    {
+      if (str[i] == ch)
+      {
+        return i;
+      }
+    }
+    return -1;
+  } 
+  
+  /**
+   * Returns the index of the first occurance of a string starting from an index
+   * @param str the string to look for   
+   * @param fromIndex the starting index
+   * @return the index of the first occurrence, or -1 of not found
+   * @since 2.6.5.6
+   */
+  public int indexOf(String str, int fromIndex)
+  {
+    if (fromIndex < 0) fromIndex = 0;
+    int c = m_aValue.length;
+    if (fromIndex > c)
+    {
+      return -1;
+    }
+    if (str.m_aValue.length > c + fromIndex)
+    {
+      return -1;
+    }
+    for (int i = fromIndex; i < c; ++i)
+    {
+      if (startsWith(str, i))
+      {
+        return i;
+      }
+    }
+    return -1;
+  }   
+  
+  public int hashCode()
+  {
+    char[] str = m_aValue;
+    int n = str.length;
+    if (n != 0)
+    {
+      n += ((int)str[0]) << 8;
+    }
+    return n;
+  }
+  
+  /**
+   * Returns a string with the same content as this, but with any leading and trailing whitespaces removed.
+   * @return a string without any leading and trailing whitespaces, may return a reference to this if string has no leading or trailing whitespaces.
+   * @since 2.6.6.3
+   */  
+  public String trim()
+  {
+    char[] str = m_aValue;
+    int end = str.length;
+    int begin = 0;  
+    
+    while (end > 0)
+    {
+      if (str[end - 1] > '\u0020')
+      {
+        break;
+      }
+      end--;
+    }
+    
+    while (begin < end)
+    {
+      if (str[begin] > '\u0020')
+      {
+        break;
+      }
+      begin++;
+    }
+   
+    return substring(begin, end);
+  }
+  
+  /**
+   * Encodes the string into a sequence of bytes.
+   * The encoding is specified using a named character set name. Only "UTF-8" is supported right now.
+   * @param charsetName type of encoding. Must be "UTF-8".
+   * @return encoded byte array
+   * @since 2.6.8.2
+   */    
+  public native byte[] getBytes(String charsetName);
+  
+  // package private, so that StringBuilder can access it
+  final char[] internalArray() { return m_aValue; }
+  
+  /////
+  
+  private static native int internalStrCmp(int len, char[] arr1, int fromIndex1, char[] arr2, int fromIndex2);
+  
+  private static native char[] bytesToChars(byte[] bytes, String charsetEncoding);
+
+  private char[] m_aValue;  // do not rename (will be referenced by native code)
+}

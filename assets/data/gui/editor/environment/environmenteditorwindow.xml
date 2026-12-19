@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Environment Editor" contentx="872" contenty="557" contentwidth="708" contentheight="399" closeable="true" resizable="false" moveable="true" border="true" shadow="true" centered="false">
+      <views>
+        <view type="tabview" taboffsetx="0" x="9" y="9" w="690" h="350" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="9" stickyrightborder="9" stickytopborder="9" stickybottomborder="40">
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="textfieldview" readonly="true" border="true" alignright="false" x="109" y="20" w="477" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="109" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the currently opened environment</tooltip>
+              <event baseid="path.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="69" y="21" w="29" h="14">
+              <title>Path:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="109" y="60" w="477" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="109" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the preview file</tooltip>
+              <event baseid="preview.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="60" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the preview file</tooltip>
+              <title>...</title>
+              <event baseid="preview.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="10" y="61" w="88" h="14">
+              <title>Preview Image:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="109" y="100" w="477" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="109" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Optional description text (will be displayed in library browser)</tooltip>
+              <event baseid="description.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="32" y="101" w="67" h="14">
+              <title>Description:</title>
+            </view>
+            <title>General</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="labelview" halign="left" valign="top" x="9" y="9" w="307" h="14">
+              <title>Settings will be ignored when dynamic sky is enabled!</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="100" y="40" w="486" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="100" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Texture file path used on the east of the skybox cube</tooltip>
+              <event baseid="skyboxeast.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="40" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the eastern skybox texture file</tooltip>
+              <title>...</title>
+              <event baseid="skyboxeast.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="16" y="41" w="73" h="14">
+              <title>Skybox East:</title>
+              <event baseid="skyboxeast.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="100" y="69" w="486" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="100" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Texture file path used on the west of the skybox cube</tooltip>
+              <event baseid="skyboxwest.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="69" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the western skybox texture file</tooltip>
+              <title>...</title>
+              <event baseid="skyboxwest.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="11" y="72" w="77" h="14">
+              <title>Skybox West:</title>
+              <event baseid="skyboxwest.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="100" y="100" w="486" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="100" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Texture file path used on the top of the skybox cube</tooltip>
+              <event baseid="skyboxup.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="100" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the upper skybox texture file</tooltip>
+              <title>...</title>
+              <event baseid="skyboxup.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="24" y="101" w="64" h="14">
+              <title>Skybox Up:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="100" y="129" w="486" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="100" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Texture file path used on the bottom of the skybox cube</tooltip>
+              <event baseid="skyboxdown.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="129" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the lower skybox texture file</tooltip>
+              <title>...</title>
+              <event baseid="skyboxdown.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="8" y="132" w="80" h="14">
+              <title>Skybox Down:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="100" y="160" w="486" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="100" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Texture file path used on the north of the skybox cube</tooltip>
+              <event baseid="skyboxnorth.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="160" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the northern skybox texture file</tooltip>
+              <title>...</title>
+              <event baseid="skyboxnorth.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="8" y="161" w="80" h="14">
+              <title>Skybox North:</title>
+              <event baseid="skyboxnorth.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="100" y="189" w="486" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="100" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Texture file path used on the south of the skybox cube</tooltip>
+              <event baseid="skyboxsouth.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="189" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the southern skybox texture file</tooltip>
+              <title>...</title>
+              <event baseid="skyboxsouth.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="8" y="192" w="81" h="14">
+              <title>Skybox South:</title>
+              <event baseid="skyboxsouth.label"/>
+            </view>
+            <view type="checkboxview" x="20" y="220" w="197">
+              <tooltip>When enabled, only the upper half of the skybox cube will be rendered. Usefull if the lower part should never be visible at all.</tooltip>
+              <title>Render upper half only (faster)</title>
+              <event baseid="skyboxupperhalf.checkbox"/>
+            </view>
+            <view type="checkboxview" x="240" y="220" w="140">
+              <tooltip>When enabled, the Up and Down images are rotated by 90 degrees. When disabled, all images are oriented like a DDS cube map.</tooltip>
+              <title>Rotate Up/Down Images by 90°</title>
+              <event baseid="skyboxcompatmode.checkbox"/>
+            </view>
+            <title>Skybox</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="checkboxview" x="20" y="20" w="136">
+              <tooltip>When enabled, a dynamically generated skybox will be displayed instead of skybox textures.</tooltip>
+              <title>Enable Dynamic Sky</title>
+              <event baseid="dynamicsky.checkbox"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="89" y="49">
+              <tooltip>The default latitude of the location on earth used for the sun position </tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="dynskylatitude.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="309" y="49">
+              <tooltip>The default intensity of the overcast effect that affects the dynamic sky</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="dynskyovercast.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="29" y="52" w="49" h="14">
+              <title>Latitude:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="154" y="52" w="41" h="14">
+              <title>° North</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="243" y="52" w="55" h="14">
+              <title>Overcast:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="89" y="80">
+              <tooltip>The default longitude of the location on earth used for the sun position </tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="dynskylongitude.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="19" y="81" w="59" h="14">
+              <title>Longitude:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="154" y="81" w="35" h="14">
+              <title>° East</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="89" y="120" w="40">
+              <tooltip>The default date of the location on earth used for the sun position </tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="dynskymonth.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="144" y="120" w="40">
+              <tooltip>The default time of the location on earth used for the sun position </tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="dynskyday.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="17" y="121" w="61" h="14">
+              <title>Start Date:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="134" y="121" w="4" h="14">
+              <title>-</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="192" y="121" w="46" h="14">
+              <title>(MM-DD)</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="89" y="160" w="40">
+              <tooltip>The default time of the location on earth used for the sun position </tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="dynskyhours.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="144" y="160" w="40">
+              <tooltip>The default time of the location on earth used for the sun position </tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="dynskyminutes.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="16" y="161" w="63" h="14">
+              <title>Start Time:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="134" y="161" w="4" h="14">
+              <title>:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="192" y="161" w="46" h="14">
+              <title>(HH:MM)</title>
+            </view>
+            <view type="checkboxview" x="29" y="200" w="197">
+              <tooltip>When enabled, only the upper half of the skybox cube will be rendered. Usefull if the lower part should never be visible at all.</tooltip>
+              <title>Render upper half only (faster)</title>
+              <event baseid="dynskyupperhalf.checkbox"/>
+            </view>
+            <title>Dynamic Sky</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="checkboxview" x="20" y="20" w="150">
+              <tooltip>When enabled, a sun will be displayed</tooltip>
+              <title>Render Sun and Flares</title>
+              <event baseid="rendersun.checkbox"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="20" y="46" w="383" h="14">
+              <title>The following Settings will be ignored when dynamic sky is enabled</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="69">
+              <tooltip>Azimuth of the sun on the sky, will be ignored when dynamic sky is enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="sunazimuth.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="39" y="72" w="50" h="14">
+              <title>Azimuth:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="72" w="6" h="14">
+              <title>°</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="100">
+              <tooltip>Elevation of the sun on the sky, will be ignored when dynamic sky is enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="sunelevation.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="32" y="101" w="56" h="14">
+              <title>Elevation:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="101" w="6" h="14">
+              <title>°</title>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="29" y="134">
+              <tooltip>Ambient color of the sun on the sky, will be ignored when dynamic sky is enabled</tooltip>
+              <event baseid="sunambient.colorfield"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="74" y="146" w="81" h="14">
+              <title>Ambient Color</title>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="29" y="174">
+              <tooltip>Light color of the sun, will be ignored when dynamic sky is enabled</tooltip>
+              <event baseid="sundiffuse.colorfield"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="74" y="186" w="61" h="14">
+              <title>Light Color</title>
+            </view>
+            <title>Sun</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="checkboxview" x="20" y="20" w="93">
+              <tooltip>When enabed, a moon will be displayed</tooltip>
+              <title>Enable Moon</title>
+              <event baseid="enablemoon.checkbox"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="89" y="49">
+              <tooltip>Azimuth of the moon on the sky, will be ignored when dynamic sky is enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="moonazimuth.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="29" y="52" w="50" h="14">
+              <title>Azimuth:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="154" y="52" w="6" h="14">
+              <title>°</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="169" y="52" w="256" h="14">
+              <title>Will be ignored when dynamic sky is enabled</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="89" y="80">
+              <tooltip>Elevation of the moon on the sky, will be ignored when dynamic sky is enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="moonelevation.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="22" y="81" w="56" h="14">
+              <title>Elevation:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="154" y="81" w="6" h="14">
+              <title>°</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="89" y="120">
+              <tooltip>State of the moon on the sky, will be ignored when dynamic sky is enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="moonstate.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="46" y="121" w="33" h="14">
+              <title>State:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="160" y="121" w="128" h="14">
+              <title>(0...1) Full moon = 0.5</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="89" y="160">
+              <tooltip>Rotation of the moon on the sky, will be ignored when dynamic sky is enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="moonrotation.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="27" y="161" w="51" h="14">
+              <title>Rotation:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="154" y="161" w="6" h="14">
+              <title>°</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="89" y="200">
+              <tooltip>Intensity of the moon on the sky, will be ignored when dynamic sky is enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="moonintensity.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="27" y="201" w="52" h="14">
+              <title>Intensity:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="160" y="201" w="294" h="14">
+              <title>(0...1) Will be ignored when dynamic sky is enabled</title>
+            </view>
+            <title>Moon</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="9">
+              <tooltip>Direction of the wind</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="windazimuth.textfield"/>
+            </view>
+            <view type="checkboxview" x="240" y="9" w="112">
+              <tooltip>When enabled, dynamic clouds will be displayed</tooltip>
+              <title>Dynamic Clouds</title>
+              <event baseid="dynamicclouds.checkbox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="7" y="12" w="82" h="14">
+              <title>Wind Azimuth:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="12" w="6" h="14">
+              <title>°</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="40">
+              <tooltip>Default wind speed</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="windspeed.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="270" y="40" w="59" h="14">
+              <title>Coverage:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="340" y="40">
+              <tooltip>Default coverage (0...1) of the dynamic clouds</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="dyncloudcoverage.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="18" y="41" w="71" h="14">
+              <title>Wind Speed:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="41" w="34" h="14">
+              <title>m/sec</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="9" y="89" w="413" h="14">
+              <title>The following settings will be ignored when dynamic clouds are enabled!</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="109" y="120" w="477" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="109" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Texture file path of the first cloud layer, will be ignored when dynamic clouds are enabled</tooltip>
+              <event baseid="cloudlayer1texture.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="120" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the texture file of the first cloud layer, will be ignored when dynamic clouds are enabled</tooltip>
+              <title>...</title>
+              <event baseid="cloudlayer1browse.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="9" y="121" w="90" h="14">
+              <title>Layer1 Texture:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="109" y="149" stickyleft="true" stickyright="false" stickytop="false" stickybottom="false" stickyleftborder="109" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The scale (texture repeats) of the first cloud texture, will be ignored when dynamic clouds are enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="cloudlayer1scale.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="21" y="152" w="77" h="14">
+              <title>Layer1 Scale:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="109" y="180">
+              <tooltip>The scroll speed of the first cloud layer, will be ignored when dynamic clouds are enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="cloudlayer1scroll.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="20" y="181" w="78" h="14">
+              <title>Layer1 Scroll:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="109" y="220" w="477" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="109" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The texture file path of the second cloud layer, will be ignored when dynamic clouds are enabled</tooltip>
+              <event baseid="cloudlayer2texture.textfield"/>
+            </view>
+            <view type="buttonview" x="603" y="220" w="34" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="49" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the texture file of the second cloud layer, will be ignored when dynamic clouds are enabled</tooltip>
+              <title>...</title>
+              <event baseid="cloudlayer2browse.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="9" y="221" w="90" h="14">
+              <title>Layer2 Texture:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="109" y="249">
+              <tooltip>The scale (texture repeats) of the second cloud layer texture, will be ignored when dynamic clouds are enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="cloudlayer2scale.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="21" y="252" w="77" h="14">
+              <title>Layer2 Scale:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="20" y="281" w="78" h="14">
+              <title>Layer2 Scroll:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="109" y="281">
+              <tooltip>The scroll speed of the second cloud layer, will be ignored when dynamic clouds are enabled</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="cloudlayer2scroll.textfield"/>
+            </view>
+            <title>Clouds and Wind</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="129" y="29">
+              <tooltip>The density of the fog effect, using the Exponental^2 fog model &quot;Intensity = 1 / e^((distance*density)^2)&quot;</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="fogdensity.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="49" y="32" w="70" h="14">
+              <title>Fog Density:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="194" y="32" w="45" h="14">
+              <title>(Exp^2)</title>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="129" y="64">
+              <tooltip>The color of the fog effect, will be ignored when dynamic sky is enabled.</tooltip>
+              <event baseid="fog.colorfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="61" y="72" w="58" h="14">
+              <title>Fog Color:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="129" y="120">
+              <tooltip>The default rain intensity</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="rainintensity.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="38" y="121" w="81" h="14">
+              <title>Rain Intensity:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="129" y="149">
+              <tooltip>The default snow intensity</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="snowintensity.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="32" y="152" w="86" h="14">
+              <title>Snow Intensity:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="129" y="180">
+              <tooltip>The default thunder intensity</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="thunderintensity.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="15" y="181" w="104" h="14">
+              <title>Thunder Intensity:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="180" y="72" w="264" h="14">
+              <title>(Will be ignored when dynamic sky is enabled)</title>
+            </view>
+            <title>FX</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="labelview" halign="left" valign="top" x="400" y="14" w="38" h="14" stickyleft="true" stickyright="false" stickytop="true" stickybottom="false" stickyleftborder="400" stickyrightborder="0" stickytopborder="14" stickybottomborder="0">
+              <title>Layers</title>
+            </view>
+            <view type="checkboxview" x="20" y="20" w="152">
+              <tooltip>When enabled, a generated background terrain object will be displayed</tooltip>
+              <title>Generated Background</title>
+              <event baseid="generatedbackground.checkbox"/>
+            </view>
+            <view type="borderview" borderstyle="normal" x="400" y="32" w="277" h="242" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="400" stickyrightborder="9" stickytopborder="32" stickybottomborder="40">
+              <view type="scrollview" x="0" y="0" w="273" h="239" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="listview" wideselection="true" selectmode="single" eleminsettop="1" eleminsetbottom="1" eleminsetleft="1" eleminsetright="1" x="0" y="0" w="273" h="239">
+                  <event baseid="genbolayers.list"/>
+                </view>
+              </view>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="49">
+              <tooltip>The minimum height of the generated background terrain object</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="genbominheight.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="320" y="49" w="49">
+              <tooltip>The inner and outer fade slopes control how the heights will be blended from the lower inner to higher outer regions</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="innerfadeslope.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="21" y="52" w="67" h="14">
+              <title>Min. Height:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="52" w="22" h="14">
+              <title>unit</title>
+              <event baseid="genbominheightunit.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="210" y="52" w="99" h="14">
+              <title>Inner Fade Slope:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="80">
+              <tooltip>The maximum height of the generated background terrain</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="genbomaxheight.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="320" y="80" w="49">
+              <tooltip>The inner and outer fade slopes control how the heights will be blended from the lower inner to higher outer regions</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="outerfadeslope.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="18" y="81" w="71" h="14">
+              <title>Max. Height:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="81" w="22" h="14">
+              <title>unit</title>
+              <event baseid="genbomaxheightunit.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="206" y="81" w="102" h="14">
+              <title>Outer Fade Slope:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="220" y="112" w="82" h="14">
+              <title>Fade Function:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="120">
+              <tooltip>The size of the base frequency of the perlin noise used for the generated background</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="genboperlinsize.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="25" y="121" w="63" h="14">
+              <title>Perlin Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="121" w="22" h="14">
+              <title>unit</title>
+              <event baseid="genboperlinsizeunit.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="205" y="129" w="43" h="14">
+              <title>Backgr.</title>
+            </view>
+            <view type="borderview" borderstyle="normal" x="252" y="129" w="100" h="100">
+              <view type="canvasview" x="0" y="0" w="96" h="97" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="fadefunction.canvas"/>
+              </view>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="149">
+              <tooltip>The perlin persistence parameter controls how the perlin noise frequencies decay</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="genbopersistence.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="19" y="152" w="69" h="14">
+              <title>Persistence:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="180">
+              <tooltip>Offsets to the perlin noise function</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="genboperlinoffsetx.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="3" y="181" w="86" h="14">
+              <title>Perlin Offset X:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="181" w="22" h="14">
+              <title>unit</title>
+              <event baseid="genboperlinoffsetxunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="100" y="209">
+              <tooltip>Offsets to the perlin noise function</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="genboperlinoffsetz.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="3" y="212" w="86" h="14">
+              <title>Perlin Offset Z:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="164" y="212" w="22" h="14">
+              <title>unit</title>
+              <event baseid="genboperlinoffsetzunit.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="208" y="214" w="41" h="14">
+              <title>Terrain</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="252" y="232" w="65" h="14">
+              <title>Distance -&gt;</title>
+            </view>
+            <view type="buttonview" x="20" y="269" w="109">
+              <tooltip>Open the river editor</tooltip>
+              <title>Rivers...</title>
+              <event baseid="genborivers.button"/>
+            </view>
+            <view type="buttonview" x="400" y="281" w="29" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="400" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+              <tooltip>Add a background terrain layer</tooltip>
+              <title>+</title>
+              <event baseid="genboaddlayer.button"/>
+            </view>
+            <view type="buttonview" x="434" y="281" w="29" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="434" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+              <tooltip>Remove a background terrain layer</tooltip>
+              <title>-</title>
+              <event baseid="genboremovelayer.button"/>
+            </view>
+            <view type="buttonview" x="617" y="281" w="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="9" stickytopborder="0" stickybottomborder="9">
+              <tooltip>Open the background terrain layer settings</tooltip>
+              <title>Settings</title>
+              <event baseid="genbolayersettings.button"/>
+            </view>
+            <title>Background</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="borderview" borderstyle="smallWithTitle" x="9" y="9" w="449" h="296" stickyleft="false" stickyright="false" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="9" stickybottomborder="9">
+              <view type="view" x="0" y="0" w="447" h="278" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="borderview" borderstyle="normal" x="9" y="9" w="280" h="229" stickyleft="false" stickyright="false" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="9" stickybottomborder="40">
+                  <view type="scrollview" x="0" y="0" w="276" h="226" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                    <view type="listview" wideselection="true" selectmode="single" eleminsettop="1" eleminsetbottom="1" eleminsetleft="1" eleminsetright="1" x="0" y="0" w="276" h="226" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                      <event baseid="objects.list"/>
+                    </view>
+                  </view>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="369" y="20" w="49">
+                  <tooltip>Location (X,Z) of the background scene object expressed as azimuth angle and distance (Polar coordinates)</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="objectazimuth.textfield"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="309" y="21" w="50" h="14">
+                  <title>Azimuth:</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="424" y="21" w="6" h="14">
+                  <title>°</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="369" y="49" w="49">
+                  <tooltip>Location (X,Z) of the background scene object expressed as azimuth angle and distance (Polar coordinates)</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="objectdistance.textfield"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="307" y="52" w="52" h="14">
+                  <title>Distance:</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="424" y="52" w="22" h="14">
+                  <title>unit</title>
+                  <event baseid="objectdistanceunit.label"/>
+                </view>
+                <view type="checkboxview" x="300" y="81" w="139">
+                  <tooltip>When enabled, the height will be used as a difference from the background terrain height at the object&apos;s position</tooltip>
+                  <title>Height at Bg.-Terrain</title>
+                  <event baseid="objectlockonbgterrain.checkbox"/>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="369" y="109" w="49">
+                  <tooltip>Height (Y-Pos) of the object</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="objectheight.textfield"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="319" y="112" w="40" h="14">
+                  <title>Height:</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="424" y="112" w="22" h="14">
+                  <title>unit</title>
+                  <event baseid="objectheightunit.label"/>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="369" y="140" w="49">
+                  <tooltip>Rotation of the object around Y-Axis</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="objectrotation.textfield"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="307" y="141" w="51" h="14">
+                  <title>Rotation:</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="424" y="141" w="6" h="14">
+                  <title>°</title>
+                </view>
+                <view type="buttonview" x="9" y="245" w="29" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+                  <tooltip>Add a scene object to the background</tooltip>
+                  <title>+</title>
+                  <event baseid="addobject.button"/>
+                </view>
+                <view type="buttonview" x="49" y="245" w="29" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+                  <tooltip>Remove a scene object from the background</tooltip>
+                  <title>-</title>
+                  <event baseid="removeobject.button"/>
+                </view>
+              </view>
+              <title>Background Scene Objects</title>
+            </view>
+            <view type="borderview" borderstyle="smallWithTitle" x="469" y="9" w="208" h="296" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="469" stickyrightborder="9" stickytopborder="9" stickybottomborder="9">
+              <view type="view" x="0" y="0" w="206" h="278" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="labelview" halign="left" valign="top" x="9" y="6" w="39" h="14">
+                  <title>Plant1:</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="false" x="9" y="24" w="188" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="9" stickyrightborder="9" stickytopborder="0" stickybottomborder="0">
+                  <tooltip>File path of background plant object</tooltip>
+                  <event baseid="bgtree1.textfield"/>
+                </view>
+                <view type="buttonview" x="9" y="52" w="34">
+                  <tooltip>Select the background plant object</tooltip>
+                  <title>...</title>
+                  <event baseid="browsebgtree1.button"/>
+                </view>
+                <view type="sliderview" x="69" y="54" w="103" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="69" stickyrightborder="34" stickytopborder="0" stickybottomborder="0">
+                  <tooltip>Selects the amount of objects</tooltip>
+                  <event baseid="bgtree1.slider"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="52" y="56" w="17" h="14">
+                  <title>0%</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="173" y="56" w="31" h="14" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="2" stickytopborder="0" stickybottomborder="0">
+                  <title>100%</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="9" y="96" w="39" h="14">
+                  <title>Plant2:</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="false" x="9" y="114" w="188" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="9" stickyrightborder="9" stickytopborder="0" stickybottomborder="0">
+                  <tooltip>File path of background plant object</tooltip>
+                  <event baseid="bgtree2.textfield"/>
+                </view>
+                <view type="buttonview" x="9" y="141" w="34">
+                  <tooltip>Select the background plant object</tooltip>
+                  <title>...</title>
+                  <event baseid="browsebgtree2.button"/>
+                </view>
+                <view type="sliderview" x="69" y="144" w="103" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="69" stickyrightborder="34" stickytopborder="0" stickybottomborder="0">
+                  <tooltip>Selects the amount of objects</tooltip>
+                  <event baseid="bgtree2.slider"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="52" y="146" w="17" h="14">
+                  <title>0%</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="173" y="146" w="31" h="14" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="2" stickytopborder="0" stickybottomborder="0">
+                  <title>100%</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="9" y="186" w="39" h="14">
+                  <title>Plant3:</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="false" x="9" y="204" w="188" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="9" stickyrightborder="9" stickytopborder="0" stickybottomborder="0">
+                  <tooltip>File path of the background plant object</tooltip>
+                  <event baseid="bgtree3.textfield"/>
+                </view>
+                <view type="buttonview" x="9" y="232" w="34">
+                  <tooltip>Select the background plant object</tooltip>
+                  <title>...</title>
+                  <event baseid="browsebgtree3.button"/>
+                </view>
+                <view type="sliderview" x="69" y="234" w="103" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="69" stickyrightborder="34" stickytopborder="0" stickybottomborder="0">
+                  <tooltip>Selects the amount of objects</tooltip>
+                  <event baseid="bgtree3.slider"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="52" y="236" w="17" h="14">
+                  <title>0%</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="173" y="236" w="31" h="14" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="2" stickytopborder="0" stickybottomborder="0">
+                  <title>100%</title>
+                </view>
+              </view>
+              <title>Generated Background Plants</title>
+            </view>
+            <title>Bg. Objects</title>
+          </view>
+          <view type="view" x="0" y="0" w="686" h="314" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="borderview" borderstyle="normal" x="9" y="9" w="668" h="265" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="9" stickyrightborder="9" stickytopborder="9" stickybottomborder="40">
+              <view type="scrollview" x="0" y="0" w="664" h="262" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="listview" wideselection="true" selectmode="single" eleminsettop="1" eleminsetbottom="1" eleminsetleft="1" eleminsetright="1" x="0" y="0" w="664" h="262" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                  <event baseid="scripts.list"/>
+                </view>
+              </view>
+            </view>
+            <view type="buttonview" x="9" y="281" w="89" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="9" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+              <tooltip>Adds a script to the environment</tooltip>
+              <title>Add</title>
+              <event baseid="addscriptdesc.button"/>
+            </view>
+            <view type="buttonview" x="109" y="281" w="89" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="109" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+              <tooltip>Adds a script (from a script description file) to the environment</tooltip>
+              <title>Add From File</title>
+              <event baseid="addscriptdescfile.button"/>
+            </view>
+            <view type="buttonview" x="209" y="281" w="89" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="209" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+              <tooltip>Removes a script from the environment</tooltip>
+              <title>Remove</title>
+              <event baseid="removescript.button"/>
+            </view>
+            <view type="buttonview" x="309" y="281" w="89" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="309" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+              <tooltip>Edit script description settings</tooltip>
+              <title>Settings</title>
+              <event baseid="scriptsettings.button"/>
+            </view>
+            <title>Scripts</title>
+          </view>
+        </view>
+        <view type="buttonview" x="10" y="366" w="69" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="9" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+          <tooltip>Start a new and clean environment</tooltip>
+          <title>New...</title>
+          <event baseid="new.button"/>
+        </view>
+        <view type="buttonview" x="90" y="366" w="69" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="69" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+          <tooltip>Open an existing environment</tooltip>
+          <title>Open...</title>
+          <event baseid="open.button"/>
+        </view>
+        <view type="buttonview" x="170" y="366" w="69" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+          <tooltip>Save the changes to the environment file</tooltip>
+          <title>Save</title>
+          <event baseid="save.button"/>
+        </view>
+        <view type="buttonview" x="250" y="366" w="69" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+          <tooltip>Save the environment to a different file</tooltip>
+          <title>Save As...</title>
+          <event baseid="saveas.button"/>
+        </view>
+        <view type="buttonview" x="330" y="366" w="69" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+          <tooltip>Closes the file</tooltip>
+          <title>Close File</title>
+          <event baseid="closefile.button"/>
+        </view>
+        <view type="buttonview" x="410" y="366" w="69" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+          <title>Help</title>
+          <event baseid="gui.help"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

@@ -1,0 +1,109 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Script Description Editor</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<a href="editor.html">Editor</a>
+<a href="scriptingtab.html">Scripting Tab</a>
+<br>
+<br>
+<h2>Script Description Editor</h2>
+
+This window is used to create script description files (NL2SCRIPT). This file type is required when creating editor plugins. Reusable scripts designed for Play Mode might also benefit from a NL2SCRIPT description file.
+
+
+<ul>
+  <li><a href="#mainbuttons">Main Buttons</a></li>
+  <li><a href="#generaltab">General Tab</a></li>
+  <li><a href="#resourcetab">Resource Tab</a></li>
+</ul>
+
+<br>
+<hr>
+
+<a name="mainbuttons"></a>
+<h3>Main Buttons</h3>
+
+<h4>New</h4>
+Start a new NL2SCRIPT file.
+
+<br>
+<br>
+
+<h4>Open</h4>
+Open an existing NL2SCRIPT file.
+
+<br>
+<br>
+
+<h4>Save</h4>
+Save the current settings to the NL2SCRIPT file.
+
+<br>
+<br>
+
+<h4>Close</h4>
+Close the current NL2SCRIPT file.
+
+<br>
+<br>
+
+<h4>Help</h4>
+Display this help window.
+
+<br>
+<br>
+<hr>
+
+<a name="generaltab"></a>
+<h3>General Tab</h3>
+
+<h4>Script Class</h4>
+The nlvm file with the scripted program code. When using the script for coasters, environments or scene objects, the class inside the nlvm file must extend from the <i>com.nolimitscoaster.Script</i> class. If the script is meant to be executed from the editor, it needs to implement the <i>public static void main();</i> method.
+
+<br>
+<br>
+
+<h4>Class Path</h4>
+The root folder of all nlvm files used by the script. This can be left empty. When it is left empty, the class path is identical to the folder the selected script class file is located in.
+
+<br>
+<br>
+
+<h4>Description</h4>
+Enter a description to be shown inside the <a href="filebrowser.html">File Browser</a>.
+
+<br>
+<br>
+
+<h4>Preview</h4>
+Select a thumbnail preview image to be shown inside the <a href="filebrowser.html">File Browser</a>.
+
+<br>
+<br>
+
+<h4>Private Virtual Machine</h4>
+When this is enabled, the script instance will run in its own virtual machine. When turned off (default), all scripts using the same class path will run in a shared virtual machine and will share global (static) variables. Sharing the virtual machine has the advantage of lower loading times. Private virtual machines are only required for backwards compatibility and special cases where each script requires its own set of global variables. When unsure turn this option off.
+
+<br>
+<br>
+<hr>
+
+<a name="resourcetab"></a>
+<h3>Resource Files Tab</h3>
+An optional list of files (typically sound files) that are accessed by the script. This list is used by the package manager to help detect what resource files are used by the script, so that they can be added to a package automatically.
+Note that the package manager is smart enough to automatically detect resource files from constant strings used inside the scripts. When scripts do not use any resource files or when only constant strings are used as paths to resource files, the resource file list can be left empty.
+
+<br>
+<br>
+<br>
+
+</body>
+</html>

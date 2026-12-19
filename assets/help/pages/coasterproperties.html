@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Coaster Properties</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<a href="editor.html">Editor</a>
+<a href="coastertab.html">Coaster Tab</a>
+<br>
+<br>
+<h2>Coaster Properties</h2>
+<ul>
+  <li><a href="#infotab">Info Tab</a></li>
+  <li><a href="#styletab">Style Tab</a></li>
+  <li><a href="#modetab">Mode Tab</a></li>
+  <li><a href="#trainstab">Trains Tab</a></li>
+  <li><a href="#trainstab">Colors Tab</a></li> 
+  <li><a href="#scriptstab">Scripts Tab</a></li>
+  <li><a href="#statisticstab">Statistics Tab</a></li>
+</ul>
+
+<hr>
+
+<a name="infotab"></a>
+<h3>Info Tab</h3>
+Using this tab you can change the name of your coaster and enter a description.
+
+<br>
+<br>
+<hr>
+
+<a name="styletab"></a>
+<h3>Style Tab</h3>
+Choose from dozens of available coaster styles on this tab.  This will configure the track and trains for the entire coaster.  The <b>Worn Type</b> box changes how new or worn out your coaster's rails look.  This lets you make a coaster look brand new or old and rusty.  The <b>Rail Type</b> option allows you to choose between standard rails and rails with an accent stripe painted on them (not applicable to wooden coaster styles). 
+
+<br>
+<br>
+<hr>
+
+<a name="modetab"></a>
+<h3>Mode Tab</h3>
+The Mode tab configures how your coaster operates and how you control banking.  
+<b>Operation Mode</b> allows you to choose between a normal full-circuit coaster, an open ended shuttle coaster (where the track is not a complete circuit), and a scripted mode for advanced users. Scripted mode will require a script assigned to the coaster that implements the role of a block system controller (See the park called 'Script Park' in the installation folder for reference).
+<br>
+<br>
+<b>Physics Model</b> sets how your coaster loses speed.  Below the model you see the values it uses with the current coaster style.  They can only be edited when <i>Custom</i> is selected.
+<ul>
+  <li><i>Standard Air Drag</i> is the recommended model.  Fast trains lose noticeably more speed than slow ones, like on a real coaster.</li>
+  <li><i>Low Air Drag</i> has only a fifth of the air resistance.  Trains keep their speed better on long and fast layouts.</li>
+  <li><i>Custom</i> lets you enter the values yourself.  It starts with the values of the model that was selected before.</li>
+  <li><i>Linear Drag</i> adds a loss that rises evenly with speed.  Coasters built with older versions of NoLimits may need it to keep their speeds.</li>
+  <li><i>Per-Bogie Friction</i> is a legacy model.  Its values count per bogie and are multiplied by the number of bogies of the first train, so longer trains lose more speed.</li>
+</ul>
+<ul>
+  <li><b>Rolling Resistance</b> (m/m) costs the same speed at any speed.</li>
+  <li><b>Linear Term</b> (1/s) grows evenly with speed.</li>
+  <li><b>Air Drag</b> (1/m) grows with the square of the speed.</li>
+</ul>
+<b>Spline Position</b> allows you to choose how far away from the centerline the track banks.  Below the drop down list you see the offsets in effect.  They can only be edited when <i>Custom</i> is selected.
+<ul>
+  <li><i>Center of Rails</i> allows users to emulate older building styles.</li>
+  <li><i>Heartline of Coaster Style</i> is recommended.  The offsets depend on the coaster style.</li>
+  <li><i>Custom</i> lets you enter the offsets yourself.  It starts with the offsets of the choice that was selected before.</li>
+</ul>
+
+<br>
+<br>
+
+<hr>
+
+<a name="trainstab"></a>
+<h3>Trains Tab</h3>
+This tab controls the configuration of trains for the coaster.  You can specify the <b>number of trains</b> and the <b>number of cars per train</b>.  Some trains are limited to a set number of cars per train, and others require a certain minimum.  
+<br>
+<br>
+The <b>Train...</b> menu allows you to configure individual color settings for each train.  Choose the train you would like to change from the drop down menu, then click <b>Color Setup</b>.  Click <b>Individual Color</b> check box if you want this train to use custom settings instead of the colors specified for the entire coaster.  You can also specify individual custom textures for the train here.
+<br>
+<br>
+The <b>Car...</b> menu allows you to configure individual colors for each car in much the same way that the train settings work.
+<br>
+<br>
+Check the <b>Run Backwards</b> check box to turn the selected train backwards.  Check the <b>Removed From Track</b> check box to remove this train from the track.
+<br>
+<br>
+<b>Start Block</b> allows you to specify where this train will start when you load the park.  If you do not specify a starting block, the program will determine starting locations for you.
+
+<br>
+<br>
+
+
+<hr>
+
+<a name="colorstab"></a>
+<h3>Colors Tab</h3>
+This tab allows you to configure the colors for your coaster.  Clicking on a box next to an option brings up the <a href="colorpanel.html">Color Picker panel</a>. 
+<br>
+<br>
+<ul>
+
+  <li><b>Wireframe Track</b> - Sets the color of the wireframe track when this is not the selected coaster.  This is useful when you have multiple coasters in the map that are in wireframe mode to tell them apart.</li>
+  <li><b>Rails</b> - Sets the color for the rails.</li>
+  <li><b>Cross Ties</b> - Sets the color for the cross ties of the coaster.</li>
+  <li><b>Main Spine</b> - Sets the color for the main spine of the coaster.  Note that not all coaster styles have a main spine.</li>
+  <li><b>Car</b> - Sets the primary car color on coaster trains.</li>
+  <li><b>Seat</b> - Sets the seat color for coaster trains.</li>
+  <li><b>Harness</b> - Sets the color for restraint pads/bars on the coaster trains.</li>
+  <li><b>Bogie</b> - Sets the color of the coaster bogies, the structures that the wheels mount to.</li>
+  <li><b>Chassis</b> - Sets the color of coaster chassis.  These are typically steel frames of the coaster trains.  Note that not all coaster styles use the Chassis color.</li>
+  <li><b>Tunnel</b> - Sets the color for tunnels.</li>
+  <li><b>Handrails</b> - Sets the color for handrails on catwalks. </li>
+  <li><b>Catwalks</b> - Sets the color for catwalks and platforms.</li>
+  <li><b>Spine Color Scheme</b> - Select coaster styles offer options to display different color accents on the square box spine.</li>
+</ul>
+
+<br>
+
+<hr>
+
+<a name="scriptstab"></a>
+<h3>Scripts Tab</h3>
+This <a href="scriptstab.html">tab</a> allows advanced users to add scripts to the coaster. 
+
+<br>
+<br>
+
+<hr>
+
+<a name="statisticstab"></a>
+<h3>Statistics Tab</h3>
+This tab displays the total track length, the total length excluding storage tracks, the maximum height of the coaster, and the minimum height of the coaster.
+
+</body>
+</html>

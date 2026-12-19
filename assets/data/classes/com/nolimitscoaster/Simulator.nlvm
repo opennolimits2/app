@@ -1,0 +1,697 @@
+package com.nolimitscoaster;
+
+import nlvm.util.Vector;
+
+/**
+ * Used to access the Simulator Mode API
+ *
+ * This is the class for accessing functionality that can be used in Sim Mode (play mode)
+ */
+public final class Simulator
+{
+
+  // package private
+  Simulator() 
+  {
+  }
+
+  /**
+   * Gets the field of view angle of the view camera on the x axis
+   *
+   * @return fiel of view angle in radians
+   * @since 2.6.7.1
+   */
+  public native final float getFieldOfViewXAngle();
+  
+  /**
+   * Gets the field of view angle of the view camera on the y axis
+   *
+   * @return fiel of view angle in radians
+   * @since 2.6.7.1
+   */  
+  public native final float getFieldOfViewYAngle();
+
+  /**
+   * Gets the position of the viewer.
+   *
+   * @param pos will receive the position. Must not be null.
+   */
+  public native final void getViewPos(nlvm.math3d.Vector3f pos);
+  
+  
+  /**
+   * Gets the orientation and position of the viewer as a matrix.
+   *
+   * @param matrix receives the viewer's camera matrix. Must not be null.
+   *
+   * @since 2.0.5.6
+   */
+  public native final void getViewMatrix(nlvm.math3d.Matrix4x4f matrix);
+  
+  
+  /**
+   * Checks if the viewer is inside a sphere.
+   * Can be used for quickly testing if the viewer is inside a sphere. This is faster than a manual computation using getViewPos.
+   *
+   * @param center the center of a sphere in world coordinates (meters). Must not be null.
+   * @param range the radius of a sphere in meters.
+   *
+   * @since 2.5.6.0
+   */  
+  public native final bool isViewerInsideSphere(nlvm.math3d.Vector3f center, float radius);
+  
+  /**
+   * Gets the height of the terrain at coordinates x,z in meters
+   *
+   * @param x coordinate x in meters
+   * @param z coordinate z in meters
+   *   
+   * @return height (y) in meters at x,z
+   */
+  public native final float getTerrainHeight(float x, float z);
+  
+  /**
+   * Gets the height of the terrain at coordinates x,z in meters and also returns the normal vector
+   *
+   * @param x coordinate x in meters
+   * @param z coordinate z in meters
+   * @param smoothNormal When true, the normal will be interpolated smoothly (using Phong), otherwise it is flat just like the polygons inside the program.
+   * @param normal receives the normal vector at the terrain coordinates. May be null.
+   *
+   * @return height (y) in meters at x,z
+   *
+   * @since 2.2.4.0
+   */
+  public native final float getTerrainHeightAndNormal(float x, float z, bool smoothNormal, nlvm.math3d.Vector3f normal);
+
+  /**
+   * Gets the approximated height of the terrain at coordinates x,z in meters.
+   * This method is faster than getTerrainHeight and getTerrainHeightAndNormal but returns less precise values.
+   * The normal vector is optional. Just like the height, it will only be approximated and therefore might be less precise than the real terrain normal.
+   *
+   * @param x coordinate x in meters
+   * @param z coordinate z in meters
+   * @param normal receives the approximated normal vector at the terrain coordinates. May be null when the normal vector is not required.
+   *   
+   * @return height (y) in meters at x,z
+   *
+   * @since 2.2.4.0
+   */
+  public native final float getTerrainHeightAndNormalApprox(float x, float z, nlvm.math3d.Vector3f normal);  
+  
+  /**
+   * Returns the current overall simulation time from start of the simulation
+   * @return simulation time in seconds starting from 0
+   */
+  public native double getCurAbsSimulationTimeSec();
+
+  /**
+   * Returns the current simulation speed
+   * @return simulation speed factor (1 = standard speed)
+   * @since 2.5.5.1
+   */
+  public native final float getCurSimulationSpeed();  
+  
+  /**
+   * Returns the current tick step time of the current frame in seconds
+   * @return simulation time since last frame in seconds
+   */
+  public native final float getCurSimulationTickSec();
+  
+  /**
+   * Returns the current tick step time (not affected by simulation speed) of the current frame in seconds
+   * It is similar to getCurSimulationTickSec() divided by getCurSimulationSpeed().
+   * Used only in rare cases. In most cases getCurSimulationTickSec() is the better choice.
+   * @return time (not affected by simulation speed) since last frame in seconds
+   * @since 2.5.5.1
+   */
+  public native final float getCurUnscaledTickSec();  
+  
+  /**
+   * Returns if the simulation is paused. It can be called from Script.onLateUpdate, which gets called even when paused.
+   * @return true when simulation is paused, false otherwise.
+   * @since 2.6.6.8
+   */
+  public native final bool isPaused();    
+  
+  /**
+   * Returns the current wind speed in meters per second
+   * @return wind speed (in meters per second)
+   */
+  public native final float getCurWindSpeed();
+
+  /**
+   * Returns the current wind direction
+   * @return wind direction in azimuth angle (in radians)
+   */
+  public native final float getCurWindAzimuth();
+  
+  /**
+   * Returns the current sun elevation
+   * @return sun elevation angle (in radians)
+   */
+  public native final float getCurSunElevation();
+
+  /**
+   * Returns the current sun direction
+   * @return sun azimuth angle (in radians)
+   */
+  public native final float getCurSunAzimuth();  
+  
+  /**
+   * Returns the current time of day
+   * @return time of day in decimal hours (0..24), e.g. 6.2f corresponds to 6:12h
+   */
+  public native final float getCurTimeOfDay();  
+  
+  /**
+   * Sets the current time of day
+   * @param t time of day in decimal hours (0..24), e.g. 6.2f corresponds to 6:12h
+   * @since 2.6.2.0
+   */  
+  public native void setCurTimeOfDay(float t);
+  
+  /**
+   * Returns the rain intensity 
+   * @return intensity of rain (0..1)
+   */  
+  public native final float getRainIntensity();
+  
+  /**
+   * Sets the rain intensity
+   * @param f intensity of rain (0..1)
+   */  
+  public native final void setRainIntensity(float f);
+  
+  /**
+   * Returns the snow intensity 
+   * @return intensity of snow (0..1)
+   */  
+  public native final float getSnowIntensity();
+  
+  /**
+   * Sets the snow intensity
+   * @param f intensity of snow (0..1)
+   */  
+  public native final void setSnowIntensity(float f);
+  
+  /**
+   * Returns the wind intensity 
+   * @return intensity of wind (0..1), 1 corresponds to 12 bft
+   */  
+  public native final float getWindIntensity();
+  
+  /**
+   * Sets the wind intensity 
+   * @param f intensity of wind (0..1), 1 corresponds to 12 bft
+   */  
+  public native final void setWindIntensity(float f);
+  
+  /**
+   * Returns the overcast intensity 
+   * @return intesity of weather overcast (0..1)
+   */  
+  public native final float getOvercastIntensity();
+  
+  /**
+   * Sets the overcast intensity
+   * @param f intensity of weather overcast (0..1)
+   */  
+  public native final void setOvercastIntensity(float f);
+  
+  /**
+   * Returns the cloud intensity 
+   * @return intensity of clouds (0..1)
+   */  
+  public native final float getCloudIntensity();
+  
+  /**
+   * Sets the cloud intensity 
+   * @param f intensity of clouds (0..1)
+   */  
+  public native final void setCloudIntensity(float f);
+  
+  /**
+   * Returns the thunder intensity 
+   * @return intensity of thunder (0..1)
+   */  
+  public native final float getThunderIntensity();
+  
+  /**
+   * Sets the thunder intensity 
+   * @param f intensity of thunder (0..1)
+   */  
+  public native final void setThunderIntensity(float f);  
+
+  /**
+   * Returns the fog intensity 
+   * @return intensity of fog (0..1)
+   */  
+  public native final float getFogIntensity();
+  
+  /**
+   * Sets the fog intensity 
+   * @param f intensity of fog (0..1)
+   */  
+  public native final void setFogIntensity(float f);
+  
+  /**
+   * Gets a handle to a scene object instance using an internal entity ID
+   *
+   * @param id entity ID of scene object instance
+   * @return scene object instance handle, or null if there is no scene object instance with that ID
+   */
+  public final SceneObject getSceneObjectForEntityId(int id)
+  {
+    if (id != 0)
+    {
+      SceneObject sco;
+      // check if we already have that scene object
+      if (entities != null)
+      {
+        int c = entities.size();
+        for (int i=0; i<c; ++i)
+        {
+          Object obj = entities.elementAt(i);
+          if (obj instanceof SceneObject)
+          {
+            sco = (SceneObject) obj;
+            if (sco.getEntityId() == id)
+            {
+              return sco;
+            }
+          }
+        } 
+      }
+    
+      if (internIsSCO(id))
+      {
+        if (entities == null)
+        {
+          entities = new Vector();
+        }
+        sco = new SceneObject(id);
+        entities.addElement(sco);
+        return sco;
+      }
+    }
+    
+    return null;
+  }
+  
+  private final static String getFullEntityNameForSceneObject(String name)
+  {
+    return "scenery/" + Entity.quoteName(name);
+  }
+  
+  /**
+   * Gets a handle to the first scene object instance having the name
+   * @param name name of scene object instance as specified in editor
+   * @return scene object instance handle, or null if there is no scene object instance with that name
+   */
+  public final SceneObject getSceneObject(String name) 
+  {
+    return getSceneObjectForEntityId(Entity.getEntityIdForName(getFullEntityNameForSceneObject(name)));
+  }  
+  
+  /**
+   * Gets an array with all handles of scene objects instances having the same name
+   * @param name name of scene object instances as specified in editor
+   * @return scene object instance handle array. Returns empty array if there is no scene object instance with that name. Never returns null.
+   * @since 2.5.5.0
+   */  
+  public final SceneObject[] getSceneObjectsWithName(String name)
+  {
+    SceneObject[] ret = null;
+    int[] entities = Entity.getEntityIdsForName(getFullEntityNameForSceneObject(name));
+    if ((entities != null) && (entities.length > 0))
+    {
+      nlvm.util.Vector vec = new nlvm.util.Vector();
+      
+      int c;
+      
+      c = entities.length;
+      for (int i=0; i<c; ++i)
+      {
+        SceneObject obj = getSceneObjectForEntityId(entities[i]);
+        if (obj != null)
+        {
+          vec.addElement(obj);
+        }
+      }
+      
+      c = vec.size();
+      ret = new SceneObject[c];
+      for (int i = 0; i < c; ++i)
+      {
+        ret[i] = (SceneObject)vec.elementAt(i);
+      }
+    }
+    else
+    {
+      ret = new SceneObject[0];
+    }
+    return ret;
+  }
+  
+  /**
+   * Gets an array with all handles of scene objects instances having the same unique identifier
+   * @param identifier A string that was specified as a unique identifier in the NL2SCO editor
+   * @return scene object instance handle array. Returns empty array if there is no scene object instance with that identifier. Never returns null.
+   * @since 2.6.6.5
+   */  
+  public final SceneObject[] getSceneObjectsWithUniqueIdentifier(String identifier)
+  {
+    SceneObject[] ret = null;
+    int[] entities = internGetSceneObjectEntityIdsForUniqueIdentifier(identifier);
+    if ((entities != null) && (entities.length > 0))
+    {
+      nlvm.util.Vector vec = new nlvm.util.Vector();
+      
+      int c;
+      
+      c = entities.length;
+      for (int i=0; i<c; ++i)
+      {
+        SceneObject obj = getSceneObjectForEntityId(entities[i]);
+        if (obj != null)
+        {
+          vec.addElement(obj);
+        }
+      }
+      
+      c = vec.size();
+      ret = new SceneObject[c];
+      for (int i = 0; i < c; ++i)
+      {
+        ret[i] = (SceneObject)vec.elementAt(i);
+      }
+    }
+    else
+    {
+      ret = new SceneObject[0];
+    }
+    return ret;
+  }  
+
+  /**
+   * Gets a handle to a coaster using an internal entity ID
+   * @param id entity ID of coaster
+   * @return coaster handle, or null if there is no coaster with that ID
+   */
+  public final Coaster getCoasterForEntityId(int id)
+  {
+    Coaster coast;
+    if (id == 0) return null;
+    // check if we already have that coaster
+    if (entities != null)
+    {
+      int c = entities.size();
+      for (int i=0; i<c; ++i)
+      { 
+        Object obj = entities.elementAt(i);
+        if (obj instanceof Coaster)
+        {
+          coast = (Coaster)obj;
+          if (coast.getEntityId() == id)
+          {
+            return coast;
+          }
+        }
+      }
+    }
+    
+    if (internIsCoaster(id))
+    {
+      if (entities == null)
+      {
+        entities = new Vector();
+      }
+      coast = new Coaster(id);
+      entities.addElement(coast);
+      return coast;    
+    }
+    
+    return null;
+  }
+
+  /**
+   * Gets a handle to a track trigger using an internal entity ID
+   * @param id entity ID of track trigger
+   * @return track trigger handle, or null if there is no track trigger with that ID
+   */
+  public final TrackTrigger getTrackTriggerForEntityId(int id)
+  {
+    TrackTrigger trig;
+    if (id == 0) return null;
+    // check if we already have that trigger
+    if (entities != null)
+    {
+      int c = entities.size();
+      for (int i=0; i<c; ++i)
+      { 
+        Object obj = entities.elementAt(i);
+        if (obj instanceof TrackTrigger)
+        {
+          trig = (TrackTrigger)obj;
+          if (trig.getEntityId() == id)
+          {
+            return trig;
+          }
+        }
+      }
+    }
+
+    if (internIsTrackTrigger(id))
+    {
+      if (entities == null)
+      {
+        entities = new Vector();
+      }
+      trig = new TrackTrigger(id);
+      entities.addElement(trig);
+      return trig;
+    }
+    return null;
+  }
+
+  /**
+   * Gets a handle to a coaster using a name
+   * @param name name of coaster as specified in editor
+   * @return coaster handle, or null if there is no coaster with that name
+   */
+  public final Coaster getCoaster(String name) 
+  {
+    return getCoasterForEntityId(Entity.getEntityIdForName("coaster/" + Entity.quoteName(name)));
+  }
+  
+  /**
+   * Returns the number of coasters
+   * @return Number of coasters
+   * @since 2.2.3.5
+   */  
+  public native final int getCoasterCount();
+  
+  /**
+   * Returns a coaster at index
+   * @param n Index of coaster from 0...getCoasterCount()-1 
+   * @return Coaster or null if invalid index
+   * @since 2.2.3.5
+   */    
+  public final Coaster getCoasterAt(int n)
+  {
+    return getCoasterForEntityId(internGetCoasterAt(n));
+  }
+  
+  /**
+   * Registers a FrameListener. FrameListeners are callbacks that will be called for each computed frame.
+   * @param listener instance of FrameListener
+   */
+  public final void addFrameListener(FrameListener listener)
+  {
+    if (listener != null)
+    {
+      if (containsFrameListener(listener))
+      {
+        return;
+      }
+      FrameListener[] curArray = m_aFrameListeners;
+      if (curArray == null)
+      {
+        curArray = new FrameListener[1];
+        curArray[0] = listener;
+        m_aFrameListeners = curArray;
+        registerAsFrameListener();
+      }
+      else
+      {
+        int c = curArray.length;
+        FrameListener[] newArray = new FrameListener[c+1];
+        System.arraycopy(curArray, 0, newArray, 0, c);
+        newArray[c] = listener;
+        m_aFrameListeners = newArray;
+      }
+    }
+  }
+
+  /**
+   * Unregister a FrameListener that was previously registered with addFrameListener
+   * @param listener An instance of FrameListener
+   */
+  public final void removeFrameListener(FrameListener listener)
+  {
+    if (containsFrameListener(listener))
+    {
+      FrameListener[] curArray = m_aFrameListeners;
+      int c = curArray.length;
+      if (c == 1)
+      {
+        // last element
+        if (curArray[0] != listener) System.throwRuntimeException("internal error 1");
+        m_aFrameListeners = null;
+        unregisterAsFrameListener();
+      }
+      else
+      {
+        if (c == 0) System.throwRuntimeException("internal error 2");
+        // create a copy because this may be called from onNextFrame
+        FrameListener[] newArray = new FrameListener[c - 1];
+        int j = 0;
+        for (int i = 0; i < c; ++i)
+        {
+          FrameListener a = curArray[i];
+          if (a != listener)
+          {
+            newArray[j++] = a;
+          }
+        }
+        if (j != newArray.length) System.throwRuntimeException("internal error 3");
+        m_aFrameListeners = newArray;
+      }
+    }
+  }  
+
+  /**
+   * Checks if a listener was previously registered with addFrameListener
+   * @param listener An instance of FrameListener
+   * @since 2.6.3.3
+   */
+  public final bool containsFrameListener(FrameListener listener)
+  {
+    FrameListener[] array = m_aFrameListeners;
+    if ((array != null) && (listener != null))
+    {
+      int i = array.length;
+      while (i != 0)
+      {
+        --i;
+        if (array[i] == listener)
+        {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+  
+  /**
+   * This is an internal method.
+   * Never call this method directly. It will be called by the internal framework only.
+   */
+  void nextFrame()
+  {
+    // cache the m_aFrameListener reference, it may be changed in removeFrameListener 
+    FrameListener[] array = m_aFrameListeners;
+    if (array != null)
+    {
+      int i, c;
+      c = array.length;
+      for (i = 0; i < c; ++i)
+      {
+        array[i].onNextFrame();
+      }
+    }
+  }
+
+  /**
+   * Searches for the nearest track of a coaster within a specified range.
+   *
+   * This method is very slow, it is not recommended to call this method each frame.
+   *
+   * @param pos position in 3D editor space
+   * @param range Range of sphere (in meters) to search a coaster within. When negative, no range test will be performed.
+   * @return A TrackPos object that represents the track and position, or null if no coaster and track is within range.
+   */
+  public final TrackPos findNearestCoasterTrack(nlvm.math3d.Vector3f pos, float range)
+  {
+    TrackPos trackPosOut = new TrackPos();
+    if (internFindNearestCoasterTrack(pos, range, trackPosOut))
+    {
+      trackPosOut.m_aCoaster = getCoasterForEntityId(trackPosOut.m_nCoasterEntityId);
+      return trackPosOut;      
+    }
+    return null;
+  }
+  
+  /**
+   * Create an external ride view handle
+   * @return ExternalRideView object
+   */
+  public final ExternalRideView createExternalRideView()
+  {
+    ExternalRideView view = new ExternalRideView();
+    int id = internCreateExternalRideView(view);
+    if (id != 0)
+    {
+      view.setEntityIds(id, 0);
+      return view;
+    }
+    return null;
+  }
+  
+  /**
+   * Deletes a saved game state.
+   * Part of a simple save game API. File format is completely customizable by script developer.
+   * Will do nothing if there is no saved game.
+   * The package or park's file name will be used together with the id as a key for storing a per park's game state somewhere on the local hard drive (typically somewhere where config files are stored, too).   
+   * @param id a custom identifier (UUID), can be used for storing multiple saved games, or as an id for keeping track of different formats or file types, or versions. Can be null. Must be a UUID string (Version 4).
+   * @since 2.6.8.2
+   */
+  public final native void deleteGameState(String id);
+  
+  /**
+   * Saves a game state.
+   * Part of a simple save game API. File format is completely customizable by script developer.
+   * Will overwrite existing file if there is already a saved game with that same id.
+   * The package or park's file name will be used together with the id as a key for storing a per park's game state somewhere on the local hard drive (typically somewhere where config files are stored, too).   
+   * @param id a custom identifier (UUID), can be used for storing multiple saved games, or as an id for keeping track of different formats or file types, or versions. Can be null. Must be a UUID string (Version 4).
+   * @param data array of bytes with custom data. Must not be null.
+   * @since 2.6.8.2
+   */  
+  public final native void saveGameState(String id, byte[] data);
+  
+  /**
+   * Loads a game state.
+   * Part of a simple save game API. File format is completely customizable by script developer.
+   * Will read an existing game state and will return the previously saved content. Will return null if there is no saved state with that id.
+   * The package or park's file name will be used together with the id as a key for storing a per park's game state somewhere on the local hard drive (typically somewhere where config files are stored, too).   
+   * @param id a custom identifier (UUID), can be used for storing multiple saved games, or as an id for keeping track of different formats or file types, or versions. Can be null. Must be a UUID string (Version 4).
+   * @return array of bytes that was previously saved, or null if there was no saved state available.
+   * @since 2.6.8.2
+   */  
+  public final native byte[] loadGameState(String id);
+  
+  private native void registerAsFrameListener();
+  private native void unregisterAsFrameListener();
+  private native bool internFindNearestCoasterTrack(nlvm.math3d.Vector3f posIn, float range, TrackPos trackPosOut);
+  private native int internCreateExternalRideView(Object owner);
+  private native int internGetCoasterAt(int nIndex);
+  private native static bool internIsCoaster(int id);
+  private native static bool internIsSCO(int id);
+  private native static bool internIsTrackTrigger(int id);
+  
+  private native static int[] internGetSceneObjectEntityIdsForUniqueIdentifier(String identifier);
+
+  private Vector entities;
+  private FrameListener[] m_aFrameListeners;
+}

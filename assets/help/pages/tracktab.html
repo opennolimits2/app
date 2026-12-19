@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Track Tab</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<a href="editor.html">Editor</a>
+<br>
+<br>
+<h2>Track Tab</h2>
+This tab contains controls to create and shape the track of your coaster.  
+<br>
+<br>
+
+  <h3>Connect</h3>
+  Once you have completed your layout it is time to form a full circuit.  To connect two ends of the track together, click and drag a selection box around the two vertices (a socket and a plug) you want to connect.  Alternately you can hold Control and click on the two vertices.  Click on Connect to combine the two vertices into one.
+
+<br>
+<br>
+
+  <h3>Split Up</h3>
+  To split the track up, click on a vertex, then click on Split up.  The vertex will disappear and be replaced by two separate vertices.
+<br>
+<br>  
+  <h3>Make Straight</h3>
+  To use, select a minimum of 3 sequential vertices.  Clicking on Make Straight will force all vertices to fall into a perfect straight line between the first and the last vertex selected.
+
+To make a section of perfectly straight track, it is recommended to use 4 vertices.  The second and third vertices should be set to "Strict".  This will ensure the track between the second and third vertices is a perfect straight line. Vertices 1 and 4 control the direction and angle of the straight track along with the curve leading into and out of the straight segment.
+
+<br>
+<br>
+
+  <h3>Make Straight 2D</h3> 
+  Make Straight 2D works in a similar fashion as Make Straight except that it only changes two dimensions (X and Z when used from top view).  Make Straight 2D does not alter the depth using the current view.  
+
+This function is exceptionally useful for creating straight track of lift hills from using the Top view.  To use, change to Top view and select a minimum of 3 sequential vertices, then click on Make Straight 2D.  All vertices will be forced into a straight line between the first and last vertices without altering height. 
+
+
+<br>
+<br>
+
+  <h3>Section Type</h3>
+  This setting configures how each section of track functions.  To set a function, select a section of track in Select/Modify mode.  Click on Section Type, then select from the menu that appears.  
+
+You can double click on each section to modify special properties for that sections's function.
+<br>
+<br>
+    <ul>
+      <li><b>Track</b> - This is the default type of track.  This type of track performs no special functions and does not have a type settings menu.  Note that track style (color, backbone style, supports, tunnels, etc) are defined with Style Separators.  These settings are detailed on the <a href="stylesettings.html">Segment Style panel.</a></li>  
+      <li><b>Station</b> - Station sections have multiple special functions designed to allow trains to stop for passengers.  Station sections are always blocks.</li>
+      <li><b>Lift</b> - Lift sections are a traditional way to pull a coaster train to the top of a hill.  These sections act as blocks in most cases.  If the next block is not clear, the train will automatically stop near the top of the lift section.</li>  
+      <li><b>Transport</b> - These sections are used to help move the train.  These sections can help provide a boost between other sections or launch the train up to a high speed.  Transport sections are not capable of stopping a train and do not act as blocks.</li>
+      <li><b>Brake</b> - These sections primarily slow trains down.  Brakes can be configured to include transport devices, launch trains after a certain period of time, or just trim the speed of a train to a set amount.  Brake sections are configured as blocks by default, but they are not required to always be blocks.</li>
+      <li><b>Storage</b> - Storage sections offer many of the same functions as block brake sections, however they bear an important distinction.  The simulation is aware if a storage track is occupied or not, however storage tracks are not considered part of the main coaster's block system.  In Automatic Block Mode, Open NoLimits 2 will not move trains into or out of storage sections.</li>  
+    </ul>
+
+  <h3>Type Settings</h3>
+  Opens a specific section type settings panel for the currently selected section, depending on the type of the section this can be:
+  <br>
+<br>
+     <ul>
+       <li><a href="stationsettings.html">Station Section Settings</a></li>
+       <li><a href="liftsettings.html">Lift Section Settings</a></li>
+       <li><a href="transportsettings.html">Transport Section Settings</a></li>
+       <li><a href="brakesettings.html">Brake Section Settings</a></li>
+       <li><a href="storagesettings.html">Storage Section Settings</a></li>
+     </ul>
+  <h3>Style Settings</h3>
+  Opens the <a href="stylesettings">Segment Style Settings</a> for the currently selected segment. Each segment of track can be customized with unique style settings such as railings, catwalks, and colors.
+<br>
+<br>  
+  <h3>Select/Modify</h3>
+  Enables the <a href="editmodes.html#selectmodify">Select/Modify Edit Mode.</a>
+  <br>
+<br>
+  <h3>Rotate</h3>
+  Enables the <a href="editmodes.html#rotate">Rotate Edit Mode.</a>
+  <br>
+<br>
+  <h3>Start Vertex</h3>
+  Enables the <a href="editmodes.html#startvertex">Start Vertex Edit Mode.</a>
+  <br>
+<br>
+  <h3>Add Vertex</h3>
+  Enables the <a href="editmodes.html#addvertex">Add Vertex Edit Mode.</a>
+  <br>
+<br>
+  <h3>Insert Vertex</h3>
+  Enables the <a href="editmodes.html#insertvertex">Insert Vertex Edit Mode.</a>
+  <br>
+<br>
+  <h3>Add Roll</h3>
+  Enables the <a href="editmodes.html#addroll">Add Roll Edit Mode.</a>
+  <br>
+<br>
+  <h3>Add Type Separator</h3>
+  Enables the <a href="editmodes.html#addtypeseparator">Add Type Separator Edit Mode.</a>
+  <br>
+<br>
+  <h3>Add Style Separator</h3>
+  Enables the <a href="editmodes.html#addstyleseparator">Add Style Separator Edit Mode.</a>
+  <br>
+<br>
+  <h3>Add 4D Parameter</h3>
+  Enables the <a href="editmodes.html#add4dparameter">Add 4D Parameter Edit Mode.</a>
+  <br>
+<br>
+  <h3>Add Trigger</h3>
+  Enables the <a href="editmodes.html#addtrigger">Add Trigger Edit Mode.</a>
+
+</body>
+</html>

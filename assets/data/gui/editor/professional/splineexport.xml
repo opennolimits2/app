@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Spline Export Options" contentx="1770" contenty="685" contentwidth="318" contentheight="179" closeable="true" resizable="false" moveable="true" border="true" shadow="true" centered="true">
+      <views>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="160" y="10">
+          <tooltip>The distance between two following points</tooltip>
+          <stringvalue>0</stringvalue>
+          <event baseid="distance.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="10" y="12" w="145" h="13">
+          <title>Distance Between Points:</title>
+          <event baseid="distance.label"/>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="225" y="12" w="11" h="13">
+          <title>m</title>
+          <event baseid="distanceunit.label"/>
+        </view>
+        <view type="buttonview" x="158" y="145" w="70" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="90" stickytopborder="0" stickybottomborder="10">
+          <title>OK</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="buttonview" x="238" y="145" w="70" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="10">
+          <title>Cancel</title>
+          <event baseid="gui.cancel"/>
+        </view>
+        <view type="borderview" borderstyle="smallWithTitle" x="10" y="45" w="140" h="80">
+          <view type="view" x="0" y="0" w="138" h="62" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="radiobuttongroupview" x="0" y="0" w="1000" h="1000">
+              <view type="radiobuttonview" x="10" y="10" w="91" h="16">
+                <tooltip>Save the points along the main spline</tooltip>
+                <title>Editor Spline</title>
+              </view>
+              <view type="radiobuttonview" x="10" y="32" w="103" h="16">
+                <tooltip>Save the points along the center of rails</tooltip>
+                <title>Center of Rails</title>
+              </view>
+              <event baseid="splinetype.radiogroup"/>
+            </view>
+          </view>
+          <title>Spline Type</title>
+        </view>
+        <view type="borderview" borderstyle="smallWithTitle" x="165" y="45" w="140" h="80">
+          <view type="view" x="0" y="0" w="138" h="62" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="radiobuttongroupview" x="0" y="0" w="138" h="62" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+              <view type="radiobuttonview" x="10" y="10" w="99" h="16">
+                <title>Longest Track</title>
+              </view>
+              <view type="radiobuttonview" x="10" y="32" w="73" h="16">
+                <title>All Tracks</title>
+              </view>
+              <event baseid="tracks.radiogroup"/>
+            </view>
+          </view>
+          <title>Tracks</title>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

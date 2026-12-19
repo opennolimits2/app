@@ -1,0 +1,136 @@
+package com.nolimitscoaster;
+
+import nlvm.math3d.*;
+
+/**
+ * Represents a train
+ */
+public class Train
+{
+  Train(int nCoasterEntityId, Coaster coaster, int nIndex)
+  {
+    m_aCoaster = coaster;
+    m_nCoasterEntityId = nCoasterEntityId;
+    m_nTrainIndex = nIndex;
+  }
+
+  /**
+   * Returns the coaster this block belongs to
+   * @return coaster this block belongs to
+   * @since 2.5.7.0
+   */
+  public final Coaster getCoaster() { 
+    return m_aCoaster; 
+  }  
+  
+  /**
+   * Returns the current speed of the train in meters per second
+   * @return speed in meters per second (might be negative when running backwards)
+   */
+  public final native double getSpeed();
+
+  /**
+   * Gets the number of bogies this train has
+   *
+   * @return number of bogies
+   */
+  public final native int getBogieCount();
+  
+  /**
+   * Gets the bogie's orientation unit vectors and position vector.
+   *
+   * The index goes from front of the train to the back. 
+   * 0 <= index < getBogieCount().
+   *
+   * frontOut can be null if no front vector is requested.
+   * topOut can be null if no top vector is requested.
+   * rightOut can be null if no right-unit vector is requested.
+   * posOut can be null if no position vector is requested.
+   *
+   */
+  public final native void getBogieOrientationAndPosition(int index, Vector3f frontOut, Vector3f topOut, Vector3f rightOut, Vector3f posOut);
+  
+
+  /**
+   * Gets the bogie's orientation and position as a transformation matrix.
+   *
+   * The index goes from front of the train to the back. 
+   * 0 <= index < getBogieCount().
+   *
+   * Works similar to getBogieOrientationAndPosition, the result is stored in a transformation matrix instead.
+   *
+   */
+  public final native void getBogieMatrix(int index, nlvm.math3d.Matrix4x4f m);
+
+  /**
+   * Gets the number of cars this train has
+   *
+   * @return number of cars
+   */
+  public final native int getCarCount();
+
+  /**
+   * Gets the car's orientation unit vectors and position vector.
+   *
+   * The index goes from front of the train to the back. 
+   * 0 <= index < getCarCount().
+   *
+   * frontOut can be null if no front vector is requested.
+   * topOut can be null if no top vector is requested.
+   * rightOut can be null if no right-unit vector is requested.
+   * posOut can be null if no position vector is requested.
+   *
+   */
+  public final native void getCarOrientationAndPosition(int index, Vector3f frontOut, Vector3f topOut, Vector3f rightOut, Vector3f posOut);
+
+  /**
+   * Gets the car's orientation and position as a transformation matrix.
+   *
+   * The index goes from front of the train to the back. 
+   * 0 <= index < getCarCount().
+   *
+   * Works similar to getCarOrientationAndPosition, the result is stored in a transformation matrix instead.
+   *
+   */
+  public final native void getCarMatrix(int index, nlvm.math3d.Matrix4x4f m);
+  
+  /** 
+   * Returns the currently onboard streamed sound
+   */
+  public final native StreamedSound getOnboardStreamedSound();
+ 
+  /**
+   * Set the onboard streamed sound
+   */
+  public final native void setOnboardStreamedSound(StreamedSound sound);
+  
+  /**
+   * Enabled or disabled the lashed to track state
+   */
+  public final native void setLashedToTrack(bool lashed);
+    
+  /**
+   * Returns the lashed to track state
+   * @return true when lashed to track flag is set
+   */
+  public final native bool isLashedToTrack();
+  
+  /**
+   * Returns the state of the harnesses (0...1), where 0 means fully closed and 1 means fully opened
+   * @return harness state
+   * @since 2.5.1.0
+   */
+  public final native float getHarnessState();
+  
+  /**
+   * Returns the index of the train, starting from 0 for the first train.
+   * @return train index
+   * @since 2.6.6.3
+   */
+  public final int getTrainIndex() { return m_nTrainIndex; }
+  
+  private Coaster m_aCoaster;
+  private int m_nCoasterEntityId; // do not change, will be read by native methods
+  private int m_nTrainIndex; // do not change, will be read by native methods
+  private StreamedSound m_aOnboardSound; // do not change, will be read by native methods
+}

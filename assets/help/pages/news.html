@@ -1,0 +1,805 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <title>News</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_news.png" alt="News">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<br>
+<br>
+<h2>Version Change Log</h2>
+
+<h3>2.7.0.0 - Open NoLimits 2</h3>
+
+<h4>General</h4>
+<ul>
+<li>The application is now called <i>Open NoLimits 2</i>.</li>
+<li>All Pro Version features are now available for everyone. A license key is not needed anymore.</li>
+<li>Developer mode is now enabled with <i>--dev</i>.</li>
+<li>Info window: Credits and Licenses are now shown as help pages.</li>
+<li>Several instances of the application can now run at the same time.</li>
+<li>Removed the Tip of the Day dialog.</li>
+<li>Removed the Gamma setting.</li>
+<li><i>GUI Theme</i> has a new option <i>Automatic</i> (default) that follows the light or dark setting of the operating system and switches when it changes.</li>
+<li>Added <i>Smooth Scrolling</i> setting in <a href="setup.html#controlstab">Setup</a>.</li>
+<li>Added <i>Quick Exit with Escape</i> option to the Keyboard section of the <a href="setup.html#controlstab">Setup</a> Controls tab. When enabled, pressing ESC in Play Mode directly exits to the editor or main menu like in previous versions, instead of opening the Play menu.</li>
+<li>Settings that require a restart can now restart the application directly.</li>
+<li>Scrolling now follows the scroll direction of the operating system.</li>
+</ul>
+
+<h4>Engine</h4>
+<ul>
+<li>Added experimental native Linux support (x86-64 and ARM64).</li>
+<li>Added a native ARM64 version for Windows.</li>
+<li>Added experimental Vulkan renderer.</li>
+<li>The Direct3D 9 renderer has been removed, <i>--d3d9</i> has no effect anymore.</li>
+<li>Now using SDL 3 for window, input and game controller handling.</li>
+<li>OpenGL is now using a core profile context.</li>
+<li>Removed OpenGL profiler and its command line parameters (<i>--openglprofilefull</i>, <i>--openglprofilecheckerror</i>) in favor of external profiling tools.</li>
+<li>Added Render Scale setting (Full, 75% and Half Resolution) for window and borderless fullscreen mode. Only the 3D scene is rendered at lower resolution, the user interface always stays sharp.</li>
+<li>Removed Half Window Resolution setting. Use Render Scale instead.</li>
+<li>Borderless fullscreen mode now always uses the native monitor resolution. Use Render Scale to reduce the resolution.</li>
+<li>GUI Scaling now follows the monitor. Moving the window to another monitor updates the GUI size instantly.</li>
+<li>GUI Scaling options are now 100% to 300%.</li>
+<li>Added Graphics API setting in <a href="setup.html#displaytab">Setup</a> (Automatic, Vulkan, Direct3D 11, OpenGL).</li>
+<li>The user interface now uses the bundled DejaVu Sans font and DejaVu Sans Mono for code on all platforms instead of system fonts.</li>
+</ul>
+
+<h4>Scripting</h4>
+<ul>
+<li>Added experimental Lua scripting (Lua 5.4). Script files ending with <i>.lua</i> are run as Lua scripts.</li>
+<li>Lua scripts can only access a small part of the NL2Script API yet.</li>
+</ul>
+
+<h4>Game Data</h4>
+<ul>
+<li>Removed all encryption. Data packages are plain ZIP archives now (<i>.nlp</i>).</li>
+<li>Removed password protection for park packages. Password protected packages can not be opened anymore.</li>
+<li>Loose files inside the <i>data</i> folder are now always used and override files in packages.</li>
+<li>The <i>data</i> folder now also loads packages ending with <i>.zip</i> and <i>.nl2pkg</i>.</li>
+</ul>
+
+<h4>Editor</h4>
+<ul>
+<li><i>Professional</i> tab renamed to <a href="importexporttab.html">Import / Export</a>. It now contains all import and export functions.</li>
+<li>Import and export buttons are now named after what they import or export, e.g. <i>Import Track</i> (was Import Track Spline) and <i>Import Scenery</i> (was Import Scenery XML).</li>
+<li><i>Advanced</i> tab renamed to <a href="scriptingtab.html">Scripting</a>.</li>
+<li><i>Video Colors Decode</i> and <i>Generate API Stubs</i> moved to <a href="scriptingtab.html">Scripting</a> tab.</li>
+<li>Environment Editor moved to <a href="parktab.html">Park</a> tab.</li>
+<li>Light Pattern Creator moved to <a href="scenerytab.html">Scenery</a> tab.</li>
+<li>Environment Editor: <i>NL1 Compatibility Mode</i> renamed to <i>Rotate Up/Down Images by 90&deg;</i>. It rotates the up and down skybox images. See <a href="environmenteditor.html#skyboxtab">Environment Editor</a>.</li>
+<li>Removed import of NoLimits 1 track files (<i>.nltrack</i>) and element files (<i>.nlelem</i>).</li>
+<li>Coaster physics models are now named after how they behave: <i>Standard Air Drag</i> (was NL 2.2), <i>Low Air Drag</i> (was NL 2), <i>Custom</i> (was NL 2 Custom Friction), <i>Linear Drag</i> (was NL 1.6) and <i>Per-Bogie Friction</i> (was NL 1.0). See <a href="coasterproperties.html#modetab">Coaster Properties</a>.</li>
+<li>Coaster Properties now show the rolling resistance, linear term and air drag of every physics model. They can be edited in <i>Custom</i>, which starts with the values of the model selected before.</li>
+<li>Spline Position is now a drop down list and always shows the offsets in effect. They can be edited in <i>Custom</i>, which starts with the offsets of the choice selected before.</li>
+<li>Orthogonal views: Zooming now zooms towards the mouse pointer.</li>
+<li>Orthogonal views: Removed scroll bars, views can now be moved freely.</li>
+<li>Added <i>Reset View</i>, replaces the Zoom +/- buttons.</li>
+<li>Mouse wheel zoom is now independent of GUI scaling.</li>
+<li>Added <i>Setup</i> to the File menu.</li>
+</ul>
+
+<h3>2.6.9.0 - Feature Update</h3>
+
+<h3>Terrain</h3>
+<ul>
+<li>Terrain Settings can now be changed even when there are frozen coasters with tunnels.</li>
+<li>Terrain Settings is now less destructive and will try to detect when users have moved layers up and down in the list and will maintain the layer intensities.</li>
+<li>Modifying height can now be done near tunnels.</li>
+<li>Painting layers can now be done near tunnels.</li>
+<li>Apply Autopaint can now be used even when there are frozen coasters with tunnels.</li>
+<li>Auto-painting when modifiying heights can now be turned off with a checkbox.</li>
+<li>Subtract paint is removed and Eraser edit mode added, which basically does the same thing.</li>
+<li>Terrain is now switchable in perspective views.</li>
+<li>Terrain Generator now automatically generates preview on first opening the panel.</li>
+<li>Layer settings texture scaling specified as texture size instead of repeats (might be more intuitive).</li>
+<li>Detail and bump maps can now be set to texture Size 0, which will be same size as the base map.</li>
+<li>Added Terrain Layer to NL2MAT export option on Professional tab (Professional license only).</li>
+<li>Apply Autopaint is now less destructive. It will now be stored where layers were painted manually. Those areas will not be changed by autopainting.</li>
+<li>Influence control is now a slider, which can also be controlled by mouse wheel.</li>
+<li>Autopaint Layer function is now a trapezoidal function with A,B,C,D values instead of min/max.</li>
+<li>Slightly changed autopaint coverage and noise setting behaviour. Should be easier to control now..</li>
+</ul>
+
+<h3>Scenery</h3>
+<ul>
+<li>Improved a couple of <i>3d trees</i> (Tree 1, Tree 2, Tree 10). Removed a few ugly long spike branches.</li>
+<li>Improved <i>High Speed Foliage Pine</i> tree. Better top part and better sprite LOD.</li>
+<li>Added <i>High Speed Foliage Pine Type B, C, D, E, F</i> tree variants, for more variation.</li>
+<li>Improved English Elm tree with added wind flutter effect, added sprite lod, color corrected leaf texture to better match other trees.</li>
+<li>Scenery: Reorganized trees in library.</li>
+<li>Scenery: Slighty improved Spanish Apartment building object, window lights are now controlled by daytime.</li>  
+<li>Added uniform scale option on Instance properties panel.</li>
+<li>Added color coded axis labes on Instance properties panel.</li>
+<li>Pasting multiple scenery objects in local mode, will now shift new instances in the indicated local axis.</li>
+<li>Added <i>Browse Path</i> option on Scene Object Instance Panel, for changing the Scene Object file of selected instance.</li>
+<li>Added <i>Replace</i> option on Scenery Overview, for changing the Scene Object file of selected instances. Scene Object properties is obsolete now, and was removed, because the new <i>Replace</i> option is more versatile.</li>  
+</ul>
+
+<h3>Coasters and Track</h3>
+<ul>
+<li>Added hydraulic harness sounds and option in coaster properties to speficy which sounds should be used, including an option to mute harness sounds.</li>  
+<li>Mack Launch: Replaced friction tire and motor objects with new models.</li>
+<li>Mack Launch: Added 2 pipe spine option.</li>
+<li>Mack Launch: Added transfer track spine option.</li>
+<li>Mack Launch: Added lift box spine option.</li>
+<li>Mack Launch: Improved chain and antirollback position to match most common chain lift coasters in real life.</li>
+<li>Twisted coasters (4-seat across): Improved chain and antirollback position to match most common chain lift coasters in real life.</li>
+<li>Twisted Flying Coaster and Inverted Coaster (4-seat across): Added special catwalk for horizontal rotating switches. In order to use it, simply activate catwalks on one of the branch tracks.</li>
+<li>Divecoaster: Added special cross-ties for chain lifts.</li>
+<li>Improved shading of catwalk lights (when lights are off).</li>  
+</ul>
+
+<h3>Overlays</h3>
+<ul>
+<li>Overlay Settings are now part of the park and are stored in the park file. The overlay settings were moved from the preferences to a dedicated button on the park tab. The settings allow for live updates. Scale settings was replaced by Size setting.</li>
+<li>Added rotation setting.</li>
+<li>Overlays are set for each type of view now, instead of viewport.</li>  
+</ul>
+
+<h3>Paths</h3>
+<ul>
+<li>Editor: Paths: Added <i>Change Path</i> edit mode, with <i>Change Width</i> option.</li>
+<li>Editor: Paths: Added <i>Sample Path</i> edit mode.</li>
+<li>Editor: Paths: Slightly better detection of at which height a new path should be placed, by detecting nearby existing paths.</li>
+<li>Editor: Paths: Increased max. path width to 20m (~65ft).</li>
+<li>Editor: Paths: When in a path editing mode, the mouse wheel and <i>Ctrl</i> key (<i>Cmd</i> on Mac) can now be used to change path width.</li>
+</ul>
+
+<h3>Other Editor Improvments</h3>
+<ul>
+<li>Coaster Tab: Freeze and Unfreeze button was merged into a single toggle button with changing title.</li>
+<li><i>Numpad .</i> key will now quickly reset orthogonal viewport to be centered on the selected object.</li>
+<li>Changing to a specific edit mode, that is only available on a single tab, will now also automatically switch to the corresponding tab</li>
+<li>Added alternative shortcuts for Redo (<i>Ctrl+Shift+Z</i> on Windows, and <i>Cmd+Y</i> on Mac).</li>
+<li>Added shortcut key <i>Ctrl+D</i> (<i>Cmd+D</i> on Mac) for Depump Vertices (Element tab).</li>
+<li>Added shortcut key <i>Ctrl+F</i> (<i>Cmd+F</i> on Mac) for Freeze/Unfreeze coaster (Coaster tab).</li>
+<li>Added shortcut key <i>Alt+S</i> for Make Straight (Track tab).</li>
+<li>Added shortcut key <i>Alt+Shift+S</i> for Make Straight 2D (Track tab).</li>
+<li>Added shortcut key <i>Alt+G</i> for local/global toggle.</li>
+<li>Added shortcut key <i>Alt+V</i> for snap toggle.</li>
+<li>Added shortcut hint to tooltips of buttons which have shortcuts.</li>
+<li>In perspective views, Make Straight 2D can now be used and works like from Top view (might be most common use case).</li>
+<li>Pressing <i>Shift</i> key with selection box now will deselect everything in the box instead of selecting it.</li>
+<li>Locked objects cannot be selected with the mouse now (clicking or selection rect). Holding <i>Alt</i> (<i>Option</i> on Mac) while selecting will still allow them to be selected.</li>
+<li>Pressing <i>Shift</i> key while selecting a vertex will select all vertices inbetween another selected vertex (for quickly selecting a range of vertices).</li>
+<li>Added option to set number of undo levels in preferences.</li>
+<li>Improved Color Picker dialog with added RAL codes.</li>
+<li>Mouse wheel can be used to increment and decrement values inside numerical text fields (<i>Shift</i> and <i>Ctrl/Cmd</i> key will scale the change).</li>
+<li>Pressing <i>Shift</i> key and <i>Ctrl</i> key (<i>Cmd</i> on Mac) will scale the movements using the keyboard of selected objects.</li>
+<li>Display pop up menu now stays open after item was selected, because it is common to select multiple items. It needs to be closed by clicking outside the menu.</li>
+<li>Slightly improved status bar with fixed size field for cursor position.</li>
+<li>It is now easier to select objects behind combs, because combs are now properly un-clickable.</li>
+<li>User now gets asked to enable unchecked object types from the Display menu when the user tries to add new objects.</li>
+<li>File Menu: Added Reload Park option. Reloading park might be necessary when changing or modifying environments.</li>
+<li>Spline Export (Professional license): Added option to export all tracks of a coaster (instead of only the longest one).</li>
+<li>Spline Export (Professional license): Distance is now in setup's units instead of meters.</li>
+<li>Spline Import (Professional license): Added center of rails input option. Will automatically convert center of rails input data to current spline offset of coaster.</li>
+<li>Spline Import (Professional license): Distance is now in setup's units instead of meters.</li>
+</ul>
+
+<h3>User Interface</h3>
+<ul>
+  <li>Slightly increased contrast on buttons in dark mode.</li>
+  <li>Dark mode is now default for new users.</li>
+  <li>Various panel locations and sizes are stored to user settings and will be restored on next app start.</li>
+  <li>File browser: Added icons to browse buttons.</li>
+  <li>File browser: Added search option.</li>
+  <li>File browser: File path can now be directly entered with text.</li>
+  <li>File browser: Added <i>Show Details</i> button. File name and file type selection is now hidden by default.</li>
+  <li>File browser: File system folders can now be added to favorites.</li>
+  <li>Setup: Added 1.75x GUI scale option.</li>  
+</ul>
+ 
+<h3>Scripting</h3>
+<ul>
+<li>Added keyword <i>boolean</i>, which now can now be used as an alternative to <i>bool</i>.</li>
+<li>Optimized Simulator.findNearestCoasterTrack method, which might have been a very slow call when there were many coasters in the park.</li>
+<li>class Button: Added 10 custom keyboard keys that can be detected in scripts. Default keys are 1,2,3,4,5,6,7,8,9,0.</li>
+<li>Added class nlvm.util.Date, can be used to query the computer's current date and time.</li>
+<li>Added method InteractionObject.isCursorHovering().</li>
+<li>Added method ExternalRideView.setClampAnglesEnabled().</li>
+<li>Added method Simulator.loadGameState(). Part of a simple save-game API.</li>
+<li>Added method Simulator.saveGameState(). Part of a simple save-game API.</li>
+<li>Added method Simulator.deleteGameState(). Part of a simple save-game API.</li>
+<li>Added constructor and method in class String for converting from and to UTF-8 byte array.</li>
+<li>Changed default character encoding for nlvm source files from Iso-Latin-1 to UTF-8. (There is a workaround for park files saved with previous versions: these will still use old encoding).</li>  
+</ul>
+
+<h3>Environment Editor</h3>  
+<ul>
+<li>Slightly tweaked default environment (less fog, less clouds).</li>
+<li>Environment Editor is not modal anymore and keeps current file opened when the panel is closed.</li>
+<li>Environment Editor now asks after <i>Save As</i> if the file should be assigned to the currently loaded park.</li>
+<li>Added short cuts for <i>New</i>, <i>Open</i>, <i>Save</i>.</li>  
+</ul>
+
+<h3>NL2SCO Editor</h3>
+<ul>
+<li>Added <i>Custom scale is uniform</i> option.</li>
+<li>Added short cuts for <i>New</i>, <i>Open</i>, <i>Save</i>.</li>  
+</ul>
+  
+<h3>NL2MAT Editor</h3>
+<ul>
+<li>Added min and max functions to shader core language.</li>
+<li>Added short cuts for <i>New</i>, <i>Open</i>, <i>Save</i>.</li>  
+</ul>  
+
+<h3>Engine</h3>
+<ul>
+<li>Pressing ESC in Play Mode will now open the Play menu instead of directly exitig to the main menu, to prevent from accidently stopping the simulation. The Play menu also has an added sound volumes panel.</li>  
+<li>Improved temporal antialiasing, it now works properly with deform vertices plant and wave effects (less ghosting).</li>
+<li>Deform vertices wave effect now works properly for double sided glTF materials.</li>
+<li>Auto plant density is now determined depending on terrain layer intensity. Before it was determined by strongest visible layer.</li>
+<li>Rain effect: increased speed and transparency of particles.</li>
+<li>Rain Effect: improved particle effect parameters.</li>
+<li>Improved game controller support (XBox controller and Steam Deck controller) for easier navigation through menus. Action and Jump buttons were swapped (A is now jump, and X is now Action) in play mode, to match better with controls of other first-person games.</li>
+<li>Spinning Coasters: spinning locking is smoother now.</li>
+<li>Added support for loading NoLimits 1 .nlpack files (experimental).</li> 
+</ul>
+
+<h3>Parks</h3>
+<ul>
+<li>Double Loop Double Corkscrew: Added paths and scenery.</li>
+<li>Flying Beast: Added special catwalks to switch tracks. Added paths.</li>
+<li>Rock-It Man: Replaced pine trees with new variants.</li>
+<li>Wilderness Park: Added pine trees.</li> 
+</ul>
+
+<h3>Various Bugfixes</h3>
+<ul>
+<li>Fixed a bug in Mirror Coaster command. Transfer track connections should now be properly mirrored.</li>
+<li>Fixed a crash when taking a cubemap screenshot with TAA enabled.</li>
+<li>Fixed a bug in Beam Node to Free Node command.</li>
+<li>Fixed a bug: cursor position on status bar was not updating in Add Path edit mode.</li>
+<li>Fixed friction tire rotation bug (wrong direction) in Suspended coaster style.</li>
+<li>Fixed a bug in grid rendering inside editor.</li>
+<li>Fixed a texture mapping bug for the unpainted C-beams (LODs had different mapping).</li>
+<li>Fixed a bug in the NL2MAT processing. Automatically generated shader cores might have used the specular register in PBR mode.</li>
+<li>Fixed rail support connector offsets on Twisted coaster styles when transitioning between different box heights.</li>
+<li>Video Export: The first few frames of after recording has started, are now skipped to prevent rendering artefacts appear in the video, caused by resolution change.</li>
+<li>Various smaller bug fixes.</li>  
+</ul>
+
+<h3>2.6.8.1 - Feature Update Small Patch</h3>
+
+<ul>
+<li>Bugfix in Editor: Fixed a bug introduced in previous update, that was causing a crash.</li>
+<li>Bugfix in Setup: Fixed a crash when changing background quality and anti-aliasing mode at the same time.</li>
+<li>Bugfix in NL2MAT Editor: It used to ignore the 'Clamp To Edge' setting for User Textures. Clamping was always enabled.</li>
+<li>Bugfix in Scripting: Improved System.arraycopy which used to crash when trying to copy arrays of interfaces.</li>
+<li>Bugfix in Rendering: Fixed an underwater rendering bug introduced in previous update.</li>
+<li>Bugfix in macOS version: Fixed a bug which caused some temporary files to not get deleted automatically after usage.</li>
+<li>Bugfix in tracks: Fixed a bug where the large Lim Launched LIMs were still intersecting with catwalk supports, even though they should not anymore since previous update's improvement.</li>
+<li>Scripting Change: Fixed the behavour of BlockSystemController slightly, which did not send the initial 'onAutoMode' listener event after sim start in the previous update. It will now be sent again, just like in older versions, in order to prevent breaking older scripts that rely on this event.</li>
+<li>Track Improvement: Slightly improved Mack Launch track with better tie spacing to prevent gaps between diagonal beams and cross ties.</li>
+<li>Other Fix: Added a small workaround for OpenComposite (OpenVR to OpenXR translation layer DLL), to prevent a crash inside this DLL when used with NL2. This DLL seems to implement only a subset of OpenVR and simply crashes for any not implemented function. :-/ </li>
+</ul>
+
+<h3>2.6.8.0 - Feature Update</h3>
+
+<h3>Track Improvements</h3>
+<ul>
+<li>Improved Vekoma Minetrain track with additional C-beam and improved friction tires and motors.</li>
+<li>Added modern spine types to Gerstlauer Euro-Fighter and Infinity styles.</li>
+<li>Slightly improved Mack Launch track with added bevels to some cross ties.</li>
+<li>Slightly improved Maurer Spinning track with added bevels to some cross ties.</li>
+<li>Improved Hyper/Impulse/Rocket coaster track with added bevels to cross ties and more realistic measurements.</li>
+<li>Lim Launched LIMs are not intersecting with catwalk supports anymore.</li>
+</ul>
+
+<h3>Engine Improvements</h3>
+<ul>
+<li>Added two Temporal Anti-Aliasing methods: TAA with SMAA (5 temporal samples), and SMAA T2X (2 temporal samples)</li>
+</ul>
+
+<h3>Terrain</h3>
+<ul>
+<li>Added Terrain Import and Export (Pro Version only)</li>
+<li>Terrain from Scenery (Pro Version): Added option for choosing between scanning the top or bottom of the object.</li>
+</ul>
+
+<h3>Scripting</h3>
+<ul>
+<li>Improved documentation for Script.onLateUpdate. It is now documented, that onLateUpdate will be called even when simulation is paused. This is in contrast to onNextFrame, which will not be called when paused.</li>
+<li><i>import</i> statements of unsued packages or classes will not trigger a warning anymore.</li>
+<li>Added method ResourcePath.createFromPath(String)</li>
+<li>Added method Simulator.getFieldOfViewXAngle(), might be usefull for properly aligning 2D effects in front of the camera.</li>
+<li>Added method Simulator.getFieldOfViewYAngle(), might be usefull for properly aligning 2D effects in front of the camera.</li>
+<li>Added method Simulator.getSceneObjectsWithUniqueIdentifier()</li>
+<li>Added method Simulator.isPaused()</li>
+<li>Added method StaticSound.setPosition(float,float,float)</li>
+<li>Added method String.trim()</li>
+<li>Added method Train.getTrainIndex()</li>
+<li>Fixed a bug at not properly checking the class hierarchy for interfaces from sub-classes</li>
+<li>Fixed a bug when an absolute path error was shown when creating nl2pkg files ('Save Package') from scripts that were located inside nlvm packages.</li>
+<li>Fixed a bug with Simulator.getCurSimulationTickSec and getCurUnscaledTickSec, which were not returning 0 when the simulation is paused.</li>
+</ul>
+
+<h3>Editor Improvements</h3>
+<ul>
+<li>Added Time Comb spline option. Will estimate time on track.</li>
+<li>Added special trigger for resetting the Time Comb time.</li>
+<li>Coaster Properties: Window is now resizable.</li>
+<li>Added keyboard shortcut for reloading selected scene object (Ctrl-R / Cmd-R) </li>
+<li>Coaster Properties: Added 'Max Height Difference', 'Highest Drop', 'Max Speed', 'Max/Min G-Forces' to statistics.</li>
+<li>Add Element panel now has text input for scale instead of slider only input.</li>
+<li>Add Element panel has Reverse Direction option. Can be used to reverse a track.</li>
+<li>Added Beam Node to Free Node conversion option on Supports tab.</li>
+<li>Added Copy/Paste/Apply to Supports Panel.</li>
+<li>Undo behaviour changed for moving objects with keyboard. Multiple key presses will now result in a single undo command, instead of a separate command for each key press.</li>
+<li>Text edit fields now also accept a period (.) character on systems where a comma is used for the decimal point (e.g. in Germany)</li>
+</ul>
+
+<h3>NL2MAT Editor</h3>
+<ul>
+<li>Added Basic PBR Metallic Roughness mode, which should simplify workflow.</li>
+<li>New 'Pow' instruction added to shader core language</li>
+<li>Shader Core instruction limit increased from 16 to 128.</li>
+</ul>
+
+<h3>NL2SCO Editor</h3>
+<ul>
+<li>Added buttons to move script parameters up and down in the list.</li>
+<li>Added 'Duplicate' light button.</li>
+<li>Increased User Colors max count from 8 to 16.</li>
+<li>Increased User Texture max count from 1 to 16.</li>
+<li>Added Unique Identifier, which can be used to identify specific object types within a script.</li>
+<li>Add a clipping now also displays the 3d model's object names next to the mesh names when selecting a mesh element.</li>
+</ul>
+
+<h3>Various Fixes</h3>
+<ul>
+<li>Added new Path Material: Angled Blocks Vegetation</li>
+<li>Added experimental support for .flac audio files.</li>
+<li>Added specialized friction tire lift sounds for Modern Looping Coasters (taken from original coasters)</li>
+<li>Added Field of View angle display on View Panel (F7)</li>
+<li>Bugfix: Setting individual car color for the last car of a train did not work.</li>
+<li>Bugfix: 'Terrain from Scenery' did not work properly when scenery object had multiple sub objects.</li>
+<li>Bugfix: Auto-plants on paths are now correctly removed when tunnels are nearby.</li>
+<li>Bugfix: Fixed a text rendering bug in help window when font scaling is larger than 100 percent (Windows only).</li>
+<li>Bugfix: Fixed a bug with adding a scene object, that was accidently added 'on plane' without the asking for this behaviour.</li>
+<li>QoL Fix: Setup: Video export motion blur max samples increased from 16 to 32 (Pro version only)</li>
+<li>Setup: Telemetry server can now also be started and configured using the Setup (Others tab).</li>
+<li>Setup: HDR effect is now always enabled. The option was removed from the setup menu therefore.</li>
+<li>Scenery: Improved '3D Trees' tree set with using experimental new LOD sprite system</li>
+<li>Various smaller optimizations</li>
+</ul>
+
+<h3>2.6.6.2 - Feature Update Hotfix</h3>
+<ul>
+<li>Bugfix: New scattering effect was used when environment has custom static skybox. The effect is now only used for the dynamic sky box.</li>
+<li>Bugfix: Conflicting Numpad keys in Editor was resolved. Numpad keys now work differently depending on the Numlock key toggle (Windows version only). When Numlock is on, keys will change views, when off, they will behave as arrow and page up/down keys.</li>
+<li>Tweaking: Slightly reduced shininess of new PBR track and supports</li>
+<li>Workaround: Using special reflection cube map for White Environment, in order to prevent overly bright reflection.</li>
+<li>QoL Fix: Twisted support prefabs slightly changed. Default pipe size is 24 inch now for all Twisted prefabs. Twisted Double prefab has a new default leg spreading mode.</li>
+<li>QoL Fix: Round steel footers are displayed round in wireframe mode now.</li>
+</ul>
+<h3>2.6.6.1 - Feature Update Hotfix</h3>
+
+<ul>
+<li>Fixes a bug in the Editor Spline selection.</li>
+</ul>
+<h3>2.6.6.0 - Feature Update</h3>
+
+<h4>New Path System</h4>
+
+New path system added, that makes it possible to create walkways directly inside the editor.
+<ul>
+
+  <li>Easy to use</li>
+  <ul>
+    <li>Works similar to a paint program.</li>
+    <li>Draw simple straigths and perfect curves.</li>
+    <li>Create more complex paths by simply painting multiple straights or curve elements on top of each other.</li>
+    <li>Paths will automatically be placed on top of terrain and will then stay there fixed.</li>
+    <li>Height of terrain can afterwards be changed without affecting paths.</li>
+  </ul>
+  
+  <li>Curb Styles</li>
+  <ul>
+    <li>Select from 5 different styles</li>
+    <li>Will be generated automatically.</li>
+  </ul>  
+  
+  <li>Surface Materials</li>
+  <ul>
+    <li>Select from 10 different materials.</li>
+    <li>All materials are with PBR textures and parallax occlusion mapping effect.</li>
+    <li>Built-in variation cloud layer for hiding tiling effect.</li>
+  </ul>  
+    
+</ul>
+
+<h4>Engine</h4>
+
+<ul>
+
+  <li>Materials</li>
+  <ul>
+    <li>Track and supports are rendered now using true PBR materials.</li>
+    <li>Both steel roller coasters and wooden roller coaster materials were changed.</li>
+    <li>Specular highlights should be more realistic, especially on steel supports and track.</li>
+    <li>The conversion makes the wear effects to look slightly different.</li>
+  </ul>
+  
+  <li>Dynamic Environment</li>
+  <ul>
+    <li>New Rayleigh scattering effect.</li>
+    <li>Simulates the light scattering by air molecules, which makes distant objects to appear slightly more blueish and brighter. Most noticeable on the far horizon.</li>
+    <li>The effect is similiar to fog. See <a href="http://en.wikipedia.org/wiki/Rayleigh_scattering">http://en.wikipedia.org/wiki/Rayleigh_scattering</a> for details</li>
+    <li>Fog can still be used on top</li>
+  </ul>  
+  
+  <li>Game Controller Support</li>
+  <ul>
+    <li>Using Steam Input now instead of XInput (Steam version only).</li>
+    <li>The real buttons of the used controller type should now be displayed on the Controller Mapping panel, instead of showing a general XBox controller layout (Steam version only).</li>
+    <li>The switch to Steam Input should benefit the Steam Deck compatibility (see below for details)</li>
+  </ul>  
+
+</ul>
+
+<h4>Editor</h4>
+
+<ul>
+
+  <li>Coaster Properties</li>
+  <ul>
+    <li>Can now be opened and changed even for frozen coasters. Coasters that are frozen will automatically be unfrozen and frozen when specific settings get changed that require unfrozen state.</li>
+    <li>The Chassis color option is now automatically hidden when the coaster style's train model does not support this color slot.</li>
+    <li>Colors reorganized on the panel so that the train colors order is matching the order on the Individual Color Setup panel.</li>
+    <li>Added <i>4D Range Offset</i> and <i>Angle on transfers</i> values for 4D coasters (see below for details).</li>
+  </ul>
+
+  <li>Scenery</li>
+  <ul>
+    <li>Added Choose From Selection button. Can be used to quickly choose a scene object from a currently selected instance. Works the same as the Choose button on the Scene Objects Overview.</li>
+  </ul>
+
+  <li>Supports</li>
+  <ul>
+    <li>Added Free Node Panel. Can be used to precisly set the free node's position.</li>
+    <li>Atomizing a selected prefab will now automatically select the atomized components.</li>
+    <li>The beam length is now displayed at bottom of the screen when a single beam is selected.</li>
+    <li>Added specific support connector for 4D coasters. See below for details.</li>
+  </ul>
+
+  <li>Terrain</li>
+  <ul>
+    <li>Added Flatten Terrain option. Can be used to make a region of terrain to an average height easily. Works similar to the Set Height option, but instead will set the height to the average height. Might be usefull to prepare the terrain for paths</li>
+    <li>Each terrain layer now has individual texture scaling (Repeats) values. Before, there were only four global terrain scaling values that affected all layers. Now it should be much easier to create individual layers, because tweaking the scaling will never affect other layers.</li>
+    <li>A single layer can now be saved and loaded to/from a new type of layer setup file. These files have an internal format that is identical to the format used for storing the whole setup, with the difference that they store only one layer.</li>
+    <li>Fixed a bug in undoing a Terrain Settings change. The original layer intensities were not restored properly.</li>
+  </ul>  
+
+  <li>Added keyboard short cuts for switching views (similiar to how it works in Blender)</li>
+  <ul>
+    <li>Numpad 1: Switch to Front view</li>
+    <li>Numpad 3: Switch to Right view</li>
+    <li>Numpad 5: Switch to Perspective view</li>
+    <li>Numpad 7: Switch to Top view</li>
+    <li>Numpad 9: Toggle view (Right/Left, Front/Back, Perspective/Track)</li>
+  </ul>
+  
+  <li>Color Picker Panel</li>
+  <ul>
+    <li>Added HTML Notation (HEX) input/output.</li>
+  </ul>    
+ 
+</ul>
+
+<h4>Track Hardware</h4>
+
+<ul>
+
+  <li>Several coaster styles: Antirollback on lifts with friction tires, won't be rendered now when they would intersect with tires</li>
+  
+</ul>
+
+<h4>4D Coaster Style</h4>
+<ul>
+
+  <li>Added <i>4D Range Offset</i> angle option to Coaster Properties panel.</li>
+  <ul>
+    <li>This can be used to shift the range of available 4D rotation angles. The total range is 540 degrees.</li>
+    <li>The default value of 0, results in a range of 4D rotations going from -270 degrees to 270 degrees.</li>    
+  </ul>
+  <li>Added <i>4D Angle on transfers</i> option to Coaster Properties panel.</li>
+  <ul>
+    <li>This can be used to change the angle on tracks where it is not possible to add 4D parameter points, such as transfer tracks and switches.</li>
+  </ul>
+  <li>Added rail support connector '4D Special Horizontal' which is found on typical 4D coasters.</li>
+  <li>Renamed rail support connector '4D Special' to '4D Special Aligned'.</li>
+  <li>Fixed a bug in the 4D Horizontal rail support connector rotation.</li>
+  <li>Fixed 'Two Arrows park' to make use of the <i>4D Angle on transfers</i> option.</li>
+
+</ul>
+
+
+<h4>Shadows</h4>
+
+<ul>
+
+  <li>Improved smoothened shadows with less jaggy artefacts.</li>
+  <li>Fixed a problem with shadows looking weird or dissappearing on some VR headsets (e.g. Quest 3).</li>
+  <li>Shadow Detail Level can now be changed without reloading current park.</li>
+  
+</ul>
+
+<h4>Scripting</h4>
+<ul>
+
+  <li>Improved <i>Coaster.getSection(String)</i> behaviour. Will now return non-null for non-block lifts and transport sections</li>
+  <li>Added method <i>String.startsWith(String, int)</i></li>
+  <li>Added method <i>String.indexOf(char, int)</i></li>
+  <li>Added method <i>String.indexOf(String, int)</i></li>
+  <li>Added method <i>TrackTrigger.getName()</i></li>
+  <li>Added class <i>nlvm.util.HashMap</i>: An associative container (map) class for storing key/value pairs</li>
+  <li>Added method <i>Object.hashCode()</i>: Helper method for implementing the HashMap class</li>
+  <li>Added <i>hashCode()</i> implementations for classes <i>Boolean, Integer, Float, Double, String</i></li>
+  <li>Added method <i>nlvm.util.Vector.insertElementAt(Object, int)</i></li>  
+  <li>Added method <i>nlvm.util.Vector.removeElementAt(int)</i></li>
+
+</ul>
+
+<h4>Steam Deck</h4>
+
+<ul>
+
+  <li>Improved Steam Deck support</li>
+  <ul>
+    <li>Using Steam Input with a default Steam Deck controller layout added.</li>
+    <li>Entering text in text boxes (such as the search field on the help window) will now open the Steam Deck virtual touch display keyboard.</li>
+    <li>Improved Steam Deck detection which will make NL2 start in fullscreen mode, when started for the first time.</li>
+    <li>Added a few Steam Deck and Linux related optimizations which should increase FPS slighly.</li>
+  </ul>
+
+</ul>
+
+<h4>Misc</h4>
+<ul>
+
+  <li>Several smaller optimizations for improved load time and reduced memory usage</li>
+  <li>Window version: Updated Soft OpenAL DLL to a newer version, because of a rare crash.</li>
+
+  <li>Zamperla Spinning Coaster</li>
+  <ul>
+    <li>Slightly fixed ride exit position</li>
+  </ul>
+  <li>Onboard Music.nl2sco</li>
+  <ul>
+    <li>Now also allows Train index = 0 for all trains</li>
+  </ul>
+  <li>Help</li>
+  <ul>
+    <li>Improved documentation of .NL2BGP files (see Reference -> File Formats for details).</li>
+  </ul>  
+  <li>Parks</li>
+  <ul>
+    <li>Added paths to Crystal Beach Cyclone park.</li>
+  </ul>  
+
+</ul>
+
+<br>
+<br>
+
+<h3>2.6.5.5 - Small Patch</h3>
+
+<ul>
+
+  <li>Impulse Coaster: Fixes missing ride camera bug introduced in 2.6.5.4</li>
+  <li>Editor: Zero snap value will not affect cursor key movement in editor any more</li>
+  <li>Several Gerstlauer coaster styles: Catwalk supports slightly changed (Vertical beam to track removed)</li>
+
+</ul>
+
+<br>
+<br>
+
+<h3>2.6.5.4 - Maintenance Update</h3>
+
+<h4>Track Hardware (Brakes and Transports)</h4>
+<ul>
+
+  <li>Some specific (track default) rail connectors now intersect less often with track devices (brakes, transports) on some coaster styles, see each coaster style below for details.</li>
+  
+  <li>Available brake and transport device types are now properly labeled in the section settings for each coaster style</li>
+    <ul>
+      <li>Before, the labels were generic and were not representing the actual rendered device types for each coaster style properly.</li>
+    </ul>
+    
+  <li>Improved track device placement</li> 
+    <ul>
+      <li>Tries to minimize intersections between cross ties and track hardware even further.</li>
+      <li>Track hardware will now be placed on a segment level, to avoid crossing through segment start/end ties. Before, long segments that were splitted into smaller sub-segments, did not cause the track hardware to adjust.</li>
+      <li>For some coaster styles, the use of linear motors might force to generate longer segments to avoid ugly gaps at segment borders.</li>
+    </ul>    
+  
+  <li>Classic Looping</li>
+    <ul>
+      <li>Improved friction tire (Replaced by model with higher quality)</li>
+      <li>Support Rail connector on 2-tube spine not intersecting with friction tire anymore (tire will be ommitted or shifted).</li>
+    </ul>  
+  
+  <li>Classic Looping (Modern)</li>
+    <ul>
+      <li>Slightly improved friction tires (Less glossy, slightly more rounded)</li>
+      <li>Improved Brake B model (Generic LIM model got replaced by eddy brake model)</li>
+    </ul>
+    
+  <li>Corkscrew</li>
+    <ul>
+      <li>Slightly improved friction tires (Less glossy, slightly more rounded)</li>
+      <li>Improved Brake B model (Generic LIM model got replaced by eddy brake model)</li>
+    </ul>    
+    
+  <li>Inverted 2-Seat</li>
+    <ul>
+      <li>Improved Brake B model (Generic LIM model got replaced by eddy brake model)</li>
+    </ul>
+    
+  <li>Impulse Coaster</li>
+    <ul>
+      <li>Support Rail connectors not intersecting with some track hardware anymore (hardware will be ommitted or shifted)</li>
+    </ul>    
+
+  <li>Hyper Coaster</li>
+    <ul>
+      <li>Improved friction tires (Replaced by model with higher quality)</li>
+      <li>Support Rail connectors not intersecting with some track hardware anymore (hardware will be ommitted or shifted)</li>
+    </ul>
+    
+  <li>Gerstlauer Bobsled</li>
+    <ul>
+      <li>Support Rail connectors not intersecting with brake and friction tire anymore (brake and tires will be ommitted or shifted)</li>
+    </ul>    
+    
+  <li>Gerstlauer Euro Fighter 1 and 2</li>
+    <ul>
+      <li>Support Rail connectors not intersecting with brake and friction tire anymore (brake and tires will be ommitted or shifted)</li>
+    </ul>     
+    
+  <li>Gerstlauer Infinity 1 and 2</li>
+    <ul>
+      <li>Improved Transport B model (Eddy brake like model got replaced by LSM model)</li>
+      <li>Support Rail connectors not intersecting with brake and friction tire anymore (brake and tires will be ommitted or shifted)</li>
+    </ul>    
+    
+  <li>Mack Launch</li>
+    <ul>
+      <li>Slightly improved friction tires (Less glossy, slightly more rounded)</li>
+      <li>Improved Brake B model (LSM like model got replaced by static brake fin model)</li>
+      <li>Support Rail connector not intersecting with brake and friction tire anymore (brake and tires will be ommitted or shifted)</li>
+    </ul>
+    
+  <li>Maurer Spinning</li>
+    <ul>
+      <li>Slightly improved friction tires (Less glossy, slightly more rounded)</li>
+      <li>Support Rail connectors not intersecting with some track hardware anymore (hardware will be ommitted or shifted)</li>
+    </ul>
+
+  <li>Rocket Coaster</li>
+    <ul>
+      <li>Improved friction tires (Replaced by model with higher quality)</li>
+      <li>Improved Transport B model (Eddy brake like model got replaced by LSM model)</li>
+      <li>Support Rail connectors not intersecting with some track hardware anymore (hardware will be ommitted or shifted)</li>
+    </ul>
+    
+  <li>Vekoma Minetrain</li>
+    <ul>
+      <li>Improved Brake B model (Generic LIM model got replaced by eddy brake model)</li>
+    </ul>    
+    
+  <li>Vekoma Motorbike</li>
+    <ul>
+      <li>Improved Brake B model (Generic LIM model got replaced by eddy brake model)</li>
+    </ul>    
+    
+  <li>Vekoma Flyer Dutchman</li>
+    <ul>
+      <li>Slightly improved friction tires (Less glossy, slightly more rounded)</li>
+      <li>Improved Brake B model (Generic LIM model got replaced by eddy brake model)</li>
+    </ul>    
+
+</ul>
+
+<h4>Track Cross Ties</h4>
+<ul>
+  <li>Added chain and anti-rollback mount objects</li>
+    <ul>
+      <li>4D Coaster</li>
+      <li>Corkscrew</li>
+      <li>Vekoma Flying Dutchman</li>
+      <li>Wooden Coaster</li>
+    </ul>
+  <li>Slightly improved cross ties on Mack Launch (diagonal beams better adjust to segment start/end ties)</li>
+  <li>Fixed smoothing bug on Rocket Coaster Modern Spine cross ties</li>
+</ul>
+
+<h4>Scenery</h4>
+<ul>
+  <li>Added New Foliage Objects</li>
+    <ul>
+      <li>Added high quality Cactus using experimental high speed sprite based LOD morph system</li>
+      <li>Added high quality Date Palm using experimental high speed sprite based LOD morph system and wind flutter effect</li>
+      <li>Added high quality Coconut Palm using experimental high speed sprite based LOD morph system and wind flutter effect</li>
+      <li>Added high quality Banana Plant using experimental high speed sprite based LOD morph system and wind flutter effect</li>
+      <li>Added high quality Old Tree using experimental high speed sprite based LOD morph system</li>
+      <li>Added Purple Flower using experimental high speed sprite based LOD morph system</li>
+      <li>Added Red Flower using experimental high speed sprite based LOD morph system</li>
+      <li>Added White Flower using experimental high speed sprite based LOD morph system</li>
+      <li>Added Yellow Flower using experimental high speed sprite based LOD morph system</li>
+    </ul>
+</ul>
+
+<h4>Prefabs</h4>
+<ul>
+  <li>Giga Box prefabs</li>
+    <ul>
+      <li>Added more size options on Giga Box Single and Giga Box Double</li>
+      <li>Improved adjustment to support connectors that have connecting flanges or plates</li>
+    </ul>
+</ul>
+
+<h4>Editor</h4>
+<ul>
+  <li>Added 'Add On Plane' option to Scenery tab. When enabled, new scenery objects will be added on top of the plane under the mouse cursor.</li>
+  <li>Moved Snap distance and angle setting from preferences to top of editing view. For faster access.</li>
+  <li>Moved Grid drawing option to Display menu</li>  
+  <li>Display menu can be used with ALT key for alternative selection mode</li>  
+</ul>
+
+<h4>NL2MAT Editor</h4>
+<ul>
+  <li>Added Internal Texture Format option to Mode tab with additional Linear RGB mode</li>
+    <ul>
+      <li>NL2MAT Texture Unit Setup</li>  
+      <li>The Linear RGB mode is usefull when linear intensity values are stored in the color channels of a texture.</li>  
+      <li>Roughness, Smoothness and Metallic information is typically stored as a linear value.</li>  
+      <li>See <a href="nl2mattextures.html#modetab">NL2MAT Editor Help page</a> for more details</li>  
+    </ul>
+</ul>
+
+<h4>Scripting</h4>
+<ul>
+  <li>Fixed a scripting bug when BlockSystemController events were not fired properly</li>
+</ul>
+
+<h4>Lift Section</h4>
+<ul>
+  <li>Added 'No Block' option. No Block lifts will behave similar to transport sections.</li>
+  <li>Added drive device option 'None'. This is for creating Anti-Rollback only sections.</li>
+</ul>
+
+<h4>Parks</h4>
+<ul>
+  <li>Kings Land - Brakes and transports adjusted for new LSM model</li>
+  <li>Rock-it Man - Brakes and transports adjusted for new LSM model</li>
+  <li>Flatride Park - Using 'No Block' option for short lift after station</li>
+</ul>
+
+<h4>Misc</h4>
+<ul>
+  <li>Improved station roof material (with experimental parallax occlusion mapping)</li>
+  <li>Fixed a bug in editor for light volume effect when using MSAA anti-aliasing</li>
+  <li>Fixed a bug in debug panel (GC timing was completely wrong)</li>
+  <li>Fixed a bug with wrong heights of supports when using copy/paste for support structures with footer</li>
+  <li>Fixed a bug in editor where rotating locked vertices was possible</li>  
+  <li>MK1101: Fixed spine on short connecting tracks on horizonally shifting switch tracks</li>
+  <li>Added Windows Defender Controlled Folder Access check at startup</li>
+    <ul>
+      <li>Informs user when NL2 was disallowed to access the documents folder</li>
+    </ul>
+</ul>
+
+<h3>Previous versions</h3>
+
+Page: 1 <a href="news2.html">2</a> <a href="news3.html">3</a> <a href="news4.html">4</a>
+</body>
+</html>

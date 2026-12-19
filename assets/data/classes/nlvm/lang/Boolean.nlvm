@@ -1,0 +1,75 @@
+package nlvm.lang;
+
+/**
+ * Immutable object wrapper for bool
+ */
+public final class Boolean
+{
+
+  /**
+   * Create an immutable object with a specific bool value.
+   * Prefer using Boolean.valueOf which might be more efficient because it re-uses singletons.
+   */
+  public Boolean(bool b) 
+  { 
+    m_bVal = b;
+  }
+  
+  /**
+   * Return an immutable object with a specific bool value.
+   * This method re-uses singletons.
+   */  
+  public static Boolean valueOf(bool b)
+  {
+    if (b)
+    {
+      if (s_staticTrue == null)
+      {
+        s_staticTrue = new Boolean(true);
+      }
+      return s_staticTrue;
+    }
+    else
+    {
+      if (s_staticFalse == null)
+      {
+        s_staticFalse = new Boolean(false);
+      }
+      return s_staticFalse;
+    }
+  }
+  
+  public bool equals(Object obj)
+  {
+    if (obj instanceof Boolean)
+    {
+      Boolean rhs = (Boolean)obj;
+      return rhs.m_bVal == m_bVal;
+    }
+    return false;
+  }
+  
+  /**
+   * Return the bool value
+   * @return the bool value
+   */  
+  public bool boolValue()
+  {
+    return m_bVal;
+  }
+  
+  public String toString()
+  {
+    return String.valueOf(m_bVal);
+  }
+  
+  public int hashCode()
+  {
+    return m_bVal ? 1 : 0;
+  }
+
+  private bool m_bVal; // do not change, will be accessed by native code
+  
+  private static Boolean s_staticFalse;
+  private static Boolean s_staticTrue;
+}

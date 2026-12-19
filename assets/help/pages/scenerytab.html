@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Scenery Tab</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<a href="editor.html">Editor</a>
+<br>
+<br>
+<h2>Scenery Tab</h2>
+
+The Scenery Tab is used to manage scene objects inside the park. It is also used to create custom NL2SCO (NoLimits 2 Scene Object) and NL2MAT (NoLimits 2 Material) files.
+
+<br>
+<br>
+
+<h3>Reload</h3>
+Will reload the currently selected scene object instance and all other instances of the same scene object file. This is usefull when texture files, 3d model files, or material files are changed outside of the Open NoLimits 2 editor. 
+<br>
+<br>
+
+<h3>Show Properties</h3>
+Show the properties window for a currently selected scene object instance.
+
+<br>
+<br>
+
+<ul>
+  <li><b>Object Path</b> (Read only) - The file path of the scene object. To change the file, use the Scenery overview, because this will affect all instances of this object.</li>
+  <li><b>Name</b> - Give a name to the scene object instance. The name can be used inside scripts to identify this instance.</li>
+  <li><b>Pos X/Y/Z</b> - Position of this instance.</li>
+  <li><b>Scale X/Y/Z</b> - Scale of this instance.</li>
+  <li><b>Rot X/Y/Z</b> - Rotation of this instance.</li>
+  <li><b>Lock</b> - Prevent this instance from changes inside the editor viewports.</li>
+  <li><b>Dim</b> - Prevent this instance from being lit by the sun (no sun light, no ambient light). Usefull for indoor scenery.</li>
+  <li><b>Apply</b> - Apply changes to the instance from values entered in the Pos, Rot and Scale text fields.</li>
+</ul>
+
+<br>
+<br>
+
+<h3>Show Overview</h3>
+Show an overview tree of all added scene objects.
+<br>
+<br>
+
+<ul>
+  <li><b>Select</b> - Select the highlighted item from the list inside the editor. Same as selecting the instances inside the editor using the mouse.</li>
+  <li><b>Deselect</b> - Deselect the highlighted item from the list inside the editor. Same as deselecting the instances inside the editor using the mouse.</li>
+  <li><b>Reload</b> - Reloads the highlighted item. Same as selecting the instance in the editor and choosing the <b>Reload</b> option on the Scenery Tab.</li>
+  <li><b>Choose</b> - Will choose the highlighted item's scene object for the <i>Add Scene Object Edit Mode</i>. Same as using <b>Choose</b> on the Scenery Tab and selecting the same file used by the highlighted item from the list.</li>
+  <li><b>Properties</b> - When a scene object is selected, it will open the scene object properties, here you can choose a different file for all instances. When an instance is selected, it will open the scenery instance properties.</li>
+  <li><b>Delete</b> - Delete the highlighted item from the list. Same as selecting the corresponding instances inside the editor using the mouse and choosing <i>Delete</i> from the Edit Menu.</li>
+</ul>
+
+<br>
+<br>
+
+<h3>Remove Invalid Refs</h3>
+
+This will remove all instances from the park that could not be loaded. Usefull for removing broken links.
+<br>
+<br>
+
+<h3>NL2SCO Editor</h3>
+This will open the <a href="nl2scoeditor.html">NL2SCO Editor</a> for creating custom scene objects.
+<br>
+<br>
+
+<h3>NL2MAT Editor</h3>
+This will open the <a href="nl2mateditor.html">NL2MAT Editor</a> for creating custom materials that can be used inside custom scene objects.
+<br>
+<br>
+
+<h3>Light Patterns...</h3>
+Opens the <a href="altpacwindow.html">Animated Light Texture Pattern Creator</a> for creating animated light bulb textures and scene objects.
+<br>
+<br>
+
+<h3>Import and Export</h3>
+Scenery definitions can be imported from and exported to XML data files using <b>Import Scenery</b> and <b>Export Scenery</b> on the <a href="importexporttab.html">Import / Export Tab</a>.
+<br>
+<br>
+
+<h3>Choose</h3>
+Opens the <a href="filebrowser.html">File Browser</a> for selecting the current scene object that will be added when the <i>Add Scene Object Edit Mode</i> was selected.
+<br>
+<br>
+
+<h3>Path Field</h3>
+Displays the file path of the currently chosen scene object.
+<br>
+<br>
+
+<h3>Thumbnail</h3>
+Displays the preview thumbnail picture of the currently chosen scene object.
+<br>
+<br>
+
+<h3>Add Object</h3>
+Will switch to <i>Add Scene Object Edit Mode</i>. Select an existing scene object using <b>Choose</b>, then click on <b>Add Object</b> to change the edit mode, then click anywhere inside the viewport to add an instance of the scene object.
+
+<br>
+<br>
+
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Coaster" contentx="624" contenty="253" contentwidth="148" contentheight="359" closeable="false" resizable="false" moveable="false" border="false" basewindow="true" alphachannel="false" fading="false" alwaysactive="true" shadow="false" centered="false">
+      <views>
+        <view type="scrollview" x="0" y="0" w="148" h="359" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <view type="view" preferredheight="359" x="0" y="0" w="148" h="359" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="buttonview" x="10" y="10" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="10" stickybottomborder="0">
+              <tooltip>Create a new coaster</tooltip>
+              <title>New Coaster...</title>
+              <event baseid="edit.coaster.new"/>
+            </view>
+            <view type="buttonview" x="10" y="40" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="40" stickybottomborder="0">
+              <tooltip>Import a coaster from another park</tooltip>
+              <title>Import Coaster</title>
+              <event baseid="edit.coaster.importcoaster"/>
+            </view>
+            <view type="buttonview" x="10" y="70" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="70" stickybottomborder="0">
+              <tooltip>Delete the current coaster</tooltip>
+              <title>Delete Coaster</title>
+              <event baseid="edit.coaster.delete"/>
+            </view>
+            <view type="comboboxview" x="10" y="100" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="100" stickybottomborder="0">
+              <tooltip>The current coaster</tooltip>
+              <event baseid="edit.coaster.currentcoaster.combobox"/>
+            </view>
+            <view type="buttonview" x="10" y="130" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="130" stickybottomborder="0">
+              <tooltip>Coaster-style, spline mode, operation mode, train setup, colors</tooltip>
+              <title>Coaster Properties...</title>
+              <event baseid="edit.coaster.properties"/>
+            </view>
+            <view type="checkboxview" x="10" y="160" w="106" stickyleft="true" stickyright="false" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="0" stickytopborder="160" stickybottomborder="0">
+              <tooltip>Hide the wireframe display when not current</tooltip>
+              <title>Hide Wireframe</title>
+              <event baseid="edit.coaster.hidewireframe"/>
+            </view>
+            <view type="buttonview" x="10" y="190" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="190" stickybottomborder="0">
+              <tooltip>Move the coaster in x,y,z direction</tooltip>
+              <title>Move Coaster</title>
+              <event baseid="edit.coaster.move"/>
+            </view>
+            <view type="buttonview" x="10" y="220" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="220" stickybottomborder="0">
+              <tooltip>Mirror the coaster</tooltip>
+              <title>Mirror Coaster</title>
+              <event baseid="edit.coaster.mirror"/>
+            </view>
+            <view type="buttonview" x="10" y="250" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="250" stickybottomborder="0">
+              <tooltip>Rotate the coaster by an angle around the y-axis</tooltip>
+              <title>Rotate Coaster</title>
+              <event baseid="edit.coaster.rotate"/>
+            </view>
+            <view type="buttonview" x="10" y="300" w="128" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="300" stickybottomborder="0">
+              <tooltip>Create full display (will disallow editing)</tooltip>
+              <title>Freeze</title>
+              <event baseid="edit.coaster.togglefreeze"/>
+            </view>
+          </view>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

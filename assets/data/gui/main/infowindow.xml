@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Info" contentx="761" contenty="343" contentwidth="398" contentheight="296" closeable="true" resizable="false" moveable="true" border="true" shadow="true" centered="true">
+      <views>
+        <view type="imageview" x="10" y="10" w="380" h="117">
+          <stringvalue>base:data/graphics/logo.svg</stringvalue>
+        </view>
+        <view type="view" x="10" y="135" w="378" h="121" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="10" stickyrightborder="10" stickytopborder="135" stickybottomborder="40">
+          <event baseid="fixed.view"/>
+        </view>
+        <view type="buttonview" x="318" y="262" w="70" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="10" default="true">
+          <autolocalized>true</autolocalized>
+          <tooltip>Close Info</tooltip>
+          <title>Close</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="buttonview" x="10" y="262" w="90" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="10" stickyrightborder="0" stickytopborder="0" stickybottomborder="10">
+          <tooltip>Show message window</tooltip>
+          <title>Messages</title>
+          <event baseid="console.button"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

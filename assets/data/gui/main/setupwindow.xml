@@ -1,0 +1,862 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Setup" contentx="1611" contenty="519" contentwidth="618" contentheight="491" closeable="true" resizable="false" moveable="true" border="true" shadow="true" centered="false">
+      <views>
+        <view type="tabview" taboffsetx="0" x="8" y="8" w="602" h="443" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="8" stickyrightborder="8" stickytopborder="8" stickybottomborder="40">
+          <view type="view" x="0" y="0" w="598" h="407" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="borderview" borderstyle="normalWithTitle" x="20" y="12" w="558" h="180" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="20" stickyrightborder="20" stickytopborder="12" stickybottomborder="215">
+              <view type="scrollview" x="0" y="0" w="554" h="133" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="28">
+                <event baseid="keyassignment.scrollview"/>
+              </view>
+              <view type="checkboxview" x="20" y="140" w="150" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="20" stickyrightborder="0" stickytopborder="0" stickybottomborder="6">
+                <tooltip>Escape leaves Play immediately instead of opening the menu</tooltip>
+                <title>Quick Exit with Escape</title>
+                <event baseid="quickexitwithescape.checkbox"/>
+              </view>
+              <title>Keyboard (Backspace removes Key)</title>
+            </view>
+            <view type="borderview" borderstyle="normalWithTitle" x="20" y="205" w="558" h="94" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="20" stickyrightborder="20" stickytopborder="205" stickybottomborder="108">
+              <view type="view" x="0" y="0" w="554" h="75" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="labelview" halign="right" valign="top" x="173" y="17" w="92" h="13">
+                  <title>Look Sensitivity:</title>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="284" y="17" w="19" h="13">
+                  <title>Min</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="480" y="17" w="22" h="13">
+                  <title>Max</title>
+                </view>
+                <view type="sliderview" x="320" y="13" w="148">
+                  <tooltip>Sensitivity of mouse movements in look mode</tooltip>
+                  <event baseid="mousesensitivity.slider"/>
+                </view>
+                <view type="checkboxview" x="20" y="17" w="90">
+                  <title>Invert Y-Axis</title>
+                  <event baseid="mouseinverty.checkbox"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="160" y="45" w="105" h="13">
+                  <title>Smooth Scrolling:</title>
+                </view>
+                <view type="comboboxview" x="284" y="43" w="100">
+                  <tooltip>How smoothly lists and the editor's orthogonal views glide when scrolling and zooming with the mouse wheel or trackpad</tooltip>
+                  <event baseid="smoothscrolling.combobox"/>
+                </view>
+              </view>
+              <title>Mouse</title>
+            </view>
+            <view type="borderview" borderstyle="normalWithTitle" x="20" y="312" w="558" h="83" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="20" stickyrightborder="20" stickytopborder="312" stickybottomborder="12">
+              <view type="view" x="0" y="0" w="554" h="64" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="sliderview" x="200" y="8" w="148">
+                  <tooltip>Sensitivity of thumb movements in look mode and simulated mouse cursor mode</tooltip>
+                  <event baseid="controllersensitivity.slider"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="9" y="12" w="135" h="13">
+                  <title>Look/Cursor Sensitivity:</title>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="164" y="12" w="19" h="13">
+                  <title>Min</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="360" y="12" w="22" h="13">
+                  <title>Max</title>
+                </view>
+                <view type="sliderview" x="200" y="36" w="148">
+                  <tooltip>Strength of vibration effects</tooltip>
+                  <event baseid="vibrationstrength.slider"/>
+                </view>
+                <view type="checkboxview" x="32" y="40" w="119">
+                  <tooltip>Use gamepad vibration effects</tooltip>
+                  <title>Vibration Effects:</title>
+                  <event baseid="vibrationeffects.checkbox"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="164" y="40" w="19" h="13">
+                  <title>Min</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="360" y="40" w="22" h="13">
+                  <title>Max</title>
+                </view>
+              </view>
+              <title>Game Controller</title>
+            </view>
+            <title>Controls</title>
+            <event baseid="controls.tab"/>
+          </view>
+          <view type="view" x="0" y="0" w="598" h="407" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="sliderview" x="148" y="28" w="148">
+              <tooltip>The master sound volume</tooltip>
+              <event baseid="setup.soundvolume.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="19" y="32" w="86" h="13">
+              <title>Sound Volume:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="124" y="32" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="308" y="32" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="sliderview" x="148" y="56" w="148">
+              <tooltip>Volume for music (scripted streaming sounds)</tooltip>
+              <event baseid="setup.musicvolume.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="23" y="60" w="82" h="13">
+              <title>Music Volume:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="124" y="60" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="308" y="60" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="16" y="102" w="88" h="13">
+              <title>OpenAL Device:</title>
+            </view>
+            <view type="comboboxview" x="120" y="100" w="250">
+              <tooltip>The sound device selection</tooltip>
+              <event baseid="setup.sounddevice.combobox"/>
+            </view>
+            <view type="checkboxview" x="40" y="180" w="180">
+              <tooltip>Use special audio effects such as reverb and filtering</tooltip>
+              <title>Environmental Audio Effects</title>
+              <event baseid="setup.soundeafx.checkbox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="46" y="142" w="58" h="13">
+              <title>Speakers:</title>
+              <event baseid="setup.soundspeakers.label"/>
+            </view>
+            <view type="comboboxview" x="120" y="140" w="250">
+              <tooltip>Set this to the used speaker setup for improving sound</tooltip>
+              <event baseid="setup.soundspeakers.combobox"/>
+            </view>
+            <view type="borderview" borderstyle="smallWithTitle" x="40" y="220" w="340" h="140">
+              <tooltip>HRTF: Uses filtering to simulate human head characteristics for improving sound localization. It is recommended with headphones only.</tooltip>
+              <view type="view" x="0" y="0" w="338" h="122" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="radiobuttongroupview" x="0" y="0" w="338" h="122" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                  <tooltip>HRTF: Uses filtering to simulate human head characteristics for improving sound localization. Only recommended with headphones.</tooltip>
+                  <view type="radiobuttonview" x="10" y="10" w="75" h="16">
+                    <tooltip>In this mode, HRTF will only be activated when headphones are detected. For some audio devices, headphone detection is not possible, and HRTF will not be automatically enabled.</tooltip>
+                    <title>Automatic</title>
+                    <event baseid="setup.hrtfauto.radiobutton"/>
+                  </view>
+                  <view type="radiobuttonview" x="10" y="35" w="35" h="16">
+                    <tooltip>Will enable HRTF when it is available. It is typically only available for the default OpenAL Soft device</tooltip>
+                    <title>On</title>
+                    <event baseid="setup.hrtfon.radiobutton"/>
+                  </view>
+                  <view type="radiobuttonview" x="10" y="60" w="36" h="16">
+                    <tooltip>In this mode, HRTF is always deactived.</tooltip>
+                    <title>Off</title>
+                    <event baseid="setup.hrtfoff.radiobutton"/>
+                  </view>
+                  <event baseid="setup.hrtf.radiogroup"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="9" y="92" w="41" h="13">
+                  <title>Status:</title>
+                </view>
+                <view type="textfieldview" readonly="true" border="true" alignright="false" nofocuspossible="true" x="60" y="90" w="268" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="60" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+                  <enabled>false</enabled>
+                  <tooltip>Shows current HRTF enabled/disabled status. Will only update after closing the setup dialog panel.</tooltip>
+                  <event baseid="setup.hrtfstatus.textfield"/>
+                </view>
+              </view>
+              <title>HRTF Filtering</title>
+              <event baseid="setup.hrtf.border"/>
+            </view>
+            <title>Audio</title>
+            <event baseid="audio.tab"/>
+          </view>
+          <view type="view" x="0" y="0" w="598" h="407" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="comboboxview" x="168" y="18" w="200">
+              <tooltip>The graphics API used for rendering (Changes take effect after restart)</tooltip>
+              <event baseid="setup.graphicsapi.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="73" y="22" w="82" h="13">
+              <title>Graphics API:</title>
+            </view>
+            <view type="comboboxview" x="168" y="50" w="200">
+              <event baseid="setup.displaymode.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="76" y="54" w="79" h="13">
+              <title>Display Mode:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="93" y="82" w="63" h="13">
+              <title>Resolution:</title>
+              <event baseid="setup.resolution.label"/>
+            </view>
+            <view type="comboboxview" x="168" y="82" w="200">
+              <tooltip>The fullscreen mode and resolution selection</tooltip>
+              <event baseid="setup.resolution.combobox"/>
+            </view>
+            <view type="comboboxview" x="168" y="110" w="80">
+              <tooltip>The selection of the aspect ratio of the screen</tooltip>
+              <event baseid="aspectratio.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="81" y="114" w="74" h="13">
+              <title>Aspect Ratio:</title>
+            </view>
+            <view type="comboboxview" x="168" y="136" w="200">
+              <tooltip>Resolution of the 3D scene, the user interface always uses the full resolution</tooltip>
+              <event baseid="setup.renderscale.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="73" y="140" w="82" h="13">
+              <title>Render Scale:</title>
+              <event baseid="setup.renderscale.label"/>
+            </view>
+            <view type="checkboxview" x="168" y="162" w="95">
+              <tooltip>Synchronize with vertical refresh of the screen (Might reduce tearing effects at the expense of lower frame rates and more stuttering)</tooltip>
+              <title>Vertical Sync</title>
+              <event baseid="setup.vertsync.checkbox"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="288" y="186" w="48">
+              <tooltip>The maximum framerate</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="limitframerate.textfield"/>
+            </view>
+            <view type="spinbuttonview" intvaluebuddy="limitframerate.textfield" x="336" y="186">
+              <event baseid="limitframerate.spinbutton"/>
+            </view>
+            <view type="checkboxview" x="168" y="190" w="117">
+              <tooltip>Limit the maximum framerate (recommended for battery powered computers)</tooltip>
+              <title>Limit Framerate*</title>
+              <event baseid="limitframerate.checkbox"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="360" y="190" w="67" h="13">
+              <title>Frames/sec</title>
+            </view>
+            <view type="comboboxview" x="168" y="222" w="108">
+              <tooltip>Anti-aliasing quality selection</tooltip>
+              <event baseid="setup.fsaa.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="81" y="226" w="73" h="13">
+              <title>Anti-Aliasing:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="288" y="226" w="302" h="13" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="288" stickyrightborder="8" stickytopborder="0" stickybottomborder="0">
+              <title>Hint</title>
+              <event baseid="antialiasinghint.label"/>
+            </view>
+            <view type="comboboxview" x="168" y="256" w="180">
+              <tooltip>The font smoothing selection</tooltip>
+              <event baseid="setup.fontsmoothing.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="61" y="260" w="93" h="13">
+              <title>Font-Smoothing:</title>
+            </view>
+            <view type="comboboxview" x="168" y="290" w="100">
+              <event baseid="setup.guiscaling.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="85" y="292" w="69" h="13">
+              <title>GUI Scaling:</title>
+            </view>
+            <view type="comboboxview" x="168" y="322" w="100">
+              <tooltip>Color theme of the graphical user interface</tooltip>
+              <event baseid="setup.guitheme.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="87" y="324" w="67" h="13">
+              <title>GUI Theme:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="8" y="386" w="557" h="13" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="8">
+              <title>* Limiting the framerate to some degree is always recommended, to reduce power consumption.</title>
+            </view>
+            <title>Display</title>
+            <event baseid="display.tab"/>
+          </view>
+          <view type="view" x="0" y="0" w="598" h="407" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="sliderview" x="184" y="26" w="180">
+              <tooltip>The Distance to level of detail selection (Has big impact on framerate)</tooltip>
+              <event baseid="levelofdetail.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="64" y="30" w="80" h="13">
+              <title>LOD Distance:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="160" y="30" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="372" y="30" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="labelview" halign="center" valign="top" x="204" y="46" w="148" h="13">
+              <title>Quality</title>
+              <event baseid="levelofdetail.label"/>
+            </view>
+            <view type="sliderview" x="184" y="66" w="180">
+              <tooltip>The texture filter quality</tooltip>
+              <event baseid="setup.texturefilter.quality.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="24" y="70" w="121" h="13">
+              <title>Texture Filter Quality:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="160" y="70" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="372" y="70" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="labelview" halign="center" valign="top" x="204" y="86" w="148" h="13">
+              <title>Quality</title>
+              <event baseid="setup.texturefilter.quality.label"/>
+            </view>
+            <view type="sliderview" x="184" y="106" w="180">
+              <tooltip>The quality of the textures used. Lower settings will use smaller sizes.</tooltip>
+              <event baseid="textureresolution.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="35" y="110" w="109" h="13">
+              <title>Texture Resolution:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="160" y="110" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="372" y="110" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="labelview" halign="center" valign="top" x="204" y="126" w="148" h="13">
+              <title>Quality</title>
+              <event baseid="textureresolution.label"/>
+            </view>
+            <view type="sliderview" x="184" y="146" w="180">
+              <tooltip>The shadow quality selection</tooltip>
+              <event baseid="shadows.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="35" y="150" w="109" h="13">
+              <title>Realtime Shadows:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="160" y="150" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="372" y="150" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="labelview" halign="center" valign="top" x="204" y="166" w="148" h="13">
+              <title>Quality</title>
+              <event baseid="shadowsquality.label"/>
+            </view>
+            <view type="sliderview" x="184" y="186" w="180">
+              <tooltip>The detail of the objects and landscape in the background</tooltip>
+              <event baseid="backgroundquality.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="36" y="190" w="107" h="13">
+              <title>Background Detail:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="160" y="190" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="372" y="190" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="labelview" halign="center" valign="top" x="204" y="206" w="148" h="13">
+              <title>Quality</title>
+              <event baseid="backgroundquality.label"/>
+            </view>
+            <view type="sliderview" x="184" y="226" w="180">
+              <tooltip>Controls the resolution and precision of the shaders used for the light shaft effects</tooltip>
+              <event baseid="lightshaftquality.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="36" y="230" w="108" h="13">
+              <title>Light Shaft Quality:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="160" y="230" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="372" y="230" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="labelview" halign="center" valign="top" x="204" y="246" w="148" h="13">
+              <title>Quality</title>
+              <event baseid="lightshaftquality.label"/>
+            </view>
+            <view type="checkboxview" x="40" y="310" w="209">
+              <tooltip>May have high impact on framerate, use only for faster graphics cards</tooltip>
+              <title>Screen-Space Ambient Occlusion</title>
+              <event baseid="ssao.checkbox"/>
+            </view>
+            <view type="checkboxview" x="40" y="342" w="93">
+              <tooltip>Can also be turned on and off in play mode using the View Panel (F7)</tooltip>
+              <title>Bloom Effect</title>
+              <event baseid="bloom.checkbox"/>
+            </view>
+            <title>Detail</title>
+            <event baseid="detail.tab"/>
+          </view>
+          <view type="view" x="0" y="0" w="598" h="407" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="labelview" halign="right" valign="top" x="71" y="20" w="33" h="13">
+              <title>Units:</title>
+            </view>
+            <view type="radiobuttongroupview" x="118" y="18" w="140" h="16">
+              <tooltip>The unit system</tooltip>
+              <view type="radiobuttonview" x="0" y="0" w="54" h="16">
+                <title>Metric</title>
+              </view>
+              <view type="radiobuttonview" x="70" y="0" w="64" h="16">
+                <title>Imperial</title>
+              </view>
+              <event baseid="setup.units.radiogroup"/>
+            </view>
+            <view type="comboboxview" x="118" y="38" w="120">
+              <visible>false</visible>
+              <event baseid="setup.language.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="45" y="42" w="59" h="13">
+              <visible>false</visible>
+              <title>Language:</title>
+              <event baseid="language.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="118" y="68">
+              <tooltip>The length of a full day cycle</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="daycyclelength.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="13" y="72" w="92" h="13">
+              <title>Day-Night-Cycle:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="182" y="72" w="44" h="13">
+              <title>Minutes</title>
+            </view>
+            <view type="checkboxview" x="250" y="72" w="122">
+              <tooltip>Use the local time of the computer for the simulated sun position</tooltip>
+              <title>Use Current Time</title>
+              <event baseid="usecurrenttime.checkbox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="54" y="100" w="49" h="13">
+              <title>Latitude:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="118" y="100">
+              <tooltip>The latitude position on earth for the simulated sun position</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="latitude.textfield"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="182" y="100" w="41" h="13">
+              <title>° North</title>
+            </view>
+            <view type="checkboxview" x="250" y="100" w="120">
+              <tooltip>Use the local date of the computer for the simulated sun position</tooltip>
+              <title>Use Current Date</title>
+              <event baseid="usecurrentdate.checkbox"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="118" y="128">
+              <tooltip>The longitude position on earth for the simulated sun position</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="longitude.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="45" y="132" w="59" h="13">
+              <title>Longitude:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="182" y="132" w="35" h="13">
+              <title>° East</title>
+            </view>
+            <view type="checkboxview" x="250" y="132" w="142">
+              <tooltip>Use a custom location on earth for the simulated sun position</tooltip>
+              <title>Use Custom Location</title>
+              <event baseid="usecustomlocation.checkbox"/>
+            </view>
+            <view type="checkboxview" x="15" y="170" w="207">
+              <tooltip>Check periodically for updates</tooltip>
+              <title>Automatically Check For Updates</title>
+              <event baseid="autocheckforupdates.checkbox"/>
+            </view>
+            <view type="borderview" borderstyle="smallWithTitle" x="15" y="210" w="500" h="54">
+              <view type="view" x="0" y="0" w="498" h="36" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="checkboxview" x="10" y="10" w="106">
+                  <title>Enable At Start</title>
+                  <event baseid="telemetryserver.checkbox"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="213" y="12" w="27" h="13">
+                  <title>Port:</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="250" y="8">
+                  <stringvalue>0</stringvalue>
+                  <event baseid="telemetryserverport.textfield"/>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="320" y="12" w="83" h="13">
+                  <title>Default: 15151</title>
+                </view>
+              </view>
+              <title>Telemetry Server (TCP)</title>
+            </view>
+            <view type="borderview" borderstyle="smallWithTitle" x="15" y="280" w="500" h="100">
+              <view type="view" x="0" y="0" w="498" h="82" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="radiobuttongroupview" x="0" y="0" w="498" h="82" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                  <view type="radiobuttonview" x="10" y="10" w="308" h="16">
+                    <tooltip>When this is selected, the message window will automatically open when errors or warnings appear</tooltip>
+                    <title>Open message window on all errors and warnings</title>
+                  </view>
+                  <view type="radiobuttonview" x="10" y="30" w="372" h="16">
+                    <tooltip>When this is selected, and a park package is laoded, the message window will open for errors, but will not open for warnings.</tooltip>
+                    <title>Do not open message window on warnings for park packages</title>
+                  </view>
+                  <view type="radiobuttonview" x="10" y="50" w="411" h="16">
+                    <tooltip>When this is selected, and a park package is loaded, neither warnings nor errors will make the message window to open</tooltip>
+                    <title>Never open message window for park packages (Not recommended)</title>
+                  </view>
+                  <event baseid="setup.errorsandwarnings.radiogroup"/>
+                </view>
+              </view>
+              <title>Errors and Warnings</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="150" y="382" w="348" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="150" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <event baseid="extradevdatafolder.textfield"/>
+            </view>
+            <view type="buttonview" x="508" y="382" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="55" stickytopborder="0" stickybottomborder="0">
+              <title>...</title>
+              <event baseid="extradevdatafolder.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="13" y="386" w="127" h="13">
+              <title>Extra Dev Data Folder:</title>
+              <event baseid="extradevdatafolder.label"/>
+            </view>
+            <title>Others</title>
+            <event baseid="others.tab"/>
+          </view>
+          <view type="view" x="0" y="0" w="598" h="407" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="120" y="16" w="378" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="120" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file output folder of the video export</tooltip>
+              <event baseid="videoexportoutputfolder.textfield"/>
+            </view>
+            <view type="buttonview" x="514" y="16" w="32" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="52" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the video file output folder</tooltip>
+              <title>...</title>
+              <event baseid="videoexportoutputfolder.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="23" y="20" w="81" h="13">
+              <title>Output Folder:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="66" y="52" w="41" h="13">
+              <title>Preset:</title>
+            </view>
+            <view type="comboboxview" x="120" y="52" w="200">
+              <tooltip>The preset used for the video export</tooltip>
+              <event baseid="aviexportpreset.combobox"/>
+            </view>
+            <view type="comboboxview" x="120" y="80" w="148">
+              <event baseid="videotype.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="39" y="84" w="66" h="13">
+              <title>Video Type:</title>
+              <event baseid="videotype.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="73" y="112" w="34" h="13">
+              <title>Width:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="120" y="112">
+              <tooltip>The width in pixels of the video export</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="aviexportwidth.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="195" y="112" w="40" h="13">
+              <title>Height:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="248" y="112">
+              <tooltip>The height in pixels for the video export</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="aviexportheight.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="120" y="140">
+              <tooltip>The pixel aspect ratio for the video export</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="aviexportaspectratio.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="1" y="144" w="104" h="13">
+              <title>Pixel-Aspect-Ratio:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="188" y="144" w="110" h="13">
+              <title>(1 = Square Pixels)</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="36" y="172" w="69" h="13">
+              <title>Frame-Rate:</title>
+            </view>
+            <view type="comboboxview" x="120" y="172">
+              <tooltip>The frame rate of the video export</tooltip>
+              <event baseid="aviexportframerate.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="193" y="172" w="63" h="13">
+              <title>Interlacing:</title>
+            </view>
+            <view type="comboboxview" x="268" y="172" w="108">
+              <tooltip>The interlacing mode of the video export</tooltip>
+              <event baseid="aviexportinterlacing.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="400" y="172" w="44" h="13">
+              <title>Format:</title>
+              <event baseid="videoformat.label"/>
+            </view>
+            <view type="comboboxview" x="452" y="172" w="108">
+              <tooltip>The file format of the video export</tooltip>
+              <event baseid="aviexportformat.combobox"/>
+            </view>
+            <view type="sliderview" x="370" y="208" w="184">
+              <event baseid="videoexportjpegqual.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="289" y="210" w="74" h="13">
+              <title>JPEG Quality:</title>
+              <event baseid="videoexportjpegqual.label1"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="558" y="210" w="30" h="13">
+              <title>Label</title>
+              <event baseid="videoexportjpegqual.label2"/>
+            </view>
+            <view type="checkboxview" x="28" y="220" w="166">
+              <tooltip>Render video export frames with best level of detail (better quality, but slower)</tooltip>
+              <title>Best Level of Detail (LOD)</title>
+              <event baseid="highlodvideoexport.checkbox"/>
+            </view>
+            <view type="borderview" borderstyle="smallWithTitle" x="8" y="256" w="448" h="88">
+              <view type="view" x="0" y="0" w="446" h="70" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="checkboxview" x="8" y="8" w="66">
+                  <tooltip>Use simulated motion blur for the video export</tooltip>
+                  <title>Enabled</title>
+                  <event baseid="aviexportmotionblur.checkbox"/>
+                </view>
+                <view type="sliderview" x="280" y="36">
+                  <tooltip>The simulated camera exposure used for the motion blur</tooltip>
+                  <event baseid="aviexportmotionblurexposure.slider"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="13" y="40" w="54" h="13">
+                  <title>Samples:</title>
+                </view>
+                <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="80" y="40" w="48">
+                  <tooltip>The number of samples for the video export (higher value means higher quality)</tooltip>
+                  <stringvalue>0</stringvalue>
+                  <event baseid="aviexportmotionblursamples.textfield"/>
+                </view>
+                <view type="spinbuttonview" intvaluebuddy="aviexportmotionblursamples.textfield" x="128" y="40">
+                  <event baseid="aviexportmotionblursamples.spinbutton"/>
+                </view>
+                <view type="labelview" halign="right" valign="top" x="166" y="40" w="101" h="13">
+                  <title>Shutter Time: Min</title>
+                </view>
+                <view type="labelview" halign="left" valign="top" x="384" y="40" w="22" h="13">
+                  <title>Max</title>
+                </view>
+              </view>
+              <title>Film Quality Motion-Blur Effect</title>
+              <event baseid="motionblureffect.border"/>
+            </view>
+            <title>Video Export</title>
+            <event baseid="videoexport.tab"/>
+          </view>
+          <view type="view" x="0" y="0" w="598" h="407" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="120" y="24" w="378" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="120" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file output folder for screenshots</tooltip>
+              <event baseid="pictureexportoutputfolder.textfield"/>
+            </view>
+            <view type="buttonview" x="514" y="24" w="32" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="52" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the file output folder for screenshots</tooltip>
+              <title>...</title>
+              <event baseid="pictureexportoutputfolder.button"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="23" y="28" w="81" h="13">
+              <title>Output Folder:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="240" y="64">
+              <tooltip>The size factor used for poster screenshots</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="postermultiple.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="36" y="68" w="192" h="13">
+              <title>Poster-Screenshot Size Multiplier:</title>
+              <event baseid="pictureexport1.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="308" y="68" w="34" h="13">
+              <title>(1...8)</title>
+              <event baseid="pictureexport2.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="240" y="104">
+              <tooltip>The anti-aliasing quality of the poster screenshots</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="posterquality.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="39" y="108" w="186" h="13">
+              <title>Poster-Screenshot Quality Level:</title>
+              <event baseid="pictureexport3.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="308" y="108" w="34" h="13">
+              <title>(0...3)</title>
+              <event baseid="pictureexport4.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="240" y="164">
+              <tooltip>The size of cubemap screenshots</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="cubescreenshotmaxsize.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="36" y="168" w="187" h="13">
+              <title>Cube-Screenshot Maximum Size:</title>
+              <event baseid="pictureexport5.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="240" y="204">
+              <tooltip>Optional filter passes for cubemap screenshots</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="cubescreenshotfilterpasses.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="48" y="208" w="180" h="13">
+              <title>Cube-Screenshot Filter-Passes:</title>
+              <event baseid="pictureexport6.label"/>
+            </view>
+            <view type="checkboxview" x="28" y="248" w="269">
+              <tooltip>Render screenshots with best level of detail (better quality, but slower)</tooltip>
+              <title>Screenshots with Best Level of Detail (LOD)</title>
+              <event baseid="highlodscreenshot.checkbox"/>
+            </view>
+            <view type="checkboxview" x="28" y="276" w="237">
+              <tooltip>When enabled, screenshots will have an alpha channel with a transparent background</tooltip>
+              <title>Transparent Background Screenshots</title>
+              <event baseid="transbgscreenshot.checkbox"/>
+            </view>
+            <title>Picture Export</title>
+            <event baseid="pictureexport.tab"/>
+          </view>
+          <view type="view" x="0" y="0" w="598" h="407" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="borderview" borderstyle="normal" x="0" y="0" w="410" h="370">
+              <event baseid="vr_intern_prefsize_test.border"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="136" y="16" w="62" h="13">
+              <title>Discomfort</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="304" y="16" w="46" h="13">
+              <title>Comfort</title>
+            </view>
+            <view type="sliderview" x="184" y="45" w="124">
+              <tooltip>Controls the maximum size of the vignette.</tooltip>
+              <event baseid="vr_vignette.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="77" y="48" w="51" h="13">
+              <title>Vignette:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="149" y="48" w="17" h="13">
+              <title>Off</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="316" y="48" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="sliderview" x="184" y="77" w="124">
+              <tooltip>Controls how sensitive the vignette is to speeds and accelerations.</tooltip>
+              <event baseid="vr_vignette_sensitivity.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="16" y="80" w="113" h="13">
+              <title>Vignette Sensitivity:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="147" y="80" w="19" h="13">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="316" y="80" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="sliderview" x="184" y="109" w="124">
+              <tooltip>Controls the amount of in and out easing of free walk view and fly view movements. Has no effect when teleportation is enabled.</tooltip>
+              <event baseid="vr_walkfly_easing.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="38" y="112" w="90" h="13">
+              <title>Walk/Fly Easing:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="147" y="112" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="316" y="112" w="29" h="13">
+              <title>None</title>
+            </view>
+            <view type="sliderview" x="184" y="141" w="124">
+              <tooltip>Controls the maximum speed of free walk view and fly view movements. Has no effect when teleportation is enabled.</tooltip>
+              <event baseid="vr_walkfly_speed.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="41" y="144" w="88" h="13">
+              <title>Walk/Fly Speed:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="145" y="144" w="24" h="13">
+              <title>Fast</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="316" y="144" w="27" h="13">
+              <title>Slow</title>
+            </view>
+            <view type="sliderview" intmode="true" leftrangevalue="1" rightrangevalue="0" x="184" y="173" w="124">
+              <tooltip>Controls if Fly-By View is available in VR mode. It is not recommended, to enable it.</tooltip>
+              <event baseid="vr_flybyview.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="61" y="174" w="67" h="13">
+              <title>Fly-By View:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="146" y="174" w="16" h="13">
+              <title>On</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="316" y="174" w="17" h="13">
+              <title>Off</title>
+            </view>
+            <view type="sliderview" intmode="true" leftrangevalue="1" rightrangevalue="0" x="184" y="205" w="124">
+              <tooltip>Controls if Pursuit View is available in VR mode. It is not recommended, to enable it.</tooltip>
+              <event baseid="vr_pursuitview.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="54" y="208" w="74" h="13">
+              <title>Pursuit View:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="146" y="208" w="16" h="13">
+              <title>On</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="316" y="208" w="17" h="13">
+              <title>Off</title>
+            </view>
+            <view type="sliderview" intmode="true" rightrangevalue="4" x="184" y="237" w="124">
+              <tooltip>Controls the level of smoothness of rotation should be used in walk view and fly view</tooltip>
+              <event baseid="vr_rotation.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="78" y="240" w="50" h="13">
+              <title>Rotation:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="146" y="240" w="25" h="13">
+              <title>Free</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="316" y="240" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="sliderview" intmode="true" rightrangevalue="4" x="184" y="269" w="124">
+              <tooltip>Controls the level of teleportation and smoothing should be used for movements in walk view and fly view</tooltip>
+              <event baseid="vr_teleportation.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="50" y="272" w="78" h="13">
+              <title>Teleportation:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="145" y="272" w="17" h="13">
+              <title>Off</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="316" y="272" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="checkboxview" x="20" y="330" w="167">
+              <tooltip>Displays the VR runtime&apos;s performance head-up display with timing information.</tooltip>
+              <title>Display Performance HUD</title>
+              <event baseid="vr_perf_hud.checkbox"/>
+            </view>
+            <view type="checkboxview" x="20" y="310" w="240">
+              <tooltip>When disabled, there might be slightly higher performance</tooltip>
+              <title>Show Left-Eye Display on Main Monitor</title>
+              <event baseid="vr_copy_to_screen.checkbox"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="10" y="350" w="929" h="13">
+              <title>WARNING: This tab will be also be shown in VR mode settings, and the window will be resized. Use the size of vr_intern_prefsize_test.border to set the visible size.</title>
+              <event baseid="vr_intern_warning.label"/>
+            </view>
+            <title>Virtual Reality</title>
+            <event baseid="vr.tab"/>
+          </view>
+          <event baseid="tab"/>
+        </view>
+        <view type="buttonview" x="350" y="459" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="188" stickytopborder="0" stickybottomborder="8">
+          <title>Help</title>
+          <event baseid="gui.help"/>
+        </view>
+        <view type="buttonview" x="440" y="459" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="98" stickytopborder="0" stickybottomborder="8" default="true">
+          <autolocalized>true</autolocalized>
+          <title>OK</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="buttonview" x="530" y="459" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="8" stickytopborder="0" stickybottomborder="8">
+          <autolocalized>true</autolocalized>
+          <title>Cancel</title>
+          <event baseid="gui.cancel"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

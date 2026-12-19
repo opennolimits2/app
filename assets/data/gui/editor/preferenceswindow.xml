@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Editor Settings" contentx="409" contenty="140" contentwidth="398" contentheight="469" closeable="true" resizable="false" mincontentwidth="38" mincontentheight="19" moveable="true" border="true" shadow="true" centered="false">
+      <views>
+        <view type="tabview" taboffsetx="0" x="10" y="10" w="380" h="414" stickyleft="false" stickyright="false" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="10" stickybottomborder="45">
+          <view type="view" x="0" y="0" w="376" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="comboboxview" x="160" y="15" w="130">
+              <tooltip>The layout of the views</tooltip>
+              <event baseid="viewlayout.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="77" y="17" w="73" h="14">
+              <title>View Layout:</title>
+            </view>
+            <view type="spinbuttonview" intvaluebuddy="pickingarea.textfield" x="219" y="50">
+              <event baseid="pickingarea.spinbutton"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="160" y="50">
+              <tooltip>The selection area around the mouse cursor (in pixels) where objects are selected</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="pickingarea.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="76" y="54" w="74" h="14">
+              <title>Picking Area:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="240" y="54" w="33" h="14">
+              <title>Pixels</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="160" y="85">
+              <visible>false</visible>
+              <tooltip>The point to point distance of the snapping grid</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="snapdistance.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="66" y="87" w="84" h="14">
+              <visible>false</visible>
+              <title>Snap Distance:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="225" y="87" w="23" h="14">
+              <visible>false</visible>
+              <title>Unit</title>
+              <event baseid="snapdistanceunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="160" y="95">
+              <tooltip>The line to line distance of the helper grid</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="gridsize.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="95" y="97" w="55" h="14">
+              <title>Grid Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="225" y="97" w="23" h="14">
+              <title>Unit</title>
+              <event baseid="gridsizeunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="160" y="130">
+              <tooltip>The number of undo levels</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="undolevels.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="16" y="134" w="137" h="14">
+              <title>Number of Undo Levels:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="160" y="160">
+              <visible>false</visible>
+              <tooltip>The angle steps when objects are rotated and snapping is activated</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="snapangle.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="82" y="162" w="68" h="14">
+              <visible>false</visible>
+              <title>Snap Angle:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="225" y="162" w="6" h="14">
+              <visible>false</visible>
+              <title>°</title>
+            </view>
+            <view type="comboboxview" x="160" y="170" w="100">
+              <tooltip>The mouse wheel mode</tooltip>
+              <event baseid="mousewheel.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="71" y="172" w="79" h="14">
+              <title>Mouse Wheel:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="160" y="205">
+              <tooltip>The speed of flying in the perspective view</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="flyspeed0.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="91" y="207" w="59" h="14">
+              <title>Fly Speed:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="225" y="207" w="23" h="14">
+              <title>Unit</title>
+              <event baseid="flyspeed0unit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="160" y="240">
+              <tooltip>The speed of flying in the perspective view while shift key is pressed</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="flyspeed1.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="54" y="242" w="96" h="14">
+              <title>Fly Speed (Shift):</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="225" y="242" w="23" h="14">
+              <title>Unit</title>
+              <event baseid="flyspeed1unit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="160" y="275">
+              <tooltip>The speed of flying in the perspective view while Ctrl key is pressed</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="flyspeed2.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="52" y="277" w="91" h="14">
+              <title>Fly Speed (Ctrl):</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="225" y="277" w="23" h="14">
+              <title>Unit</title>
+              <event baseid="flyspeed2unit.label"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="160" y="310" w="34" h="34">
+              <event baseid="background.colorfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="45" y="317" w="105" h="14">
+              <title>Background Color:</title>
+            </view>
+            <view type="buttonview" x="281" y="344" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="15" stickytopborder="0" stickybottomborder="10">
+              <title>Defaults</title>
+              <event baseid="commondefaults.button"/>
+            </view>
+            <view type="spinbuttonview" intvaluebuddy="undolevels.textfield" x="219" y="130">
+              <event baseid="pickingarea.spinbutton"/>
+            </view>
+            <title>Common</title>
+          </view>
+          <view type="view" x="0" y="0" w="376" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="sliderview" x="205" y="20" w="135">
+              <tooltip>The size of the radius comb</tooltip>
+              <event baseid="radiuscombsize.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="64" y="22" w="106" h="14">
+              <title>Radius Comb Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="180" y="22" w="19" h="14">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="340" y="22" w="23" h="14">
+              <title>Max</title>
+            </view>
+            <view type="sliderview" x="205" y="50" w="135">
+              <tooltip>The size of the speed comb</tooltip>
+              <event baseid="speedcombsize.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="67" y="52" w="103" h="14">
+              <title>Speed Comb Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="180" y="52" w="19" h="14">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="340" y="52" w="23" h="14">
+              <title>Max</title>
+            </view>
+            <view type="sliderview" x="205" y="80" w="135">
+              <tooltip>The size of the vertical g-force comb</tooltip>
+              <event baseid="vertgforcecombsize.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="26" y="82" w="144" h="14">
+              <title>Vert. G-Force Comb Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="180" y="82" w="19" h="14">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="340" y="82" w="23" h="14">
+              <title>Max</title>
+            </view>
+            <view type="sliderview" x="205" y="110" w="135">
+              <tooltip>The size of the lateral g-force comb</tooltip>
+              <event baseid="horzgforcecombsize.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="24" y="112" w="146" h="14">
+              <title>Horz. G-Force Comb Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="180" y="112" w="19" h="14">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="340" y="112" w="23" h="14">
+              <title>Max</title>
+            </view>
+            <view type="sliderview" x="205" y="140" w="135">
+              <tooltip>The size of the time comb</tooltip>
+              <event baseid="timecombsize.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="73" y="142" w="97" h="14">
+              <title>Time Comb Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="180" y="142" w="19" h="14">
+              <title>Min</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="340" y="142" w="23" h="14">
+              <title>Max</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="220" y="190">
+              <tooltip>Set the minimum distance between two generated vertices (smaller numbers means higher precision)</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="formulaelementminvertexdist.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="16" y="192" w="194" h="14">
+              <title>Formula Element Min. Vertex Dist:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="285" y="192" w="22" h="14">
+              <title>unit</title>
+              <event baseid="formulaelementminvertexdistunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="220" y="220">
+              <tooltip>Set the minimum distance between two generated vertices (smaller numbers means higher precision)</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="forcevectorminvertexdist.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="40" y="222" w="170" h="14">
+              <title>Force Vector Min. Vertex Dist:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="285" y="222" w="22" h="14">
+              <title>unit</title>
+              <event baseid="forcevectorminvertexdistunit.label"/>
+            </view>
+            <title>Precision</title>
+          </view>
+          <view type="view" x="0" y="0" w="376" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="10">
+              <tooltip>The g-force limit where positive vertical g-forces become completely red</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="posvertgforceredlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="38" y="12" w="162" h="14">
+              <title>Pos. vert. G-Force RED limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="12" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="40">
+              <tooltip>The g-force limit where positive vertical g-forces become completely yellow</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="posvertgforceyellowlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="15" y="42" w="185" h="14">
+              <title>Pos. vert. G-Force YELLOW limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="42" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="70">
+              <tooltip>The g-force limit until where positive vertical g-forces stay completely green</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="posvertgforcegreenlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="22" y="72" w="178" h="14">
+              <title>Pos. vert. G-Force GREEN limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="72" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="100">
+              <tooltip>The g-force limit until where negative vertical g-forces stay completely green</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="negvertgforcegreenlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="20" y="102" w="180" h="14">
+              <title>Neg. vert. G-Force GREEN limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="102" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="130">
+              <tooltip>The g-force limit where negative vertical g-forces become completely yellow</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="negvertgforceyellowlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="13" y="132" w="187" h="14">
+              <title>Neg. vert. G-Force YELLOW limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="132" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="160">
+              <tooltip>The g-force limit where negative vertical g-forces become completely red</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="negvertgforceredlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="36" y="162" w="164" h="14">
+              <title>Neg. vert. G-Force RED limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="162" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="190">
+              <tooltip>The g-force limit where lateral g-forces become completely red</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="latgforceredlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="72" y="192" w="128" h="14">
+              <title>Lat. G-Force RED limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="192" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="220">
+              <tooltip>The g-force limit where lateral g-forces become completely yellow</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="latgforceyellowlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="49" y="222" w="151" h="14">
+              <title>Lat. G-Force YELLOW limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="222" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="250">
+              <tooltip>The g-force limit until where lateral g-forces stay completely green</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="latgforcegreenlimit.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="48" y="252" w="144" h="14">
+              <title>Lat. G-Force GREEN limit:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="275" y="252" w="7" h="14">
+              <title>g</title>
+            </view>
+            <view type="buttonview" x="276" y="344" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="20" stickytopborder="0" stickybottomborder="10">
+              <tooltip>Set to defaults</tooltip>
+              <title>Defaults</title>
+              <event baseid="setgforcelimitsdefaults.button"/>
+            </view>
+            <view type="checkboxview" x="10" y="290" w="152">
+              <tooltip>Interpolate between green &lt;-&gt; yellow &lt;-&gt; red</tooltip>
+              <title>Smooth G-Force Colors</title>
+              <event baseid="smoothgforcecolors.checkbox"/>
+            </view>
+            <title>Limits</title>
+          </view>
+        </view>
+        <view type="buttonview" x="218" y="435" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="100" stickytopborder="0" stickybottomborder="10" default="true">
+          <title>OK</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="buttonview" x="308" y="435" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="10">
+          <title>Cancel</title>
+          <event baseid="gui.cancel"/>
+        </view>
+        <view type="buttonview" x="128" y="435" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="190" stickytopborder="0" stickybottomborder="10">
+          <title>Help</title>
+          <event baseid="gui.help"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

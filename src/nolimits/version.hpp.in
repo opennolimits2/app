@@ -1,0 +1,21 @@
+#pragma once
+
+#include <cstdint>
+
+namespace nolimits {
+
+inline constexpr char application_name[] = "@NL2_APP_NAME@";
+#if defined(__aarch64__) || defined(_M_ARM64)
+inline constexpr char platform_name[] = "@NL2_PLATFORM_SYSTEM@ arm64";
+#elif defined(__x86_64__) || defined(_M_X64)
+inline constexpr char platform_name[] = "@NL2_PLATFORM_SYSTEM@ x86_64";
+#elif defined(__i386__) || defined(_M_IX86)
+inline constexpr char platform_name[] = "@NL2_PLATFORM_SYSTEM@ x86";
+#elif defined(__wasm32__)
+inline constexpr char platform_name[] = "@NL2_PLATFORM_SYSTEM@ wasm32";
+#endif
+inline constexpr char version_text[] = "@PROJECT_VERSION@";
+inline constexpr char compiler_text[] = "@CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@";
+inline constexpr std::uint32_t version_code = @NL2_VERSION_NUMBER@u;
+
+}

@@ -1,0 +1,157 @@
+package com.nolimitscoaster;
+
+/**
+ * Class for detecting buttons
+ */
+public class Button
+{
+  Button()
+  {
+  }
+  
+  /**
+   * Returns true if the button is pressed that is associated with a specific command or key
+   *
+   * @param button The button constant. See constants for values that can be used.
+   * @return Returns true if the button is currently pressed or was pressed within the last frame.
+   * @since 2.0.5.6
+   */
+  public static native bool isPressed(int button);
+  
+  /**
+   * Returns the assigned keys/buttons as a string.
+   *
+   * @param button The button constant. See constants for values that can be used.
+   * @return String that represents the assigned key or mouse button or controller button. Empty string when no keys were assigned.
+   * @since 2.0.5.6
+   */  
+  public static native String getAssignedKeyString(int button);
+  
+  /**
+   * This is the W key by default
+   */
+  public static final int MOVE_FORWARD = 1;
+  
+  /**
+   * This is the S key by default
+   */  
+  public static final int MOVE_BACKWARD = 2;
+  
+  /**
+   * This is the A key by default
+   */  
+  public static final int MOVE_LEFT = 3;
+  
+  /**
+   * This is the D key by default
+   */  
+  public static final int MOVE_RIGHT = 4;
+  
+  /**
+   * This is the Space key by default
+   */  
+  public static final int MOVE_UP = 5;
+  
+  /**
+   * This is the X key by default
+   */  
+  public static final int MOVE_DOWN = 6;
+  
+  /**
+   * This is the Left Mouse Button by default
+   */  
+  public static final int ACTION = 7;
+  
+  /**
+   * This is the T key by default
+   */  
+  public static final int NEXT_TRAIN = 8;
+  
+  /**
+   * This is the C key by default
+   */  
+  public static final int NEXT_CAR = 9;
+  
+  /**
+   * This is the V key by default
+   */  
+  public static final int NEXT_SEAT = 10;
+  
+  /**
+   * This is the Q key by default
+   */  
+  public static final int CHANGE_VIEW_MODE = 11;
+  
+  /**
+   * This is the Shift key by default
+   * @since 2.5.5.1
+   */  
+  public static final int FLY_FASTER = 12;
+  
+  /**
+   * This is the Ctrl key by default
+   * @since 2.5.5.1
+   */  
+  public static final int FLY_SLOWER = 13;
+
+  /**
+   * This is the 0 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM0 = 14;
+  
+  /**
+   * This is the 1 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM1 = 15;
+
+  /**
+   * This is the 2 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM2 = 16;
+
+  /**
+   * This is the 3 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM3 = 17;
+
+  /**
+   * This is the 4 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM4 = 18;
+
+  /**
+   * This is the 5 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM5 = 19;
+
+  /**
+   * This is the 6 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM6 = 20;
+
+  /**
+   * This is the 7 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM7 = 21;
+
+  /**
+   * This is the 8 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM8 = 22;
+
+  /**
+   * This is the 9 key by default
+   * @since 2.6.8.2
+   */  
+  public static final int CUSTOM9 = 23;  
+ 
+}

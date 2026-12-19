@@ -1,0 +1,284 @@
+package nlvm.util;
+
+/**
+ * A dynamic array
+ */
+public class Vector {
+  
+  private Object[] m_aArr;
+  private int m_nSize;
+  private int m_nIncr;
+
+  /**
+   * Constructs an empty vector using a default capacity
+   */
+  public Vector() {
+    m_aArr = new Object[10];
+    m_nSize = 0;
+    m_nIncr = 0;
+  }
+
+  /**
+   * Constructs an empty vector with an initial capacity.
+   */
+  public Vector(int capacity) {
+    m_aArr = new Object[capacity < 0 ? 0 : capacity];
+    m_nSize = 0;
+    m_nIncr = 0;
+  }
+
+  /**
+   * Constructs an empty vector with an initial capacity and a custom capacity increase
+   */
+  public Vector(int capacity, int capacityIncr) {
+    m_aArr = new Object[capacity < 0 ? 0 : capacity];
+    m_nSize = 0;
+    m_nIncr = capacityIncr < 0 ? 0 : capacityIncr;    
+  }
+
+  /**
+   * Returns the capacity of this vector
+   */
+  public int capacity() { return m_aArr.length; }
+
+  /**
+   * Removes all elements and sets the size to 0
+   *
+   * This is identical to removeAllElements()
+   */
+  public void clear() { removeAllElements(); }
+
+  /**
+   * Returns the size of the vector
+   */
+  public int size() { return m_nSize; }
+
+  /**
+   * Returns true if the size of the vector is 0
+   */
+  public bool isEmpty() { return m_nSize == 0; }
+
+  /**
+   * Removes all elements and sets the size to 0
+   *
+   * This is identical to clear()
+   */
+  public void removeAllElements() 
+  {
+    int c = m_nSize;
+    Object[] arr = m_aArr;
+    for (int i=0; i<c; ++i) 
+    {
+      arr[i] = null;
+    }
+    m_nSize = 0;
+  }
+
+  /**
+   * Adds an element to end of the vector
+   */
+  public void addElement(Object elem) {
+    int nSize = m_nSize;
+    Object[] arr = m_aArr;
+    if (arr.length <= nSize)
+    {
+      redim(1);
+      arr = m_aArr;
+    }
+    arr[nSize] = elem;
+    m_nSize = nSize + 1;
+  }
+
+  /**
+   * Returns the element at index
+   */
+  public Object elementAt(int index) 
+  {
+     if (index < 0 || index >= m_nSize) 
+     {
+       System.throwRuntimeException("ArrayIndexOutOfBounds");
+     }
+     return m_aArr[index];
+  }
+
+  /**
+   * Returns true if the vector contains the element 'a'
+   */
+  public bool contains(Object a) 
+  {
+    int i, c = m_nSize; 
+    Object[] arr = m_aArr;
+    for (i=0; i<c; ++i) 
+    {
+      if (arr[i] == a) return true;
+    }
+    return false;
+  }
+  
+  /**
+   * Remove the first occurance of elem from this vector
+   */
+  public bool removeElement(Object elem) {
+    int i, c;
+    c = m_nSize;
+    Object[] arr = m_aArr;
+    for (i=0; i<c; ++i)
+    {
+      if (arr[i] == elem)
+      {
+        for (int j=i+1; j<c; ++j)
+        {
+          arr[j-1] = arr[j];
+        }
+        c--;
+        m_nSize = c;
+        // help garbage collector by setting unused elements to null
+        arr[c] = null;
+        return true;
+      }
+    }
+    return false;
+  }
+  
+  /**
+   * Removes an element at a specific index
+   * @since 2.6.5.7
+   */
+  public void removeElementAt(int index)
+  {
+    int c = m_nSize;
+    if (index < 0 || index >= c) 
+    {
+      System.throwRuntimeException("ArrayIndexOutOfBounds");
+    }
+    
+    Object[] arr = m_aArr;
+    for (int j = index + 1; j < c; ++j)
+    {
+      arr[j-1] = arr[j];
+    }
+    c--;
+    m_nSize = c;
+    // help garbage collector by setting unused elements to null
+    arr[c] = null;
+  }
+  
+  /**
+   * Sets the size of this vector
+   */
+  public void setSize(int size) {
+    if (size < 0)
+    {
+      System.throwRuntimeException("ArrayIndexOutOfBoundsException");
+    }
+    int nCurSize = m_nSize;
+    if (size > nCurSize)
+    {
+      ensureCapacity(size);
+      
+      Object[] arr = m_aArr;
+      
+      do
+      {
+        arr[nCurSize++] = null;
+      }
+      while (nCurSize < size);
+      
+      m_nSize = size;
+    }
+    else if (size < nCurSize)
+    {
+      // help garbage collector by setting unused elements to null
+      Object[] arr = m_aArr;
+      for (int i = nCurSize - 1; i >= size; --i)
+      {
+      	arr[i] = null;
+      }
+      m_nSize = size;
+    }
+  }
+  
+  /**
+   * Sets the element at index
+   */
+  public void setElementAt(Object obj, int index) {
+    if (index < 0 || index >= m_nSize) {
+      System.throwRuntimeException("ArrayIndexOutOfBoundsException");
+    }
+    m_aArr[index] = obj;
+  }
+
+  /**
+   * Inserts an element at a specific index
+   * @since 2.6.5.7
+   */
+  public void insertElementAt(Object obj, int index) {
+    if (index < 0 || index > m_nSize) {
+      System.throwRuntimeException("ArrayIndexOutOfBoundsException");
+    }
+    
+    addElement(null);
+    
+    for (int i = m_nSize - 1; i > index; --i)
+    {
+      m_aArr[i] = m_aArr[i-1];  
+    }
+
+    m_aArr[index] = obj;
+  }
+
+  
+  /**
+   * Increases the capacity to minCapacity
+   */  
+  public void ensureCapacity(int minCapacity) {
+    if (minCapacity > m_aArr.length) {
+      redim(minCapacity - m_aArr.length);
+    }
+  }
+
+  public bool equals(Object a) {
+    if (a == this) return true;
+    if (a instanceof Vector)
+    {
+      Vector v = (Vector)a;
+      int nSize = m_nSize;
+      if (v.size() == nSize)
+      {
+        Object[] vec1 = m_aArr;
+        Object[] vec2 = v.m_aArr;
+        for (int i = 0; i < nSize; ++i)
+        {
+          Object obj1 = vec1[i];
+          Object obj2 = vec2[i];
+          if (obj1 != obj2)
+          {
+            if (obj1 != null && obj2 == null) return false;
+            if (obj1 == null && obj2 != null) return false;
+
+            if (!obj1.equals(obj2)) return false;
+          }
+        }
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  private void redim(int minIncrement) {
+    int increment = minIncrement > m_nIncr ? minIncrement : m_nIncr;
+
+    Object[] newer = new Object[m_aArr.length + increment];
+
+    System.arraycopy(m_aArr, 0, newer, 0, m_nSize);
+
+    m_aArr = newer;
+  }
+  
+  // package private for faster access inside HashMap
+  final Object[] internalArray() { return m_aArr; }
+
+    
+
+}

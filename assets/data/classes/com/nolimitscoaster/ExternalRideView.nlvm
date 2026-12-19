@@ -1,0 +1,175 @@
+package com.nolimitscoaster;
+
+
+/**
+ * This class is used to work with external ride cameras
+ */
+public class ExternalRideView extends Entity
+{
+  // package private
+  ExternalRideView()
+  {
+    // no id yet
+    super(0);
+  }
+    
+  /**
+   * Sets the enter warp sphere using a position and radius. The sphere represents the space where the player can enter the external ride view.
+   *
+   * @param pos Center of warp sphere (in meters). Must not be null.
+   * @param radius Radius of warp sphere (in meters). 
+   */
+  public final native void setEnterWarpPoint(nlvm.math3d.Vector3f pos, float radius);
+
+  /**
+   * Enables or disables the enter warp sphere. The player cannot enter the external ride view when the sphere is disabled.
+   */
+  public final native void setEnterWarpPointEnabled(bool b);
+
+  /**
+   * Sets a label for this external ride view, it will be shown in play mode when the user is inside the enter warp sphere to inform it can be entered.
+   */
+  public final native void setLabel(String str);
+
+  /**
+   * Sets the camera transformation for this ride view
+   *
+   * @param m Camera matrix. Must not be null.
+   */
+  public final native void setCameraMatrix(nlvm.math3d.Matrix4x4f m);
+  
+  /**
+   * Returns the current car index. It can be set using setCurrentCarIndex
+   *
+   * @param carCount Maximum number of cars. Will be used to clamp the returned value.
+   * @return The returned valus is the current car index modulo the carCount parameter.
+   */
+  public final native int getCurrentCarIndex(int carCount);
+  
+  /**
+   * Sets the current car index. It is a custom value for help reusing the same external camera for multiple cars.
+   */
+  public final native void setCurrentCarIndex(int nIndex);
+  
+  /**
+   * Returns the current seat index. It can be set using setCurrentCarIndex
+   * @param seatCount Maximum number of seats. Will be used to clamp the returned value.
+   * @return The returned value is the current seat index modulo the seatCount parameter.   
+   */
+  public final native int getCurrentSeatIndex(int seatCount);
+  
+  /**
+   * Sets the current seat index. It is a custom value for help reusing the same external camera for multiple seats.
+   */  
+  public final native void setCurrentSeatIndex(int nIndex);
+  
+  /**
+   * Returns true if the external view is currently used by the player. This can be used to skip computing the external camera when it is not active.
+   */
+  public final native bool isActive();
+
+  /**
+   * Sets the description that will shown in the help window for a specific button when the view is active
+   *
+   * @param button constant (see class com.nolimitscoaster.Button)
+   * @param description text that will be shown for the specified button (set null or empty string to remove description)
+   *
+   * @since 2.2.5.8
+   */  
+  public final native void setButtonHelpDescription(int button, String description);
+
+  /**
+   * Enables or disables the morphing in and out of the view. By default, whenever the ride view is enabled or disabled by the user, the current view gets morphed to the
+   * new view. Using this method that morphing can be disabled.
+   * It is good practice to disable morphing when exciting a ride to walk mode does not make sense, e.g. when the user gets moved too far or through closed harnesses or walls.
+   *
+   * @param b true = enabled (default), false = disabled
+   *
+   * @since 2.5.2.0
+   */
+  public final native void setMorphingEnabled(bool b);  
+  
+  /**
+   * Enables or disables the clamping of the viewing angles.
+   * By default, the viewing angles are clamped. Can be used to disable the clamping for implementing custom fly views.
+   *
+   * @param b true = enabled (default), false = disabled
+   *
+   * @since 2.6.8.2
+   */
+  public final native void setClampAnglesEnabled(bool b);  
+  
+  /**
+   * Enables or disables the custom exit view. By default the exit view is disabled.
+   * The exit view will be used when the user exits the ride view, and will be customized using the setExitView... methods.
+   * It is good practice to change the mode only when the user has switched seats
+   *
+   * @param b true = enabled, false = disabled
+   *
+   * @since 2.5.2.0
+   */
+  public final native void setExitViewEnabled(bool b);
+  
+  /**
+   * Sets the coordinate system mode for the exit view vectors (position and direction).
+   * By default the vectors are relative to the last ride view coordinate system.
+   * It is good practice to change the mode only when the user has switched seats
+   *
+   * @param b true = absolute world coordinates, false (default) = relative coordinates in coordinate system of last ride view matrix
+   *
+   * @since 2.5.2.0
+   */  
+  public final native void setExitViewAbsolute(bool b);
+  
+  /**
+   * Sets the exit view position vector
+   * It is good practice to change the position only when the user has switched seats.
+   *
+   * @param pos position vector, must not be null
+   *
+   * @since 2.5.2.0
+   */  
+  public final native void setExitViewPosition(nlvm.math3d.Vector3f pos);
+  
+  /**
+   * Sets the exit view direction vector
+   * It is not required for the direction vector to be normalized.
+   * It is good practice to change the direction only when the user has switched seats.
+   *
+   * @param dir direction vector, must not be null
+   *
+   * @since 2.5.2.0
+   */  
+  public final native void setExitViewLookDirection(nlvm.math3d.Vector3f dir);
+  
+  /**
+   * Checks if the player is in walk mode
+   * If the view is active, the last state is returned that was present before the user switched to the view.
+   * If the view is not active, the current state is returned.
+   *
+   * @return true = player is/was in walk mode, false otherwise
+   *
+   * @since 2.5.2.0
+   */  
+  public final native bool isInWalkMode();
+  
+ 
+  /**
+   * Sets if the view should be activated automatically when the player is inside the enter warp point
+   *
+   * @param b true = activate view automatically, false (default) = player needs to manually activate the view
+   *
+   * @since 2.5.7.4
+   */ 
+  public final native void setEnterWarpPointAutoActivate(bool b);
+ 
+  /**
+   * Deactivates the view
+   *
+   * Behaves similar to a manual view deactivation caused by the player (default key: E)
+   *
+   * @since 2.5.7.4
+   */ 
+  public final native void deactivate();
+
+}

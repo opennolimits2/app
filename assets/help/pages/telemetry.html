@@ -1,0 +1,711 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Telemetry Interface</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<br>
+<br>
+<h2>Telemetry Server</h2>
+<ul>
+  <li><a href="#introduction">Introduction</a></li>
+  <li><a href="#attraction">Attraction Mode</a></li>
+  <li><a href="#messageformat">Message Format</a></li>
+  <li><a href="#messagetypes">Message Type Table</a></li>
+</ul>
+<hr>
+<a name="introduction"></a>
+<h3>Introduction</h3>
+The application can be started with running a telemetry server. Clients can connect to the server to request telemetry data or remotely control the application. The server protocol is a binary message based protocol using TCP. Each message will be answered by the server with a specific message in the same order as messages were sent by the client.<br>
+<br>
+Default TCP port of Open NoLimits 2 Telemetry Server is: 15151<br>
+<br>
+The Telemetry server is not enabled by default.<br>It needs to be enabled using the Setup (Main Menu -> Setup -> Others).<br>
+<br>
+It can also be enabled by starting Open NoLimits 2 with command line parameter '--telemetry'<br>
+Port can be changed with command line parameter '--telemetryport=&lt;port&gt;'<br>
+<br>
+E.g. for starting the server on port 15152, start with commandline: '"c:\Program files\NoLimits 2\64bit\NoLimits2app.exe" --telemetry --telemetryport=15152'<br>
+<br>
+See the 'telemetry' folder inside the application install folder for an example client code.
+<br>
+<br>
+<hr>
+<a name="attraction"></a>
+<h3>Attraction Mode</h3>
+There are special telemetry messages available that were designed for running the application as an attraction. Any park file can be automatically loaded, started, and restarted.
+<br>
+<br>
+The start of a park can also be synchronized with multiple computers for allowing to implement multi-seat VR attractions where the same coaster is run simultaneously on multiple computers, one providing the VR images for each seat.
+In order to implement such a system, we recommend the following procedure:<br>
+<ol>
+<li>After starting all servers and the client, set all servers to the Attraction Mode using the <tt>Set Attraction Mode Message</tt>. This will make sure that there are no random factors making the individual computers run out of sync.</li>
+<li>Load the same park on each server using the <tt>Load Park Message</tt>, make sure to load the park in the paused state. The paused state is an option of the load park message. Without the paused state, the park will instantly start to run after loading on each computer, which is not what we want, because the loading times may slightly differ on each computer.</li>
+<li>Use the <tt>Get Telemetry Message</tt> to check if the park was finished loading and is ready to run. If the park has finished loading, the bit0 of the state flags of the telemetry message will be set, which indicates it will be in play mode and ready to run.</li>
+<li>When all servers are in play mode, which means they all have finished loading and are ready to run, send the <tt>Set Pause Message</tt> with 0, in order to disable the pause state. Send this message to all servers. Make sure to not have any delays between each message sent.</li>
+<li>All servers should now run almost perfectly synchronized. Make sure to use similar hardware for each computer, because frame rates may have a small influence on the simulation. Make sure that the computers can handle the park at reasonably frame rates.</li>
+<li>After a specific amount of time (when the ride is over), send the <tt>Reset Park Message</tt> or <tt>Close Park Message</tt>. The reset park message has a parameter to make the park set to paused state, that works similiar to the load park message.</li>
+<li>After resetting the park in paused state for each server, repeat with step 3.</li>
+</ol>
+Server: Open NoLimits 2 exe running on a separated computer with the telemetry interface activated<br>
+Client: Custom software that sends and receives telemetry messages in order to control or communicate with all servers<br>
+<br>
+<br>
+<hr>
+<a name="messageformat"></a>
+<h3>Message Format</h3>
+Each message has the same basic binary format. All multi-byte values are in network-byte-order (big-endian)!!<br>
+The minimum message size is 10 bytes.<br>
+Clients are allowed to send Client Request messages (see <a href="#messagetypes">Message Type Table</a>). The server will respond with corresponding Server Reply messages. The Request ID can be freely assigned by the client and has no special meaning. The server's reply message will use the same Request ID in the corresponding answer.<br>
+<br>
+Basic Message Format Structure:<br>
+<br>
+<tt>
+<table border="2">
+  <tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+  <tr><td>0</td><td>uchar8</td><td>1</td><td>Message Start (magic number, value = 'N')</td></tr>
+  <tr><td>1</td><td>ushort16</td><td>2</td><td>Message Type ID (see <a href="#messagetypes">Message Type Table</a>)</td></tr>
+  <tr><td>3</td><td>uint32</td><td>4</td><td>Request ID (can be freely assigned by client)</td></tr>
+  <tr><td>7</td><td>ushort16</td><td>2</td><td>DataSize (depends on message type)</td></tr>
+  <tr><td>9</td><td>varying</td><td>DataSize</td><td>Data (meaning depends on message type)</td></tr>
+  <tr><td>9+DataSize</td><td>uchar8</td><td>1</td><td>Message End (magic number, value = 'L')</td></tr>
+</table>
+</tt>
+<br>
+<br>
+<hr>
+<a name="messagetypes"></a>
+<h3>Message Type Table</h3>
+<br>
+
+<table border="2">
+  <tr><td><b>Message</b></td><td><b>Sent by</b></td></tr>
+  <tr><td><a href="#msg0">Idle</a></td><td>Client</td></tr>
+  <tr><td><a href="#msg1">OK</a></td><td>Server</td></tr>
+  <tr><td><a href="#msg2">Error</a></td><td>Server</td></tr>
+  <tr><td><a href="#msg3">Get Version</a></td><td>Client</td></tr>
+  <tr><td><a href="#msg4">Version</a></td><td>Server</td></tr>
+  <tr><td><a href="#msg5">Get Telemetry</a></td><td>Client</td></tr>
+  <tr><td><a href="#msg6">Telemetry</a></td><td>Server</td></tr> 
+  <tr><td><a href="#msg7">Get Coaster Count</a></td><td>Client</td></tr>
+  <tr><td><a href="#msg8">Int Value</a></td><td>Server</td></tr>  
+  <tr><td><a href="#msg9">Get Coaster Name</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg10">String</a></td><td>Server</td></tr>  
+  <tr><td><a href="#msg11">Get Current Coaster And Nearest Station</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg12">Int Value Pair</a></td><td>Server</td></tr>  
+  <tr><td><a href="#msg13">Set Emergency Stop</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg14">Get Station State</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg15">Station State</a></td><td>Server</td></tr>  
+  <tr><td><a href="#msg16">Set Manual Mode</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg17">Dispatch</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg18">Set Gates</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg19">Set Harness</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg20">Set Platform</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg21">Set Flyer Car</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg24">Load Park</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg25">Close Park</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg26">Quit Server</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg27">Set Pause</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg28">Reset Park</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg29">Select Seat Message</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg30">Set Attraction Mode</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg31">Recenter VR</a></td><td>Client</td></tr>  
+  <tr><td><a href="#msg32">Set Custom View</a></td><td>Client</td></tr> 
+</table>
+
+<br>
+<br>
+
+<hr>
+
+<a name="msg0"></a>
+<h4>Idle Message</h4>
+<tt>
+Message Type ID: 0<br>
+Category: Client Request<br>
+Description: Can be send by the client to keep connection alive. No other purpose. Returned message by server is <b>OK Message</b><br>
+DataSize: 0<br>
+Data: none<br>
+</tt>
+<br>
+
+<hr>
+
+<a name="msg1"></a>
+<h4>OK Message</h4>
+<tt>
+Message Type ID: 1<br>
+Category: Server Reply<br>
+Description: Typical answer from server for messages that were successfully processed and do not require a specific returned answer<br>
+DataSize: 0<br>
+Data: none<br>
+</tt>
+<br>
+
+<hr>
+
+<a name="msg2"></a>
+<h4>Error Message</h4>
+<tt>
+Message Type ID: 2<br>
+Category: Server Reply<br>
+Description: Will be sent by the server in case of an error. The data component contains an UTF-8 encoded error message<br>
+DataSize: Number of bytes of UTF8 encoded string<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>UTF8 string</td><td>DataSize</td><td>Error message</td></tr>
+</table>
+</tt>
+<br>
+
+<hr>
+
+<a name="msg3"></a>
+<h4>Get Version Message</h4>
+<tt>
+Message Type ID: 3<br>
+Category: Client Request<br>
+Description: Can be used by the client to request the application version. The server will reply with <b>Version Message</b><br>
+DataSize: 0<br>
+Data: none<br>
+</tt>
+<br>
+
+<hr>
+
+<a name="msg4"></a>
+<h4>Version Message</h4>
+<tt>
+Message Type ID: 4<br>
+Category: Server Reply<br>
+Description: Will be send by the server as an answer to <b>Get Version Message</b><br>
+DataSize: 4<br> 
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>4 bytes</td><td>4</td><td>Major to minor version numbers e.g. 2, 2, 0, 0 for 'Version 2.2.0.0'</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg5"></a>
+<h4>Get Telemetry</h4>
+<tt>
+Message Type ID: 5<br>
+Category: Client Request<br>
+Description: Can be used by the client to request common telemetry data. The server will reply with <b>Telemetry Message</b><br>
+DataSize: 0<br>
+Data: none<br>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg6"></a>
+<h4>Telemetry Message</h4>
+<tt>
+Message Type ID: 6<br>
+Category: Server Reply<br>
+Description: Will be send by the server as an anwser to <b>Get Telemetry</b><br>
+DataSize: 76<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>State flags<br>
+&nbsp;&nbsp;bit0 -> in play mode<br>
+&nbsp;&nbsp;bit1 -> braking<br>
+&nbsp;&nbsp;bit2 -> paused state<br>
+&nbsp;&nbsp;bit3 -> VR headset on<br>
+&nbsp;&nbsp;bit4-31 -> reserved<br></td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Current rendered frame number -> can be used to detect if telemetry data is new</td></tr>
+<tr><td>8</td><td>int32</td><td>4</td><td>View mode (0=offride view, 1=ride view, 2=external ride view, other values are reserved = some other kind of view)</td></tr>
+<tr><td>12</td><td>int32</td><td>4</td><td>Current coaster</td></tr>
+<tr><td>16</td><td>int32</td><td>4</td><td>Coaster style id</td></tr>
+<tr><td>20</td><td>int32</td><td>4</td><td>Current train</td></tr>
+<tr><td>24</td><td>int32</td><td>4</td><td>Current car</td></tr>
+<tr><td>28</td><td>int32</td><td>4</td><td>Current seat</td></tr>
+<tr><td>32</td><td>float32</td><td>4</td><td>Speed</td></tr>
+<tr><td>36</td><td>float32</td><td>4</td><td>Position x</td></tr>
+<tr><td>40</td><td>float32</td><td>4</td><td>Position y</td></tr>
+<tr><td>44</td><td>float32</td><td>4</td><td>Position z</td></tr>
+<tr><td>48</td><td>float32</td><td>4</td><td>Rotation quaternion x</td></tr>
+<tr><td>52</td><td>float32</td><td>4</td><td>Rotation quaternion y</td></tr>
+<tr><td>56</td><td>float32</td><td>4</td><td>Rotation quaternion z</td></tr>
+<tr><td>60</td><td>float32</td><td>4</td><td>Rotation quaternion w</td></tr>
+<tr><td>64</td><td>float32</td><td>4</td><td>G-Force x</td></tr>
+<tr><td>68</td><td>float32</td><td>4</td><td>G-Force y</td></tr>
+<tr><td>72</td><td>float32</td><td>4</td><td>G-Force z</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg7"></a>
+<h4>Get Coaster Count Message</h4>  
+<tt>
+Message Type ID: 7<br>
+Category: Client Request<br>
+Description: Can be used by the client to request the number of coasters. The server will reply with <b>Int Value Message</b><br>
+DataSize: 0<br>
+Data: none<br>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg8"></a>
+<h4>Int Value Message</h4> 
+<tt>
+Message Type ID: 8<br>
+Category: Server Reply<br>
+Description: Will be send by the server as an answer to messages requesting various numbers<br>
+DataSize: 4<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Varying, depends on requested information</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg9"></a>
+<h4>Get Coaster Name Message</h4> 
+<tt>
+Message Type ID: 9<br>
+Category: Client Request<br>
+Description: Can be used by the client to request the name of a specific coaster. The server will reply with <b>String Message</b><br>
+DataSize: 4<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index 0..N-1, client can use <b>Get Coaster Count Message</b> to query the number of available coasters N</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg10"></a>
+<h4>String Message</h4> 
+<tt>
+Message Type ID: 10<br>
+Category: Server Reply<br>
+Description: Will be send by the server as an answer to messages requesting various strings<br>
+DataSize: length of UTF8 encoded string<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>UTF8 string</td><td>DataSize</td><td>Varying, depends on requested information</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg11"></a>
+<h4>Get Current Coaster And Nearest Station Message</h4>  
+<tt>
+Message Type ID: 11<br>
+Category: Client Request<br>
+Description: Can be used by the client to request the current coaster and nearest station indices. The server will reply with <b>Int Value Pair Message</b>. First value will be current coaster index, second value will be nearest station index.<br>
+DataSize: 0<br>
+Data: none<br>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg12"></a>
+<h4>Int Value Pair Message</h4>  
+<tt>
+Message Type ID: 12<br>
+Category: Server Reply<br>
+Description: Will be send by the server as an answer to messages requesting various value pairs<br>
+DataSize: 8<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>First value, meaning depends on requested information</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Second value, meaning depends on requested information</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg13"></a>
+<h4>Set Emergency Stop Message</h4>
+<tt>
+Message Type ID: 13<br>
+Category: Client Request<br>
+Description: Can be used by the client to set the emergency stop. The server will reply with <b>OK Message</b><br>
+DataSize: 5<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>uchar8</td><td>1</td><td>1 = on, 0 = off</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg14"></a>
+<h4>Get Station State Message</h4>
+<tt>
+Message Type ID: 14<br>
+Category: Client Request<br>
+Description: Can be used by the client to request the state of a specific station. The server will reply with <b>Station State Message</b><br>
+DataSize: 8<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Station index (from <b>Get Current Coaster And Nearest Station Message</b>))</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg15"></a>
+<h4>Station State Message</h4>
+<tt>
+Message Type ID: 15<br>
+Category: Server Reply<br>
+Description: Will be send by server as an answer to a <b>Get Station State Message</b><br>
+DataSize: 4<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Station flags<br>
+&nbsp;&nbsp;bit0 -> E-Stop On/Off<br>
+&nbsp;&nbsp;bit1 -> Manual Dispatch On/Off<br>
+&nbsp;&nbsp;bit2 -> Can Dispatch<br>
+&nbsp;&nbsp;bit3 -> Can Close Gates<br>
+&nbsp;&nbsp;bit4 -> Can Open Gates<br>
+&nbsp;&nbsp;bit5 -> Can Close Harness <br>
+&nbsp;&nbsp;bit6 -> Can Open Harness<br>
+&nbsp;&nbsp;bit7 -> Can Raise Platform<br>
+&nbsp;&nbsp;bit8 -> Can Lower Platform<br>
+&nbsp;&nbsp;bit9 -> Can Lock Flyer Car<br>
+&nbsp;&nbsp;bit10 -> Can Unlock Flyer Car<br>
+&nbsp;&nbsp;bit11 -> There is a train inside the station<br>
+&nbsp;&nbsp;bit12 -> The train inside the station is the current train of the ride view<br>
+&nbsp;&nbsp;bit13-31 -> reserved</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg16"></a>
+<h4>Set Manual Mode Message</h4> 
+<tt>
+Message Type ID: 16<br>
+Category: Client Request<br>
+Description: Can be used by the client to switch between manual and automatic station mode<br>
+DataSize: 9<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Station index</td></tr>
+<tr><td>8</td><td>uchar8</td><td>1</td><td>1 = on, 0 = off</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg17"></a>
+<h4>Dispatch Message</h4> 
+<tt>
+Message Type ID: 17<br>
+Category: Client Request<br>
+Description: Can be used by the client to dispatch a train in manual mode<br>
+DataSize: 8<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Station index</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg18"></a>
+<h4>Set Gates Message</h4> 
+<tt>
+Message Type ID: 18<br>
+Category: Client Request<br>
+Description: Can be used by the client to change gates in manual mode<br>
+DataSize: 9<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Station index</td></tr>
+<tr><td>8</td><td>uchar8</td><td>1</td><td>1 = open, 0 = closed</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg19"></a>
+<h4>Set Harness Message</h4> 
+<tt>
+Message Type ID: 19<br>
+Category: Client Request<br>
+Description: Can be used by the client to change harness in manual mode<br>
+DataSize: 9<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Station index</td></tr>
+<tr><td>8</td><td>uchar8</td><td>1</td><td>1 = open, 0 = closed</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg20"></a>
+<h4>Set Platform Message</h4>
+<tt>
+Message Type ID: 20<br>
+Category: Client Request<br>
+Description: Can be used by the client to lower/raise platform in manual modet<br>
+DataSize: 9<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Station index</td></tr>
+<tr><td>8</td><td>uchar8</td><td>1</td><td>1 = lowered, 0 = raised</td></tr>
+</table>   
+</tt>  
+<br>
+<br>
+
+<hr>
+
+<a name="msg21"></a>
+<h4>Set Flyer Car Message</h4>
+<tt>
+Message Type ID: 21<br>
+Category: Client Request<br>
+Description: Can be used by the client to lock/unlock flyer car in manual modet<br>
+DataSize: 9<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Station index</td></tr>
+<tr><td>8</td><td>uchar8</td><td>1</td><td>1 = on, 0 = off</td></tr>
+</table>   
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg24"></a>
+<h4>Load Park Message</h4>
+<tt>
+Message Type ID: 24<br>
+Category: Client Request<br>
+Description: Can be used by the client to load and start a park<br>
+The file path needs to be encoded using a specific format using '/' for the path separator. <br>
+Three type of path formats can be used:<br>
+A): Path can be internal path taken from Park Library, e.g.: 'intern:parks/Hybris/Hybris.nl2park'<br>
+B): Path can be relative to Open NoLimits 2 application (server) base folder, e.g.: 'parks/Hybris/Hybris.nl2park'<br>
+C): Path can be absolute. Windows absolute paths need to be specified like this: '/&lt;<i>driveletter</i>&gt;:/<i>path</i>'  e.g.: '/c:/Program files/NoLimits 2/parks/Hybris/Hybris.nl2park'<br>
+DataSize: 1 + length of UTF8 encoded string<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>uchar8</td><td>1</td><td>0 = default start mode, 1 = start in paused state</td></tr>
+<tr><td>1</td><td>UTF8 string</td><td>DataSize-1</td><td>Path to park file or package (see above for how the path needs to be encoded)</td></tr>
+</table> 
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg25"></a>
+<h4>Close Park Message</h4>
+<tt>
+Message Type ID: 25<br>
+Category: Client Request<br>
+Description: Can be used by the client to close the currently loaded or running park.<br>
+DataSize: 0<br>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg26"></a>
+<h4>Quit Server Message</h4>
+<tt>
+Message Type ID: 26<br>
+Category: Client Request<br>
+Description: Can be used by the client to request the server to quit. The connection to the server will be lost after sending this message.<br>
+DataSize: 0<br>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg27"></a>
+<h4>Set Pause Message</h4>
+<tt>
+Message Type ID: 27<br>
+Category: Client Request<br>
+Description: Can be used by the client to change the pause state in play mode.<br>
+DataSize: 1<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>uchar8</td><td>1</td><td>0 = disable pause, 1 = enable pause</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg28"></a>
+<h4>Reset Park Message</h4>
+<tt>
+Message Type ID: 28<br>
+Category: Client Request<br>
+Description: Can be used by the client to stop and restart a park<br>
+DataSize: 1<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>uchar8</td><td>1</td><td>0 = default start mode, 1 = start in paused state</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg29"></a>
+<h4>Select Seat Message</h4>
+<tt>
+Message Type ID: 29<br>
+Category: Client Request<br>
+Description: Can be used by the client to select a specific seat<br>
+DataSize: 16<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>int32</td><td>4</td><td>Coaster index</td></tr>
+<tr><td>4</td><td>int32</td><td>4</td><td>Train index</td></tr>
+<tr><td>8</td><td>int32</td><td>4</td><td>Car index</td></tr>
+<tr><td>12</td><td>int32</td><td>4</td><td>Seat index</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg30"></a>
+<h4>Set Attraction Mode Message</h4>
+<tt>
+Message Type ID: 30<br>
+Category: Client Request<br>
+Description: Can be used by the client to disable some things that may disturb working as an attraction (random station wait times, displayed messages).<br>
+DataSize: 1<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>uchar8</td><td>1</td><td>0 = disable attraction mode (default), 1 = enable attraction mode</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg31"></a>
+<h4>Recenter VR Message</h4>
+<tt>
+Message Type ID: 31<br>
+Category: Client Request<br>
+Description: Can be used by the client to request recentering of VR head mounted display.<br>
+DataSize: 0<br>
+Data: None<br>
+</tt>
+<br>
+<br>
+
+<hr>
+
+<a name="msg32"></a>
+<h4>Set Custom View</h4>
+<tt>
+Message Type ID: 32<br>
+Category: Client Request<br>
+Description: Can be used by the client to set a custom fly view camera<br>
+The 'Select Seat Message' can be used to change back to a ride view.<br>
+DataSize: 21<br>
+Data:<br>
+<table border="2">
+<tr><td><b>Offset (Bytes)</b></td><td><b>Type</b></td><td><b>Size (Bytes)</b></td><td><b>Meaning</b></td></tr>
+<tr><td>0</td><td>float32</td><td>4</td><td>Position X coordinate (meters) of camera</td></tr>
+<tr><td>4</td><td>float32</td><td>4</td><td>Position Y coordinate (meters) of camera</td></tr>
+<tr><td>8</td><td>float32</td><td>4</td><td>Position Z coordinate (meters) of camera</td></tr>
+<tr><td>12</td><td>float32</td><td>4</td><td>Azimuth angle (degrees) of viewing direction, 0 means north (negative z-axis)</td></tr>
+<tr><td>16</td><td>float32</td><td>4</td><td>Elevation angle (degrees) of viewing direction, 0 means horizontal</td></tr>
+<tr><td>20</td><td>uchar8</td><td>1</td><td>0 = fly view, 1 = walk view</td></tr>
+</table>
+</tt>
+<br>
+<br>
+
+<!-- end of messages -->
+<br>
+<hr>
+</body>
+</html>

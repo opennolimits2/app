@@ -1,0 +1,46 @@
+package com.nolimitscoaster;
+
+@NoDocumentation
+
+public class Experimental
+{
+  private Experimental()
+  {
+  }
+  
+  public static native int getTelemetryCustomBool(int n);
+  
+  public static native float getTelemetryCustomFloat(int n);
+  
+  public static native void getMotionSimulatorPitchRoll(nlvm.math3d.Matrix4x4f m, nlvm.math3d.Vector3f pitchRollInOut);
+  
+  
+  // not required parameters can be null
+  // returns flags
+  // flags: bit0 -> left controller attached
+  //        bit1 -> right controller attached
+  public static native int getVRHandControllers(nlvm.math3d.Matrix4x4f absLeftMatrixOut, nlvm.math3d.Matrix4x4f relLeftMatrixOut, nlvm.math3d.Matrix4x4f absRightMatrixOut, nlvm.math3d.Matrix4x4f relRightMatrixOut, nlvm.math3d.Vector4f leftVals, nlvm.math3d.Vector4f rightVals);
+  
+  public static void setVRHandControllerVibrations(float fLeftFreq, float fLeftAmp, float fRightFreq, float fRightAmp)
+  {
+    // ignore
+  }
+  
+  public static native int getBoneIndex(int scoEntityId, String boneName);
+  
+  public static native void setBoneRotation(int scoEntityId, int boneIndex, nlvm.math3d.Vector3f pitchHeadBank);
+  
+  public static native void initVCS(SceneObject sco);
+
+  public static native void updateVCSTex(SceneObject sco, byte buf[], int width, int height, byte palette[]);
+  
+  public static native void updateVCSAudio(SceneObject sco, int ch, byte AUDC0, byte AUDF0, byte AUDV0);
+
+  public static native void matrixToQuaternion(nlvm.math3d.Matrix4x4f m, nlvm.math3d.Vector4f q);
+  public static native void quaternionToMatrix(nlvm.math3d.Vector4f q, nlvm.math3d.Matrix4x4f m);  
+  public static native void slerpShortestArc(nlvm.math3d.Vector4f qout, float t, nlvm.math3d.Vector4f q1, nlvm.math3d.Vector4f q2);
+  
+  public static native int getSeatCount(int nCoasterId, int nTrainIndex, int nCarIndex);
+ 
+}
+ 
