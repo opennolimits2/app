@@ -1,0 +1,142 @@
+/*
+===============================================================================
+ Copyright (c) Ole Lange Hard- und Software Dienstleistungen 
+===============================================================================
+*/
+package nlvm.lang;
+
+/**
+ * Tool class to construct strings
+ */
+public final class StringBuilder
+{
+  public StringBuilder()
+  {
+    m_cBuffer = new char[N_INITIAL_CAPACITY];
+    m_nLength = 0;
+  }
+  public StringBuilder(String str)
+  {
+    int i, c;
+    if (str == null)
+    {
+      str = "null";
+    }
+    c = str.length();
+    int nCapacity = c + N_ADDITIONAL_CAPACITY;
+    if (nCapacity < N_INITIAL_CAPACITY)
+    {
+      nCapacity = N_INITIAL_CAPACITY;
+    }
+    char[] arr = new char[nCapacity];
+    m_cBuffer = arr;
+    System.arraycopy(str.internalArray(), 0, arr, 0, c);
+    m_nLength = c;
+  }
+	
+  public StringBuilder append(char c)
+  {
+    ensureCapacity(m_nLength+1);
+    m_cBuffer[m_nLength++] = c;
+    return this;
+  }  
+  
+  public StringBuilder append(bool b)
+  {
+    append(String.valueOf(b));
+    return this;
+  }
+	
+  public StringBuilder append(int i)
+  { 
+    append(String.valueOf(i));
+    return this;
+  }
+  
+  public StringBuilder append(short s)
+  { 
+    append(String.valueOf(s));
+    return this;
+  }
+	
+  public StringBuilder append(byte b)
+  { 
+    append(String.valueOf(b));
+    return this;
+  }  
+  
+  public StringBuilder append(float f)
+  {
+    append(String.valueOf(f));
+    return this;
+  }
+	
+  public StringBuilder append(double d)
+  {
+    append(String.valueOf(d));
+    return this;
+  }
+	
+  public StringBuilder append(long l)
+  {
+    append(String.valueOf(l));
+    return this;
+  }
+  
+  public StringBuilder append(Object a)
+  {
+    if (a == null)
+    {
+      return append("null");
+    }
+    return append(a.toString());
+  }
+  
+  public StringBuilder append(String str)
+  {
+    if (str == null)
+    {
+      str = "null";
+    }
+    int c = str.length();
+    int nCurLength = m_nLength;
+    int nNeeded = c + nCurLength;
+    ensureCapacity(nNeeded);
+        
+    System.arraycopy(str.internalArray(), 0, m_cBuffer, nCurLength, c);
+        
+    m_nLength = nCurLength + c;
+    return this;
+  }
+	
+  public int capacity() { return m_cBuffer.length; }
+  
+  public char charAt(int index) { return m_cBuffer[index]; }
+  
+  public int length() { return m_nLength; }
+  
+  public String toString() 
+  { 
+    return new String(this); 
+  }
+
+  public void ensureCapacity(int minimumCapacity)
+  {
+    if (minimumCapacity > m_cBuffer.length)
+    {
+      minimumCapacity += N_ADDITIONAL_CAPACITY;
+      char[] newbuf = new char[minimumCapacity];
+      System.arraycopy(m_cBuffer, 0, newbuf, 0, m_nLength);
+      m_cBuffer = newbuf;
+    }
+  }
+  
+  // package private so that String class can directly access it
+  final char[] internalBuf() { return m_cBuffer; }
+  
+  private static final int N_INITIAL_CAPACITY = 20;
+  private static final int N_ADDITIONAL_CAPACITY = 16;
+
+  private int m_nLength;
+  private char[] m_cBuffer;
+}

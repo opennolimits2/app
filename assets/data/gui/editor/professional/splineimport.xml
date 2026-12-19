@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Spline Import Options" contentx="1770" contenty="695" contentwidth="300" contentheight="139" closeable="true" resizable="false" moveable="true" border="true" shadow="true" centered="true">
+      <views>
+        <view type="buttonview" x="140" y="105" w="70" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="90" stickytopborder="0" stickybottomborder="10">
+          <title>OK</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="buttonview" x="220" y="105" w="70" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="10">
+          <title>Cancel</title>
+          <event baseid="gui.cancel"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="5" y="12" w="200" h="13">
+          <title>Minimum Distance Between Points:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="10">
+          <tooltip>The minimum distance between two following points that will be loaded. Points in between will be ignored.</tooltip>
+          <stringvalue>0</stringvalue>
+          <event baseid="distance.textfield"/>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="275" y="12" w="11" h="13">
+          <title>m</title>
+          <event baseid="distanceunit.label"/>
+        </view>
+        <view type="radiobuttongroupview" x="10" y="50" w="1000" h="1000">
+          <view type="radiobuttonview" x="10" y="10" w="54" h="16">
+            <tooltip>Interpret data as the main spline</tooltip>
+            <title>Spline</title>
+          </view>
+          <view type="radiobuttonview" x="10" y="30" w="103" h="16">
+            <tooltip>Interpret data as the center of rails</tooltip>
+            <title>Center of Rails</title>
+          </view>
+          <event baseid="splinetype.radiogroup"/>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="10" y="42" w="30" h="13">
+          <title>Type:</title>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

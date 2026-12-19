@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Setup</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<br>
+<br>
+<h2>Setup</h2>
+<ul>
+<li><a href="#controlstab">Controls Tab</a></li>
+<li><a href="#audiotab">Audio Tab</a></li>
+<li><a href="#displaytab">Display Tab</a></li>
+<li><a href="#detailtab">Detail Tab</a></li>
+<li><a href="#otherstab">Others Tab</a></li>
+<li><a href="#videoexporttab">Video Export Tab</a></li>
+<li><a href="#pictureexporttab">Picture Export Tab</a></li>
+<li><a href="#virtualrealitytab">Virtual Reality Tab</a></li>
+</ul>
+<hr>
+<a name="controlstab"></a>
+<h3>Controls Tab</h3>
+<p>
+You can customize most of controls used in Play Mode here.  To customize, simply click on the column under Assignment next to the command you want to change, then type the key or click the mouse button that you wish to control that function.  Backspace will remove the assigned key.  It's possible to assign two keys to the same command.
+
+Additional options on this screen allow you to enable support for XInput devices/game controller vibration effects.  
+
+</p>
+<ul>
+<li><b>Keyboard</b> - <b>Quick Exit with Escape</b> makes ESC in Play Mode exit directly to the editor or main menu instead of opening the Play menu.</li>
+<li><b>Mouse</b> - <b>Invert Y-Axis</b> and <b>Look Sensitivity</b> change how the mouse looks around in Play Mode.  <b>Smooth Scrolling</b> lets lists, scroll views and the orthogonal views of the editor glide smoothly when scrolling or zooming with the mouse wheel or trackpad instead of jumping.  You can select Off, Low, Medium (default) or High.</li>
+</ul>
+<a name="audiotab"></a>
+<h3>Audio Tab</h3>
+<p>
+Here you can configure sound and music <b>volumes</b> for the Play Mode, specify the <b>OpenAL device</b> you want to use, and enable special <b>environmental audio effects</b> (e.g. reverb inside tunnels).
+The <b>HRTF Filtering</b> is an optional effect that uses Head-Related Transfer Functions (HRTF) in order to improve the sound localization in 3d space.
+It works best when headphones are used. On standard speakers, it may not sound optimal and is therefore only recommended with headphones.
+In auto-mode it is enabled when headphones are detected and the OpenAL device supports this feature.
+Sometimes it is not possible to detect if headphones are used, so you may be able to override the default detection behaviour by setting HRTF to On or Off manually.  
+</p>
+<a name="displaytab"></a>
+<h3>Display Tab</h3>
+<p>
+Options related to the visual presentation of Open NoLimits 2 are available here.  They include:
+</p>
+<ul>
+<li><b>Graphics API</b> selects the renderer: Automatic, Vulkan, Direct3D 11 (Windows only) or OpenGL. Automatic picks the best one available. If the selected one can not be started, the next available one is used. Changes take effect after restart. When you close Setup, <i>Restart Now</i> restarts the application directly, <i>Later</i> keeps it running.</li>
+<li>The option to run Open NoLimits 2 in <b>Fullscreen mode</b> or <b>Window Mode</b> (check the box for <i>Fullscreen</i>).</li>
+<li><b>Fullscreen Resolution</b> settings to configure the display resolution for Open NoLimits 2.</li>
+<li><b>Aspect Ratio</b> specifies the aspect ratio of the screen resolution.</li>
+<li><b>Render Scale</b> renders the 3D scene at full, 75% or half resolution in window and borderless fullscreen mode. Lower values increase the frame rate. The user interface always stays sharp.</li>
+<li>The option to enable/disable <b>Triple Buffering</b> of the frame buffer.</li>
+<li><b>Vertical Sync</b> locks the refresh rates to ones supported by the graphics card and display to prevent tearing effects.</li>
+<li><b>Limit Framerate</b> will cap the maximum framerate that Open NoLimits 2 is allowed to run at.</li>
+<li><b>Anti-Aliasing</b> enables multiple levels of anti-aliasing. Note that a trade-off in performance occurs when this quality setting is enabled and increased.</li>
+<li><b>Font smoothing</b> options help text appear sharper on LCD displays.</li>
+<li><b>GUI Theme</b> selects the color theme of the user interface: Light, Dark or Automatic (default). Automatic follows the light or dark setting of the operating system and switches when it changes.</li>
+</ul>
+<a name="detailtab"></a>
+<h3>Detail Tab</h3>
+<p>
+The settings on the Detail Tab control detail levels for various aspects of the engine.  Increasing various settings will improve graphic detail.  Lowering various settings will improve performance.
+</p>
+<ul>
+<li><b>LOD Distance</b> specifies at what distances the level of details will be shown. (Has big influence on performance)</li>
+<li><b>Texture Filter Quality</b> specifies the quality of texture mipmaps. (Has medium influence on performance)</li>
+<li><b>Texture Resolution</b> specifies the maximum resolution and quality of the textures used in loaded parks. (Can have high influence on performance when using a video card with very limited video RAM. Has low influence on performance otherwise)</li>
+<li><b>Realtime Shadows</b> specifies the quality of shadow effects. (Has big influence on performance)</li>
+<li><b>Background Detail</b> specifies the quality of the geometry used in the background. (Has low influence on performance)</li>
+<li><b>Light Shaft Quality</b> specifies the quality of the shaders used for various special effects related to light volumes and shafts. (Has medium influence when light shafts are visible, has zero influence otherwise)</li>
+<li><b>HDR with Adaptive Lens Effect</b> will render with with higher dynamic range by simulating a virtual camera lens adapting to the overall brightness of the scene. (Has low influence on performance)</li>
+<li><b>Screen-Space Ambient Occlusion</b> is an advanced render effect that will darken areas around objects where sun-light gets occluded. (Has high influence on performance)</li>
+</ul>
+<a name="otherstab"></a>
+<h3>Others Tab</h3>
+<ul>
+<li><b>Units</b> can be set for Imperial (feet, mph, etc.) or Metric (km/h, m).</li>
+<li><b>Day-Night-Cycle</b> specifies how quickly the Simulator will cycle through day and night (affecting environments using dynamic skies).</li>
+<li><b>Use Current Time</b> will set the in-engine time to the same time as your computer's clock (affecting environments using dynamic skies).</li>
+<li><b>Use Current Date</b> will set the date to the same date as your computer is set to.  This is used to determine how long the in-engine "sun" is up (affecting environments using dynamic skies).</li>
+<li><b>Use Custom Location</b> will allow you to specify the Latitude and Longitude for the in-engine simulation to use as a location.  The in-engine time and sun position will adjust to match that spot (affecting environments using dynamic skies).</li>
+<li><b>Automatically check for updates</b> will check for available updates periodically when you start Open NoLimits 2. Keep this enabled to stay up-to-date!</li>
+<li><b>Telemetry Server</b> can be activated and its TCP port can be changed. The default port is 15151. See <a href="telemetry.html">telemetry server documentation</a> for details.</li>
+<li><b>Errors and Warnings</b> allows to change the behaviour of Open NoLimits 2 when it encounters a problem while loading or running a park file. A typical problems could be a missing file or a scripting error.</li>
+</ul>
+<a name="videoexporttab"></a>
+<h3>Video Export Tab</h3>
+<p>
+These options control how Open NoLimits 2 handles video exporting.  
+</p>
+<ul>
+<li><b>Preset</b> - Choose from a selection of pre-set formats or choose custom to specify your own.</li>
+<li><b>Video Type</b> - Select between 2D and 360 Degree video (Equirectangular) mode.</li>
+<li><b>Width</b> and <b>Height</b> - These specify the output resolution.</li>
+<li><b>Pixel Aspect Ratio</b> specifies the aspect ratio of each pixel.  </li>
+<li><b>Frame Rate</b> will specify the export frame rate.</li>
+<li><b>Interlacing</b> allows you to choose between <i>Interlaced</i> or <i>Progressive output</i>.</li>
+<li><b>Format</b> allows you to specify the file format of the exported video.  MOV PNG is recommended for best quality versus file size.</li>
+<li><b>Output Folder</b> allows you to specify the destination of exported video. </li>
+<li><b>Best Level of Detail (LOD)</b> will use better quality settings when rendering video export frames. This will improve quality, but may be slower.</li>
+<li><b>Motion Blur effect</b> - When enabled this adds a realistic motion blur to exported video.  Note that this will take longer to process each frame.</li>
+</ul>
+<a name="pictureexporttab"></a>
+<h3>Picture Export Tab</h3>
+<ul>
+<li><b>Screenshots with Best Level of Detail (LOD)</b> will use better quality settings when creating screenshots. This will improve quality, but will make screenshots appear different than normal rendering.</li>
+<li><b>Output Folder</b> allows you to specify the destination of screen shots.</li>
+<li><b>Poster Screenshot Size Multiplier</b> changes the size of the exported poster sized image.  Larger numbers create a larger resolution image.  Note processing will take some time. </li>
+<li><b>Poster Screenshot Quality Level</b> - Higher numbers result in better quality. </li>
+<li><b>Cube Screenshot Maximum Size</b> specifies the maximum size of a cube screenshot. </li>
+<li><b>Cube Screenshot Filter Passes</b> specifies how many filter passes the cube screenshot will have. </li>
+<li><b>Transparent Background Screenshots</b> will ignore all terrain textures and backgrounds.  In their place will be alpha channel for use in media production. </li>
+</ul>
+<a name="virtualrealitytab"></a>
+<h3>Virtual Reality Tab</h3>
+<p>
+These options control how Open NoLimits 2 adds VR comfort options to movements and views in order to reduce VR sickness.
+Values to the left mean less comfort, values to the right mean more comfort. 
+</p>
+<h4>The vignette</h4>
+<p>
+This optional screen effect reduces the field of view depending on the player's movements, in order to reduce motion sickness.
+</p>
+<h4>Teleportation</h4>
+<p>
+Teleportation is optional and can be used instead of free movements in walk and fly view.
+</p>
+<ul>
+<li><b>Vignette</b> - Controls the maximum size of the vignette. Set to fully left to completely disable the vignette.</li>
+<li><b>Vignette Sensitivity</b> - Controls how sensitive the vignette reacts to speeds and accelerations.</li>
+<li><b>Walk/Fly Easing</b> - Controls the amount of in and out easing of movements in free walk view and fly view. Has no effect when Teleportation (see below) is enabled.</li>
+<li><b>Walk/Fly Speed</b> - Controls the maximum speed of free walk view and fly view movements. Has no effect when Teleportation (see below) is enabled.</li>
+<li><b>Fly-By View</b> - When set to Off, the fly-by View will be excluded from the list of switchable views, which will prevent it to become accidently activated. The fly-by view typically produces medium to high amounts of VR sickness.</li>
+<li><b>Pursuit View</b> - When set to Off, the pursuit View will be excluded from the list of switchable views, which will prevent it to become accidently activated. The pursuit view typically produces high amounts of VR sickness.</li>
+<li><b>Rotation</b> - Controls the level of smoothness that walk view rotations will be made in. Left most setting will enable free mode, while other settings rotate at intervals, make the transitions rougher, or even fade to black while rotating.</li>
+<li><b>Teleportation</b> - Enables or disables teleportation mode for walk view and fly view movements. Left most setting will enable free mode and will disable teleportation mode. Other settings will enable Teleportation mode with varying levels of VR sickness reducing behaviour.</li>
+</ul>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</body>
+</html>

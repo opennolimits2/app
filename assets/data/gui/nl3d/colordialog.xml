@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Color Picker" contentx="1743" contenty="530" contentwidth="353" contentheight="469" closeable="true" resizable="false" mincontentwidth="0" mincontentheight="0" moveable="true" border="true" shadow="true" centered="false">
+      <views>
+        <view type="labelview" halign="right" valign="top" x="79" y="10" w="11" h="13">
+          <title>R:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="95" y="10" w="50">
+          <tooltip>Red component (0...255)</tooltip>
+          <customfocusorderpos x="10" y="0"/>
+          <stringvalue>0</stringvalue>
+          <event baseid="red.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="168" y="10" w="12" h="13">
+          <title>H:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="185" y="10" w="50">
+          <tooltip>Hue (0...360)</tooltip>
+          <customfocusorderpos x="13" y="0"/>
+          <stringvalue>0</stringvalue>
+          <event baseid="hue.textfield"/>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="240" y="10" w="6" h="13">
+          <title>°</title>
+        </view>
+        <view type="buttonview" x="273" y="10" w="70" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <title>OK</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="15" y="15" w="50" h="50">
+          <tooltip>The color preview</tooltip>
+          <event baseid="color.colorfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="77" y="37" w="13" h="13">
+          <title>G:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="95" y="37" w="50">
+          <tooltip>Green component (0...255)</tooltip>
+          <customfocusorderpos x="11" y="0"/>
+          <stringvalue>0</stringvalue>
+          <event baseid="green.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="168" y="37" w="12" h="13">
+          <title>S:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="185" y="37" w="50">
+          <tooltip>Saturation component (0...100)</tooltip>
+          <customfocusorderpos x="14" y="0"/>
+          <stringvalue>0</stringvalue>
+          <event baseid="saturation.textfield"/>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="240" y="37" w="10" h="13">
+          <title>%</title>
+        </view>
+        <view type="buttonview" x="273" y="40" w="70" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <title>Cancel</title>
+          <event baseid="gui.cancel"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="78" y="64" w="12" h="13">
+          <title>B:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="95" y="64" w="50">
+          <tooltip>Blue component (0...255)</tooltip>
+          <customfocusorderpos x="12" y="0"/>
+          <stringvalue>0</stringvalue>
+          <event baseid="blue.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="168" y="64" w="12" h="13">
+          <title>B:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="185" y="64" w="50">
+          <tooltip>Brightness component (0...100)</tooltip>
+          <customfocusorderpos x="15" y="0"/>
+          <stringvalue>0</stringvalue>
+          <event baseid="brightness.textfield"/>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="240" y="64" w="10" h="13">
+          <title>%</title>
+        </view>
+        <view type="toolbuttonview" x="283" y="80" w="75" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <tooltip>Takes a sample from the screen (drag with the mouse)</tooltip>
+          <title>Pipette</title>
+          <event baseid="pick.button"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="false" x="110" y="95" w="70">
+          <customfocusorderpos x="20" y="0"/>
+          <event baseid="hex.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="20" y="97" w="85" h="13">
+          <title>HTML Notation:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="110" y="125" w="50">
+          <customfocusorderpos x="30" y="0"/>
+          <stringvalue>1111</stringvalue>
+          <event baseid="ralcode.textfield"/>
+        </view>
+        <view type="buttonview" x="287" y="125" w="45">
+          <title>RAL</title>
+          <event baseid="ralcode.button"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="48" y="127" w="57" h="13">
+          <title>RAL Code:</title>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="165" y="127" w="57" h="13">
+          <title>RAL Name</title>
+          <event baseid="ralcode.label"/>
+        </view>
+        <view type="borderview" borderstyle="normal" x="20" y="160" w="260" h="260">
+          <view type="canvasview" x="0" y="0" w="256" h="257" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <event baseid="colors1.canvas"/>
+          </view>
+        </view>
+        <view type="borderview" borderstyle="normal" x="300" y="160" w="32" h="260">
+          <view type="canvasview" x="0" y="0" w="28" h="257" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <event baseid="colors2.canvas"/>
+          </view>
+        </view>
+        <view type="horizontallineview" x="8" y="430" w="334"/>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="65" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent0.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="90" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent1.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="115" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent2.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="140" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent3.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="165" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent4.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="190" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent5.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="215" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent6.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="240" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent7.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="265" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent8.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="290" y="439" w="24" h="24">
+          <tooltip>Recently used color</tooltip>
+          <event baseid="recent9.colorfield"/>
+        </view>
+        <view type="colorfieldview" autotooltipfromcolor="true" x="315" y="439" w="24" h="24">
+          <tooltip>0 0 0 (#000000)</tooltip>
+          <event baseid="recent10.colorfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="16" y="443" w="42" h="13">
+          <title>Recent:</title>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

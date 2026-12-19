@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Park" contentx="18" contenty="277" contentwidth="148" contentheight="299" closeable="false" resizable="false" moveable="false" border="false" basewindow="true" alphachannel="false" fading="false" alwaysactive="true" shadow="false" centered="false">
+      <views>
+        <view type="scrollview" x="0" y="0" w="148" h="299" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <view type="view" preferredheight="290" x="0" y="0" w="148" h="299" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="buttonview" x="10" y="10" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Preview and description</tooltip>
+              <title>Park Settings...</title>
+              <event baseid="edit.park.settings"/>
+            </view>
+            <view type="buttonview" x="10" y="40" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Environment, dynamic sky parameters, default weather</tooltip>
+              <title>Environment...</title>
+              <event baseid="edit.park.environment"/>
+            </view>
+            <view type="buttonview" x="10" y="70" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Built-in editor for creating custom environments</tooltip>
+              <title>Environment Editor...</title>
+              <event baseid="edit.park.environmenteditor"/>
+            </view>
+            <view type="buttonview" x="10" y="100" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Configuration of optional overlay images. Settings will be save in park file.</tooltip>
+              <title>Overlays</title>
+              <event baseid="edit.park.overlays"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="10" y="142" w="61" h="14">
+              <title>Initial View</title>
+              <event baseid="edit.park.initialview.label"/>
+            </view>
+            <view type="comboboxview" x="10" y="160" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The initial view type</tooltip>
+              <event baseid="edit.park.initialview.combobox"/>
+            </view>
+            <view type="buttonview" x="10" y="190" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Will set the start view for play mode from the current perspective view&apos;s position and orientation</tooltip>
+              <title>Set Initial Position</title>
+              <event baseid="edit.park.setinitialpos.button"/>
+            </view>
+            <view type="buttonview" x="10" y="220" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Will set default position and orientation for the start view of the play mode</tooltip>
+              <title>Reset Initial Position</title>
+              <event baseid="edit.park.resetinitialpos.button"/>
+            </view>
+            <view type="buttonview" x="10" y="250" w="128" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Will change the perspective view to the start view position and orientation of the play mode</tooltip>
+              <title>Move to Initial Pos.</title>
+              <event baseid="edit.park.movetoinitialpos.button"/>
+            </view>
+          </view>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

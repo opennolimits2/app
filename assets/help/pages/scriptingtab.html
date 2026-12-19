@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Scripting Tab</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<a href="editor.html">Editor</a>
+<br>
+<br>
+<h2>Scripting Tab</h2>
+Contains the scripting tools of the editor.
+
+<br>
+<br>
+
+<h3>NL2Script Description</h3>
+Opens the <a href="scriptdescriptioneditor.html">Script Description Editor</a> for creating NL2Script description files.
+
+
+<br>
+<br>
+
+<h3>Execute Plugin</h3>
+Opens the <a href="filebrowser.html">File Browser</a> to select a script plugin. The script will then be executed inside the editor. In order to be compatible with the editor mode, the plugin's main class must implement the <i>public static void main();</i> method. Scripts designed to work in play mode will not work. 
+
+<br>
+<br>
+
+<h3>Video Colors Decode</h3>
+This is a tool that will help to create scripted light effects controlled by video stream files. The idea is to scan the colors of a video file and control a light source's color by them.
+The tool will scan the frames of a video file (Ogg Theora .OGV) and will compute average colors and will store them in a binary data file. 
+A simple script file will also be generated that will load the data file and will set the light sources colors for each frame of the video file as soon as a video stream gets played.
+Multiple colors can be computed for each frame in a grid pattern (X: horizontally left to right, Y: vertically top to bottom).
+
+<br>
+<br>
+
+<h3>Generate API Stubs</h3>
+This is a simple tool that generates the scripting API as empty stub files. These may be usefull for developing with Java(tm) IDEs.
+The stub files will not contain any code.
+
+</body>
+</html>

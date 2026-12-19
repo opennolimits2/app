@@ -1,0 +1,291 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Formula Elements</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<a href="editor.html">Editor</a>
+<a href="elementtab.html">Element Tab</a>
+<br>
+<br>
+<h2>Formula Elements</h2>
+
+<ul>
+  <li><a href="#introduction">Introduction</a></li>
+  <li><a href="#examples">Examples</a></li>
+  <li><a href="#developmentenvironment">Development Environment</a></li>
+  <li><a href="#language">Language</a></li>
+  <li><a href="#wizardsetup">Wizard Setup</a></li>
+</ul>
+
+<br>
+<hr>
+
+<a name="introduction"></a>
+<h3>Introduction</h3>
+
+The formula elements allow advanced users to create elements of track based on equations to mathematically shape the track. The idea is to create program code using available functions and variables that will generate track positions and roll point information using a time variable going from 0 to 1 as input.
+
+The formula element language and concept is very similar to the <i>Elementary</i> tool from Gravimetric Studios. The main difference is that the program in Open NoLimits 2 formula elements are stateless. This means, that the content of variables will get lost after each iteration. Variables will implicitly be initialized to 0.
+
+<br>
+<br>
+<hr>
+
+<a name="examples"></a>
+<h3>Examples</h3>
+
+Example 1: The following example will create a 10 meter long staight. <b>length</b> is a custom variable that will be set to 10. <b>x</b>, <b>y</b>, <b>z</b> are the output variables for the positions. <b>t</b> is the time input variable that will go from 0 to 1.<br>
+<br>
+
+<tt>
+&nbsp;&nbsp;length = 10<br> 
+&nbsp;&nbsp;x = 0<br>
+&nbsp;&nbsp;y = 0<br>
+&nbsp;&nbsp;z = t * length<br>
+</tt>
+
+<br>
+<br>
+
+Example 2: The following example will create three thirds of a circle (270 degrees) with a radius of 10 meters. <b>sin</b>, <b>cos</b> are built-in functions, <b>pi</b> is a built-in constant.<br><br>
+<tt>
+&nbsp;&nbsp;radius = 10<br>
+&nbsp;&nbsp;angle = 270<br>
+&nbsp;&nbsp;rad = t * angle / 180 * pi<br>
+&nbsp;&nbsp;x = radius * sin(rad)<br>
+&nbsp;&nbsp;z = radius * cos(rad)<br>
+</tt>
+
+<br>
+<br>
+<hr>
+
+<a name="developmentenvironment"></a>
+<h3>Development Environment</h3>
+
+<h4>New</h4>
+Starts a blank formula.
+<br>
+<br>
+
+<h4>Open</h4>
+Opens an existing formula and its settings from a .nl2formelem file.
+<br>
+<br>
+
+<h4>Save</h4>
+Saves the current formula and settings to a .nl2formelem file using the file name from the last <b>Save As</b> command.
+<br>
+<br>
+
+<h4>Save As</h4>
+Saves the current formula and settings to a new .nl2formelem file.
+<br>
+<br>
+
+<h4>Help</h4>
+Opens this help window
+<br>
+<br>
+
+<h4>Wizard</h4>
+Opens the <a href="#wizardsetup">Wizard Setup</a> for creating or changing Wizard questions.
+<br>
+<br>
+
+<h4>Create</h4>
+Creates an element (series of vertices and roll points) inside the editor. An active coaster needs to be present inside the park.
+<br>
+<br>
+
+<h4>Cancel</h4>
+Closes the development environment
+<br>
+<br>
+
+<h4>Number of Roll Points</h4>
+The number of roll points that will be created along the element. The minimum is two roll points(one point at the beginning and one at the end).
+<br>
+<br>
+
+<h4>Formula</h4>
+The text area used to program the lines of formulas.
+<br>
+<br>
+
+<h4>Line</h4>
+The current line of the cursor inside the <b>formula text area</b>. This may help to identify the location of syntax errors.
+
+<br>
+<br>
+<hr>
+
+<a name="language"></a>
+<h3>Language</h3>
+
+<h4>Core Functionality</h4>
+<table width="100%" border="1" cellspacing="1" cellpadding="2">
+  <tr>
+    <td><tt>
+      =&nbsp;&nbsp;&nbsp;Assign value to variable<br>
+      +&nbsp;&nbsp;&nbsp;Addition<br>
+      -&nbsp;&nbsp;&nbsp;Subtraction (Or denote negative value)<br>
+      *&nbsp;&nbsp;&nbsp;Multiplication<br>
+      /&nbsp;&nbsp;&nbsp;Division<br>
+      ;&nbsp;&nbsp;&nbsp;Comment<br>
+      <br>
+      Switch ( X ) {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;case [ Min, Max ] {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;; will be executed if Min &lt;= X &lt;= Max.<br> 
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;case ] Min, Max [ {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;; will be executed if Min &lt; X &lt; Max.<br> 
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;case ] Min, Max ] {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;; will be executed if Min &lt; X &lt;= Max.<br> 
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;case [ Min, Max [ {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;; will be executed if Min &lt;= X &lt; Max.<br> 
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;case [ Val ] {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;; will be executed if X = Val.<br> 
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;else {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;; optional else branch, will be executed if no other case matches.<br> 
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+      }</tt>
+    </td>
+  </tr>
+</table>
+<br>
+<h4>Reserved Variables</h4>
+<table width="100%" border="1" cellspacing="1" cellpadding="2">
+  <tr>
+    <td><tt>
+      T&nbsp;&nbsp;= Loop Time at element (0..1) <i>Input variable</i><br>
+      X&nbsp;&nbsp;= Plot Position X (meters) at Current Time <i>Output variable</i><br>
+      Y&nbsp;&nbsp;= Plot Position Y (meters)  at Current Time <i>Output variable</i><br>
+      Z&nbsp;&nbsp;= Plot Position Z (meters)  at Current Time <i>Output variable</i><br>
+      B&nbsp;&nbsp;= Banking (radians) at Current Time <i>Output variable</i><br>
+      VertRoll&nbsp;&nbsp;= Banking Type (set to 0 for horizontal roll, set to &lt;&gt;0 for vertical roll) <i>Output variable</i><br>
+      </tt>
+    </td>
+  </tr>
+</table>
+<br>
+<h4>Constant Variables</h4>
+<table width="100%" border="1" cellspacing="1" cellpadding="2">
+  <tr>
+    <td><tt>
+      Pi&nbsp;&nbsp;= 3.14159265358979323846<br>
+      Eg&nbsp;&nbsp;= 9.81 (m/s) <i>Earth Gravity</i><br>
+      </tt>
+    </td>
+  </tr>
+</table>
+<br>
+<h4>Functions</h4>
+<table width="100%" border="1" cellspacing="1" cellpadding="2">
+  <tr>
+    <td>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr><td width="190"><tt>Sin( Val )</tt></td><td><tt>Sine of Val using radians</tt></td></tr>
+        <tr><td><tt>Cos( Val )</tt></td><td><tt>Cosine of Val using radians</tt></td></tr>
+        <tr><td><tt>Tan( Val )</tt></td><td><tt>Tangent of Val using radians</tt></td></tr>
+        <tr><td><tt>ASin( Val )</tt></td><td><tt>Arcsine of Val</tt></td></tr>
+        <tr><td><tt>ACos( Val )</tt></td><td><tt>Arccosine of Val</tt></td></tr>
+        <tr><td><tt>ATan( Val )</tt></td><td><tt>Arctangent of Val</tt></td></tr>
+        <tr><td><tt>ATan2( Val1, Val2 )</tt></td><td><tt>Arctangent of Val1/Val2</tt></td></tr>
+        <tr><td><tt>Abs( Val )</tt></td><td><tt>Absolute Value of Val</tt></td></tr>
+        <tr><td><tt>Int( Val )</tt></td><td><tt>Integer Value of Val</tt></td></tr>
+        <tr><td><tt>Rnd( Val )</tt></td><td><tt>Random Value Between 0 and Val</tt></td></tr>
+        <tr><td><tt>Sign( Val )</tt></td><td><tt>-1 for Val&lt;0; 0 for Val=0; +1 for Val&gt;0</tt></td></tr>
+        <tr><td><tt>Sqrt( Val )</tt></td><td><tt>Square Root of Val</tt></td></tr>
+        <tr><td><tt>Pwr( Val1, Val2 )</tt></td><td><tt>Value of Val1 to the Power of Val2</tt></td></tr>
+        <tr><td><tt>Log( Val )</tt></td><td><tt>Natural logarithm of Val</tt></td></tr>
+        <tr><td><tt>Min( Val1, Val2 )</tt></td><td><tt>Returns Smaller Value of Either Val1 or Val2</tt></td></tr>
+        <tr><td><tt>Max( Val1, Val2 )</tt></td><td><tt>Returns Larger Value of Either Val1 or Val2</tt></td></tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<br>
+<br>
+
+<hr>
+
+<a name="wizardsetup"></a>
+<h3>Wizard Setup</h3>
+
+The Wizard setup allows creation and parameterization of questions that will be asked when the element will be selected from the <b>Add Element</b> option on the <b>Track Tab</b> inside the editor.
+<br>
+<br>
+
+<h4>Name</h4>
+Set a name that will be displayed when the element will be loaded.
+<br>
+<br>
+
+<h4>Set Preview</h4>
+Set the preview thumbnail picture that will be displayed on the <a href="filebrowser.html">File Browser</a>. The image will be embedded inside the .nl2formelem file.
+<br>
+<br>
+
+<h4>Variables</h4>
+Lists all variables used in the formula element program.
+<br>
+<br>
+
+<h4>Questions</h4>
+List of questions that will get asked. <b>[ &gt; ]</b> can be used to create a question from a selected variable. <b>[ &lt; ]</b> will remove a question. The currently selected question can be parameterized using the following settings:
+<br>
+<br>
+
+<h4>Brief Description</h4>
+Short description of the current question that will get asked.
+<br>
+<br>
+
+<h4>Detailed Description</h4>
+Long description of the current question that will get asked.
+<br>
+<br>
+
+<h4>Minimum Value</h4>
+The minimum value the user can enter.
+<br>
+<br>
+
+<h4>Maximum Value</h4>
+The maximum value the user can enter.
+<br>
+<br>
+
+<h4>Default Value</h4>
+The default value of the variable.
+<br>
+<br>
+
+<h4>Allow Decial Values</h4>
+When not selected, the user can only enter integer numbers.
+<br>
+<br>
+
+<h4>Allow Value of Zero</h4>
+When not selected, the user cannot enter '0', even when it is in between the range of minimum and maximum.
+<br>
+<br>
+
+<h4>Unit</h4>
+Select a unit that will be displayed. The 'converted' options will automatically convert the entered values depending on the selected Unit System (imperial or metric).
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+#pragma once
+
+namespace nolimits {
+
+inline constexpr char revision_text[] = "@NL2_REVISION@";
+
+}

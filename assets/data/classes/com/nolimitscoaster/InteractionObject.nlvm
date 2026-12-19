@@ -1,0 +1,174 @@
+package com.nolimitscoaster;
+
+/**
+ * This class is part of the cursor system.
+ * It allows for user interaction using the mouse, game controller, and VR motion controllers.
+ * @since 2.6.4.0
+ */
+public final class InteractionObject extends Entity
+{
+  // package private
+  InteractionObject(int eType)
+  {
+    // no id yet
+    super(0);
+    m_eType = eType;
+    m_bActive = true;
+    m_bEnabled = true;
+  }
+  
+  /**
+   * Creates a simple detectable button region, that has the shape of a sphere.
+   * The position and radius properties are used to define the location and size of the sphere.
+   * @return the interaction object handle.
+   */
+  public static final InteractionObject createSimpleButton()
+  {
+    if (NoLimits.getSimulator() != null)
+    {
+      int eType = E_TYPE_BUTTON;
+      InteractionObject obj = new InteractionObject(eType);
+      int id = internCreateInteractionObject(obj, eType);
+      if (id != 0)
+      {
+        obj.setEntityIds(id, 0);
+        return obj;
+      }
+    }
+    return null;  
+  }
+
+  /**
+   * Registers a callback interface for simple action events.
+   * The registered callback listener will be called whenever the user presses the interaction object.
+   * @param listener The callback listener to be registered, must not be null
+   */
+  public final void addActionListener(InteractionActionListener listener)
+  {
+    if (listener == null)
+    {
+      System.throwRuntimeException("IllegalArgumentException: listener must not be null"); 
+    }
+    
+    if (ms_aHandler == null)
+    {
+      ms_aHandler = new InteractionObjectHandler();
+    }
+    ms_aHandler.addObj(this);    
+    
+    if (m_aActionListeners == null)
+    {
+      m_aActionListeners = new FrameListenerManager();
+    }
+    m_aActionListeners.addListener(listener);
+  }
+
+  /**
+   * Removes a listener callback interface that was previously registered with addActionListener
+   * @param listener The listener to be removed
+   */  
+  public final void removeActionListener(InteractionActionListener listener)
+  {
+    if ((listener != null) && (m_aActionListeners != null))
+    {
+      m_aActionListeners.removeListener(listener);
+      if (m_aActionListeners.isEmpty())
+      {
+        m_aActionListeners = null;
+        ms_aHandler.removeObj(this);
+      }
+    }
+  }
+
+
+  void checkInteractionAction()
+  {
+    bool bAction = internConsumeActionEvent(getEntityId());
+    if (bAction)
+    {    
+      nlvm.util.Vector listeners = m_aActionListeners != null ? m_aActionListeners.getRegisteredObjectsFromOnNextFrame() : null;
+      if (listeners != null)
+      {   
+        int c = listeners.size();
+        for (int i=c-1; i>=0; --i)
+        {
+          InteractionActionListener listener = (InteractionActionListener) listeners.elementAt(i);
+          // check if still present in current listeners
+          if ((m_aActionListeners != null) && m_aActionListeners.contains(listener))
+          {
+            listener.onInteractionAction(this);
+          }
+        }
+      }
+    }
+  }  
+  
+  /**
+   * Sets the position of the interaction object.
+   * @param pos The position in absolute world coordinates
+   */  
+  public final native void setPosition(nlvm.math3d.Vector3f pos);
+  
+  /**
+   * Sets the radius of the detection sphere.
+   * @param radius The radius of the detection sphere in meters
+   */  
+  public final native void setRadius(float radius);
+
+  /**
+   * Sets if the interaction object should be active and in use by the cursor system.
+   * A deactivated interaction object is excluded from further processing by the cursor system.
+   * @param active false when the interaction object should be omitted by the cursor system, or true (default) for normal processing.
+   */
+  public final native void setActive(bool active);
+  
+  /**
+   * Returns the current activation state. After creation, the interaction object is active by default.
+   * @return current activation state.
+   */  
+  public final bool isActive() { return m_bActive; }
+  
+  /**
+   * Sets if the interaction object should be shown as enabled to the user.
+   * An enabled interaction object will be indicated by some green cursor or clickable hand to the user, and it can be interacted with by the user.
+   * Disabled interaction objects will be indicated by some red cursor or no indication at all, and cannot be interacted with by the user.
+   * setProcessActionEventsWhenDisabled can be used to allow interaction with the object by the user, even when it is disabled.
+   * @param enable false when the interaction object should not be interacted with by the user, or true for normal interaction.
+   */  
+  public final native void setEnabled(bool enable);
+  
+  /**
+   * Returns the current enable state. After creation, the interaction object is enabled by default.
+   * @return current enable state.
+   */
+  public final bool isEnabled() { return m_bEnabled; }
+  
+  /**
+   * Checks if the user's cursor is currently hovering over this object.
+   * When the cursor is hovering over an object, the cursor is indicated as a green or red dot, or by a clickable hand.
+   * @return true when cursor is hovering over this object or false otherwise
+   * @since 2.6.8.2
+   */  
+  public final native bool isCursorHovering();
+  
+  /**
+   * Sets if it should be possible to interact with the object by the user, even when it is in the disabled state.
+   * This allows to receive action events even when the object is indicated as disabled to the user.
+   * @param b true when action events should be sent, even when disabled, or false (default).
+   */  
+  public final native void setProcessActionEventsWhenDisabled(bool b);
+  
+  private static InteractionObjectHandler ms_aHandler;
+  
+  private static final native int internCreateInteractionObject(InteractionObject obj, int eType);
+  static final native bool internMayHaveActionEvents();
+  private static final native bool internConsumeActionEvent(int entityId);
+  
+  private int m_eType;
+  private bool m_bActive;  // will be accessed by native
+  private bool m_bEnabled;  // will be accessed by native
+  
+  private static final int E_TYPE_BUTTON = 1;
+
+  private FrameListenerManager m_aActionListeners;
+}

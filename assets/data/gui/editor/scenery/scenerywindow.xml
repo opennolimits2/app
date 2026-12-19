@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Scenery" contentx="1846" contenty="480" contentwidth="148" contentheight="569" closeable="false" resizable="false" moveable="false" border="false" basewindow="true" alphachannel="false" fading="false" alwaysactive="true" shadow="false" centered="false">
+      <views>
+        <view type="scrollview" x="0" y="0" w="148" h="569" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+          <view type="view" preferredheight="600" x="0" y="0" w="132" h="570" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="buttonview" x="10" y="10" w="112" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="10" stickybottomborder="0">
+              <tooltip>Reload the selected scene object instances (usefull when the 3d model, textures or materials were changed)</tooltip>
+              <title>Reload</title>
+              <event baseid="edit.scenery.reload"/>
+            </view>
+            <view type="buttonview" x="10" y="40" w="112" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="40" stickybottomborder="0">
+              <tooltip>Open the scene object instance property window</tooltip>
+              <title>Show Properties</title>
+              <event baseid="edit.scenery.properties"/>
+            </view>
+            <view type="buttonview" x="10" y="70" w="112" stickyleft="true" stickyright="true" stickytop="true" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="70" stickybottomborder="0">
+              <tooltip>Show the overview tree of all scene objects and instances in the park</tooltip>
+              <title>Show Overview</title>
+              <event baseid="showoverview.button"/>
+            </view>
+            <view type="buttonview" x="10" y="120" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="130" stickybottomborder="0">
+              <tooltip>Open the built-in NL2SceneObject file editor</tooltip>
+              <title>NL2SCO Editor...</title>
+              <event baseid="edit.scenery.nl2scoeditor"/>
+            </view>
+            <view type="buttonview" x="10" y="150" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="160" stickybottomborder="0">
+              <tooltip>Open the built-in NL2Material editor</tooltip>
+              <title>NL2MAT Editor...</title>
+              <event baseid="edit.scenery.nl2mateditor"/>
+            </view>
+            <view type="buttonview" x="10" y="180" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="180" stickybottomborder="0">
+              <tooltip>Special editor for creating animated textures with light bulbs</tooltip>
+              <title>Light Patterns...</title>
+              <event baseid="edit.scenery.lightpatterncreator"/>
+            </view>
+            <view type="buttonview" x="10" y="230" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="240" stickybottomborder="0">
+              <tooltip>Choose a scene object from the library (after choosing, new instances then can be added using Add Object)</tooltip>
+              <title>Choose...</title>
+              <event baseid="edit.scenery.choose"/>
+            </view>
+            <view type="buttonview" x="10" y="260" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="240" stickybottomborder="0">
+              <tooltip>Choose a scene object from a currently selected instance (after choosing, new instances then can be added using Add Object)</tooltip>
+              <title>Choose from Sel.</title>
+              <event baseid="edit.scenery.choosefromselected"/>
+            </view>
+            <view type="textfieldview" readonly="true" border="true" alignright="false" x="10" y="290" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="270" stickybottomborder="0">
+              <tooltip>Shows the path of the currently chosen scene object</tooltip>
+              <event baseid="edit.scenery.curobj.textfield"/>
+            </view>
+            <view type="borderview" borderstyle="normal" x="12" y="320" w="108" h="93" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="12" stickyrightborder="12" stickytopborder="300" stickybottomborder="0">
+              <view type="imageview" x="0" y="0" w="104" h="90" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="edit.scenery.curobj.image"/>
+              </view>
+            </view>
+            <view type="checkboxview" nofocusonclick="true" x="15" y="430" w="97">
+              <tooltip>When enabled, new objects will be placed and rotated on the detected plane at the mouse cursor</tooltip>
+              <title>Add On Plane</title>
+              <event baseid="edit.scenery.addonplane.checkbox"/>
+            </view>
+            <view type="horizontallineview" x="6" y="460" w="120" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="6" stickyrightborder="6" stickytopborder="410" stickybottomborder="0"/>
+            <view type="toolbuttonview" x="10" y="480" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="430" stickybottomborder="0">
+              <event baseid="edit.mode.selectmodify"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="510" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="460" stickybottomborder="0">
+              <tooltip>Edit mode for rotating objects</tooltip>
+              <title>Rotate</title>
+              <event baseid="edit.mode.rotate"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="540" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="490" stickybottomborder="0">
+              <tooltip>Edit mode for adding scene object instances</tooltip>
+              <title>Add Object</title>
+              <event baseid="edit.mode.addscenery"/>
+            </view>
+            <view type="toolbuttonview" x="10" y="570" w="112" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="10" stickyrightborder="10" stickytopborder="520" stickybottomborder="0">
+              <tooltip>Edit mode for adding scene objects by mouse click that were previously defined using &apos;Copy&apos;</tooltip>
+              <title>Click Paste</title>
+              <event baseid="edit.mode.clickpaste"/>
+            </view>
+          </view>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

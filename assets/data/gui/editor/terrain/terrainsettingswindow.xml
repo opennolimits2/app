@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Terrain Settings" contentx="1656" contenty="560" contentwidth="528" contentheight="409" closeable="true" resizable="false" moveable="true" border="true" shadow="true" centered="false">
+      <views>
+        <view type="tabview" taboffsetx="0" x="10" y="10" w="508" h="359" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="10" stickyrightborder="10" stickytopborder="10" stickybottomborder="40">
+          <view type="view" x="0" y="0" w="504" h="323" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="labelview" halign="left" valign="top" x="12" y="12" w="59" h="13">
+              <title>Layer List:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="272" y="12" w="103" h="13">
+              <title>Layer Description:</title>
+            </view>
+            <view type="borderview" borderstyle="normal" x="10" y="30" w="250" h="225">
+              <view type="scrollview" x="0" y="0" w="246" h="222" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="listview" wideselection="true" selectmode="single" eleminsettop="1" eleminsetbottom="1" eleminsetleft="1" eleminsetright="1" x="0" y="0" w="246" h="222">
+                  <event baseid="layerlist"/>
+                </view>
+              </view>
+            </view>
+            <view type="borderview" borderstyle="normal" x="270" y="30" w="224" h="120" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="270" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <view type="scrollview" x="0" y="0" w="220" h="117" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="textfieldview" readonly="true" border="false" alignright="false" multiline="true" autowrap="false" x="0" y="0" w="220" h="117">
+                  <event baseid="layerdescription.textfield"/>
+                </view>
+              </view>
+            </view>
+            <view type="buttonview" x="304" y="200" w="85">
+              <tooltip>Load a setup from a file</tooltip>
+              <title>Load Setup</title>
+              <event baseid="loadlayerssetup.button"/>
+            </view>
+            <view type="buttonview" x="404" y="200" w="85">
+              <tooltip>Load a layer from a file and replaces the selected layer</tooltip>
+              <title>Load Layer</title>
+              <event baseid="loadlayer.button"/>
+            </view>
+            <view type="buttonview" x="304" y="230" w="85">
+              <tooltip>Save the current setup to a file</tooltip>
+              <title>Save Setup</title>
+              <event baseid="savelayerssetup.button"/>
+            </view>
+            <view type="buttonview" x="404" y="230" w="85">
+              <tooltip>Save the selected layer to a file</tooltip>
+              <title>Save Layer</title>
+              <event baseid="savelayer.button"/>
+            </view>
+            <view type="buttonview" x="10" y="260" w="30">
+              <tooltip>Add a new terrain layer</tooltip>
+              <title>+</title>
+              <event baseid="addlayer.button"/>
+            </view>
+            <view type="buttonview" x="45" y="260" w="30">
+              <tooltip>Remove existing terrain layer</tooltip>
+              <title>-</title>
+              <event baseid="removelayer.button"/>
+            </view>
+            <view type="buttonview" x="80" y="260" w="35">
+              <tooltip>Move the terrain layer up in the list (the autopaint priority is affected by the order of the layers)</tooltip>
+              <title>Up</title>
+              <event baseid="layerup.button"/>
+            </view>
+            <view type="buttonview" x="120" y="260" w="40">
+              <tooltip>Move the terrain layer down in the list (the autopaint priority is affected by the order of the layers)</tooltip>
+              <title>Down</title>
+              <event baseid="layerdown.button"/>
+            </view>
+            <view type="buttonview" x="165" y="260" w="60">
+              <tooltip>Open the terrain layer settings for the selected layer</tooltip>
+              <title>Settings</title>
+              <event baseid="layersettings.button"/>
+            </view>
+            <title>Layers</title>
+          </view>
+          <view type="view" x="0" y="0" w="504" h="323" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="80" y="20">
+              <tooltip>The density of the water (using the exponential^2 fog model)</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="waterdensity.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="24" y="22" w="46" h="13">
+              <title>Density:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="150" y="22" w="35" h="13">
+              <title>(Exp2)</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="80" y="50" w="304" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="80" stickyrightborder="120" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the diffuse water texture</tooltip>
+              <event baseid="watertexture.textfield"/>
+            </view>
+            <view type="buttonview" x="389" y="50" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="80" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the diffuse water texture file</tooltip>
+              <title>...</title>
+              <event baseid="watertexturebrowse.button"/>
+            </view>
+            <view type="borderview" borderstyle="normal" x="434" y="50" w="60" h="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <view type="imageview" x="0" y="0" w="56" h="57" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="watertexture.image"/>
+              </view>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="24" y="52" w="46" h="13">
+              <title>Texture:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="110" y="80">
+              <tooltip>The water texture repeats (per distance)</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="watertexturesize.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="27" y="82" w="73" h="13">
+              <title>Texture Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="180" y="82" w="21" h="13">
+              <title>unit</title>
+              <event baseid="watertexturesizeunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="80" y="120" w="304" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="80" stickyrightborder="120" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The file path of the bump texture</tooltip>
+              <event baseid="waterbumptexture.textfield"/>
+            </view>
+            <view type="buttonview" x="389" y="120" w="35" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="80" stickytopborder="0" stickybottomborder="0">
+              <tooltip>Select the water bump texture file</tooltip>
+              <title>...</title>
+              <event baseid="waterbumpbrowse.button"/>
+            </view>
+            <view type="borderview" borderstyle="normal" x="434" y="120" w="60" h="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+              <view type="imageview" x="0" y="0" w="56" h="57" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <event baseid="waterbump.image"/>
+              </view>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="8" y="122" w="62" h="13">
+              <title>Bumpmap:</title>
+            </view>
+            <view type="radiobuttongroupview" x="100" y="140" w="100" h="100">
+              <view type="radiobuttonview" x="10" y="10" w="87" h="16">
+                <tooltip>The bump texture is a normal map (RGB corresponds to XYZ from -1 to +1)</tooltip>
+                <title>Normal Map</title>
+              </view>
+              <view type="radiobuttonview" x="10" y="30" w="82" h="16">
+                <tooltip>The bump texture is a height map (luminosity corresponds to height values)</tooltip>
+                <title>Height Map</title>
+              </view>
+              <event baseid="waterbumpmode.radiogroup"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="240" y="170">
+              <tooltip>Controls the maximum slope of two neighboring pixels</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="waterheightmapscale.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="195" y="172" w="35" h="13">
+              <title>Scale:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="110" y="200">
+              <tooltip>The water bump texture repeats (per distance)</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="waterbumptexturesize.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="27" y="202" w="73" h="13">
+              <title>Texture Size:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="180" y="202" w="21" h="13">
+              <title>unit</title>
+              <event baseid="waterbumptexturesizeunit.label"/>
+            </view>
+            <view type="buttonview" x="399" y="249" w="85" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="20" stickytopborder="0" stickybottomborder="50">
+              <tooltip>Load a water setup from a file</tooltip>
+              <title>Load Setup</title>
+              <event baseid="loadwatersetup.button"/>
+            </view>
+            <view type="sliderview" x="105" y="250">
+              <tooltip>The reflection intensity of the water</tooltip>
+              <event baseid="waterreflection.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="11" y="252" w="59" h="13">
+              <title>Reflection:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="80" y="252" w="17" h="13">
+              <title>Off</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="220" y="252" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <view type="buttonview" x="399" y="279" w="85" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="20" stickytopborder="0" stickybottomborder="20">
+              <tooltip>Save the current water setup to a file</tooltip>
+              <title>Save Setup</title>
+              <event baseid="savewatersetup.button"/>
+            </view>
+            <view type="sliderview" x="105" y="280">
+              <tooltip>The wave intensity</tooltip>
+              <event baseid="waterwaves.slider"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="30" y="282" w="40" h="13">
+              <title>Waves:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="80" y="282" w="17" h="13">
+              <title>Off</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="220" y="282" w="22" h="13">
+              <title>Max</title>
+            </view>
+            <title>Water</title>
+          </view>
+        </view>
+        <view type="buttonview" x="348" y="375" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="100" stickytopborder="0" stickybottomborder="10" default="true">
+          <title>OK</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="buttonview" x="438" y="375" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="10">
+          <title>Cancel</title>
+          <event baseid="gui.cancel"/>
+        </view>
+        <view type="buttonview" x="258" y="375" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="190" stickytopborder="0" stickybottomborder="10">
+          <title>Help</title>
+          <event baseid="gui.help"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

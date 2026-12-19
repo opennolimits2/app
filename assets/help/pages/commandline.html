@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Command Line Parameters</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<br>
+<br>
+<h2>Command Line Parameters</h2>
+Some options and modes can only be accessed by starting the application using optional command line parameters. They are typically set by adding them to the short cut of the Open NoLimits 2 application or by adding them to the command that starts the program in a terminal.
+<br>
+<ul>
+  <li><a href="#howto">How to add a command line parameter</a></li>
+  <li><a href="#timedemo">Time Demo Mode</a></li>
+  <li><a href="#renderer">Renderer Selection</a></li>
+  <li><a href="#vr">Virtual Reality</a></li>
+  <li><a href="#stereo3d">Stereo 3D Mode</a></li>
+  <li><a href="#multigpu">Multi-GPU Optimizations</a></li>
+  <li><a href="#telemetry">Telemetry Server</a></li>
+  <li><a href="#openpark">Open Park</a></li>
+  <li><a href="#developer">Developer Mode</a></li>
+  <li><a href="#fontrendering">Font Rendering</a></li>
+  <li><a href="#nativeconsole">Native Console</a></li>  
+</ul>
+<hr>
+<a name="howto"></a>
+<h3>How to add a command line parameter</h3>
+<h4>Windows</h4>
+<h5>Step 1</h5>
+Right click the desktop icon of Open NoLimits 2, and click on <i>Properties</i>
+<h5>Step 2</h5>
+Add the parameter at the end of the <i>Target</i> field, prepended with a space, e.g. '<tt>"C:\Program Files\NoLimits 2\64bit\nolimits2app.exe" --telemetry</tt>' (Do not include the ' character). Multiple parameters can be added by separating them with spaces.
+<h4>macOS and Linux</h4>
+Start the program from a terminal and add the parameters after the program name, separated by spaces, e.g. '<tt>--telemetry --openpark parks/Hybris/Hybris.nl2park</tt>'.
+<br>
+<br>
+<hr>
+<a name="timedemo"></a>
+<h3>Time Demo Mode</h3>
+<i>Command Line Parameter:</i> <b>--timedemo</b>, or <b>-t</b><br>
+Will start the application in time demo mode. In time demo mode, the loaded park will run for 3 minutes and show information about average framerate and total frames rendererd. Also mouse and keyboard input and random features will be disabled. This can be used for testing performance.
+<br>
+<br>
+<hr>
+<a name="renderer"></a>
+<h3>Renderer Selection</h3>
+OpenGL is the only renderer.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--opengl</b><br>
+Selects the OpenGL renderer.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--d3d11</b><br>
+Selects the Direct3D 11 renderer (Windows only).
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--vulkan</b><br>
+Selects the experimental Vulkan renderer.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--d3d9</b><br>
+This parameter is still accepted, but has no effect.
+<br>
+<br>
+<hr>
+<a name="vr"></a>
+<h3>Virtual Reality</h3>
+The following parameters control how virtual reality devices and APIs will be detected. Only one parameter should be specified at any time. If no parameter is specified, the OculusVR and OpenVR APIs are used to auto detect if a VR device is present. If yes, a message box will be shown to ask the user if VR mode should be used or not. If both OculusVR and OpenVR are present at the same time, the OculusVR API will have higher priority.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--vr</b><br>
+Will automatically enable the VR mode when a VR device is detected.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--novr</b><br>
+Will never use the VR mode even when a VR device is available.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--oculusvr</b><br>
+Will automatically enable the OculusVR mode when an OculusVR device is detected.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--openvr</b><br>
+Will automatically enable the OpenVR/SteamVR mode when an OpenVR/SteamVR device is detected.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--openxr</b><br>
+Will automatically enable the OpenXR mode when an OpenXR device is available (experimental!).
+<br>
+<br>
+<hr>
+<a name="stereo3d"></a>
+<h3>Stereo 3D Mode</h3>
+<i>Command Line Parameter:</i> <b>--stereo3d</b><br>
+Will start the application in stereo 3D mode. In stereo 3D mode, the scene is rendered twice for left and right eye. Enable 3D-Mode (Side-by-Side left/right) on your TV to enjoy Open NoLimits 2 with stereo glasses. The field of view has a dramatical effect on the depth perception and can be controlled with the <a href="play.html#viewpanel">view&nbsp;panel</a>. It typically only makes sense to use the stereo mode in fullscreen mode. Some TVs also require the fullscreen mode to be 1920x1080 (Full HD) resolution only.<br><br>(Note that in stereo mode, some options like video capturing or taking screenshots or the editor are not available.)
+<br>
+<br>
+<hr>
+<a name="multigpu"></a>
+<h3>Multi-GPU Optimizations</h3>
+Typically the application will automatically detect if multiple GPUs (SLI or CrossFire) are in use and will enable special optimizations accordingly. Sometimes it may make sense to manually enable or disable the detection in order to prevent crashes or driver bugs.<br><br>
+<i>Command Line Parameter:</i> <b>--multigpu</b><br>
+<br>
+Will force the use of multi-GPU optimizations. These optimazations will be used even when no multi-GPUs were detected.<br>
+<br>
+<i>Command Line Parameter:</i> <b>--nomultigpudetection</b><br>
+<br>
+Will prevent the application from automatically detecting multiple GPUs.<br>
+<br>
+<br>
+<hr>
+<a name="telemetry"></a>
+<h3>Telemetry Server</h3>
+<i>Command Line Parameter:</i> <b>--telemetry</b><br>
+<br>
+Will start the application with the telemetry server enabled. If not used, the telemetry server will be disabled.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--telemetryport=<i>&lt;port&gt;</i></b> <i>E.g.' --telemetryport=15152'</i><br>
+<br>
+Can be used to override the default telemetry server port. If not used, the default telemetry server port 15151 will be used.
+<br>
+<br>
+<hr>
+<a name="openpark"></a>
+<h3>Open Park</h3>
+<i>Command Line Parameter:</i> <b>--openpark</b> <i>&lt;parkfilename&gt;</i> <i>E.g.' --openpark intern:parks\Hybris\Hybris.nl2park '</i><br>
+<br>
+Will automatically load a specific park file after starting the application. Three types of paths can be used: a) internal paths (see example above), b) absolute file paths (e.g. "c:\my parks\my great park.nl2park"), c) relative paths (which are relative to the current folder). Backslashes '\' or forward slashes '/' can be used for the path delimiter.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--openpaused</b><br>
+<br>
+Can be used together with the --openpark command line option in order to open a park in paused state. Usefull when combined with the telemetry interface to unpause the park.
+<br>
+<br>
+<hr>
+<a name="developer"></a>
+<h3>Developer Mode</h3>
+<i>Command Line Parameter:</i> <b>--dev</b><br>
+<br>
+Will switch on the developer mode. The developer mode shows additional developer functions, for example a developer menu in the editor. No key is needed.
+<br>
+<br>
+<i>Command Line Parameter:</i> <b>--openglchecktextureerror</b><br>
+<br>
+Only has an effect together with <b>--dev</b>. Will check for OpenGL errors when textures are created.
+<br>
+<br>
+<hr>
+<a name="fontrendering"></a>
+<h3>Font Rendering</h3>
+<i>Command Line Parameter:</i> <b>--nodirectwrite</b><br>
+<br>
+When this parameter is used on Windows systems, a fail-safe font rendering method will be used instead of DirectWrite. On Windows systems, by default the DirectWrite API will be used for font rendering. 
+<br>
+<br>
+<hr>
+<a name="nativeconsole"></a>
+<h3>Native Console</h3>
+<i>Command Line Parameter:</i> <b>--nonativeconsole</b><br>
+<br>
+This parameter will hide the native console when the application will be started. This can be used to streamline and speed up the application start. 
+<br>
+<br>
+
+
+</body>
+</html>

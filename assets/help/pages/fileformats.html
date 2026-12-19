@@ -1,0 +1,321 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>File Formats</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<br>
+<br>
+<h2>File Formats</h2>
+<ul>
+  <li><a href="#nl2park">NL2PARK</a></li>
+  <li><a href="#nl2pkg">NL2PKG</a></li>
+  <li><a href="#nlp">NLP</a></li>
+  <li><a href="#nl2elem">NL2ELEM</a></li>
+  <li><a href="#nl2formelem">NL2FORMELEM</a></li>
+  <li><a href="#nl2terrainlayers">NL2TERRAINLAYERS</a></li>
+  <li><a href="#nl2terrainlayer">NL2TERRAINLAYER</a></li>
+  <li><a href="#nl2terrainwater">NL2TERRAINWATER</a></li>
+  <li><a href="#nl2sco">NL2SCO</a></li>
+  <li><a href="#nl2mat">NL2MAT</a></li>
+  <li><a href="#nl2env">NL2ENV</a></li>
+  <li><a href="#nl2ovl">NL2OVL</a></li>
+  <li><a href="#nl2bgp">NL2BGP</a></li>
+  <li><a href="#nl2fvd">NL2FVD</a></li>
+  <li><a href="#nl2script">NL2SCRIPT</a></li>
+  <li><a href="#nlvm">NLVM</a></li>
+  <li><a href="#nl2altpac">NL2ALTPAC</a></li>
+  <li><a href="#csvspline">CSV (Spline Import/Export)</a></li>
+  <li><a href="#xmlsupports">XML (Supports Import/Export)</a></li>
+  <li><a href="#xmlscenery">XML (Scenery Import/Export)</a></li>
+  <li><a href="#coasterstyleids">Coaster Style IDs</a></li>
+</ul>
+<hr>
+<a name="nl2park"></a>
+<h3>NL2PARK</h3>
+<i>The NoLimits 2 Park File</i><br><br>File extension: <b>.nl2park</b><br>
+<br> A binary format that stores coasters, terrain and scenery information. Scenery objects, terrain textures, scripts, sounds and the preview picture are referenced by relative file paths. The exact structure of this file format is not public and may change in the future.
+<br>
+<br>
+<hr>
+<a name="nl2pkg"></a>
+<h3>NL2PKG</h3>
+<i>The NoLimits 2 Package File</i><br><br>File extension: <b>.nl2pkg</b><br><br>
+ A binary format (ZIP compatible) that stores an NL2PARK file and additional files referenced by the NL2PARK file. The index.xml file inside the package contains information usefull for analysing the content of the package file.
+The index file contains a copy of the park description and contains a link to the park's preview image. The preview image is either a png or jpg file and is stored inside the package file.
+Packages are not encrypted. Password protected packages made with the original NoLimits 2 can not be opened.
+<br>
+<br>
+<table border="1" cellpadding="5">
+<tr><td width="120"><b>Tags inside index.xml</b></td><td><b>Meaning</b></td></tr>
+<tr><td><tt>filesprefix</tt></td><td>The path prefix of all files inside the package</td></tr>
+<tr><td><tt>parkfile</tt></td><td>The path to the park file (without the prefix) inside the package</td></tr>
+<tr><td><tt>previewimage</tt></td><td>The path to the preview image (without the prefix) inside the package. Might be empty when there is no preview image.</td></tr>
+<tr><td><tt>author</tt></td><td>The author of the park as specified in the park file. Might be empty.</td></tr>
+<tr><td><tt>description</tt></td><td>The description of the park as specified in the park file. Might be empty.</td></tr>
+<tr><td><tt>encrypted</tt></td><td>Only found in packages of the original NoLimits 2 (true: password protected package). Packages with this tag set to true are rejected as invalid. Not written anymore.</td></tr>
+</table>
+<br>
+<br>
+<hr>
+<a name="nlp"></a>
+<h3>NLP</h3>
+<i>The Data Package File</i><br><br>File extension: <b>.nlp</b><br><br>
+ A plain ZIP archive that stores game data files such as models, textures, shaders and GUI layout files. The packages are put into the <i>data</i> folder of the program, which also accepts <i>.zip</i> and <i>.nl2pkg</i> files. If several packages contain the same file, the package with the highest number in its name wins (e.g. data2700.nlp over data2681.nlp). Loose files inside the <i>data</i> folder always win over files inside packages. The old encrypted package types <i>.nlpx</i> and <i>.nlpz</i> and the encrypted image types <i>.tgx</i> and <i>.jpx</i> are not supported anymore.
+<br>
+<br>
+<hr>
+<a name="nl2elem"></a>
+<h3>NL2ELEM</h3>
+<i>The NoLimits 2 Element File</i><br><br>File extension: <b>.nl2elem</b><br><br>
+ An XML file format used to store vertex and roll point information. All data (including the preview picture) is embedded into the XML file, no other files are referenced.
+<br>
+<br>
+<hr>
+<a name="nl2formelem"></a>
+<h3>NL2FORMELEM</h3>
+<i>The NoLimits 2 Formula Element File</i><br><br>File extension: <b>.nl2formelem</b><br><br>
+ An XML file format used to store the settings and the formula of formula elements. All data (including the preview picture) is embedded into the XML file, no other files are referenced.
+<br>
+<br>
+<hr>
+<a name="nl2terrainlayers"></a>
+<h3>NL2TERRAINLAYERS</h3>
+<i>The NoLimits 2 Terrain Layers Setup File</i><br><br>File extension: <b>.nl2TerrainLayers</b><br><br>
+ An XML file format used to store the settings of the terrain layers. The textures and sounds are referenced using relative paths. The preview image is embedded into the XML file.
+<br>
+<br>
+<hr>
+<a name="nl2terrainlayer"></a>
+<h3>NL2TERRAINLAYER</h3>
+<i>The NoLimits 2 Terrain Layer Setup File</i><br><br>File extension: <b>.nl2TerrainLayer</b><br><br>
+ Same file format as NL2TERRAINLAYERS, but it stores only one layer. The file extension is different to indicate that it contains a single layer only.
+<br>
+<br>
+<hr>
+<a name="nl2terrainwater"></a>
+<h3>NL2TERRAINWATER</h3>
+<i>The NoLimits 2 Terrain Water Setup File</i><br><br>File extension: <b>.nl2TerrainWater</b><br><br>
+An XML file format used to store the settings of the terrain water. The textures are referenced using relative paths. The preview image is embedded into the XML file. 
+<br>
+<br>
+<hr>
+<a name="nl2sco"></a>
+<h3>NL2SCO</h3>
+<i>The NoLimits 2 Scenery Object File</i><br><br>File extension: <b>.nl2sco</b><br><br>
+An XML file format used to store special attributes of scene objects. The 3d model, used materials and the preview picture are referenced by using relative paths.
+<br>
+<br>
+<hr>
+<a name="nl2mat"></a>
+<h3>NL2MAT</h3>
+<i>The NoLimits 2 Material File</i><br><br>File extension: <b>.nl2mat</b><br><br>
+An XML file format used to store special attributes of materials, that go beyound the attributes from 3d model materials. All textures and the preview picture are referenced by using relative paths.
+<br>
+<br>
+<hr>
+<a name="nl2env"></a>
+<h3>NL2ENV</h3>
+<i>The NoLimits 2 Environment file format</i><br><br>File extension: <b>.nl2env</b><br><br>
+An XML file format used to store the settings of an environment. All textures, scenery objects, scripts and the preview picture are referenced by using relative paths.
+<br>
+<br>
+<hr>
+<a name="nl2ovl"></a>
+<h3>NL2OVL</h3>
+<i>The NoLimits 2 Overlay Setup file format</i><br><br>File extension: <b>.nl2ovl</b><br><br>
+An XML file format used to store the setting of an overlay. The overlay image is referenced by using relative paths.
+<br>
+<br>
+<hr>
+<a name="nl2fvd"></a>
+<h3>NL2FVD</h3>
+<i>The NoLimits 2 Force Vector Design setup file format</i><br><br>File extension: <b>.nl2fvd</b><br><br>
+An XML file format used to store the settings of the Force Vector Designer.
+<br>
+<br>
+<hr>
+<a name="nl2bgp"></a>
+<h3>NL2BGP</h3>
+<i>The NoLimits 2 Background Plant file format</i><br><br>File extension: <b>.nl2bgp</b><br><br>
+An XML file format used to store the settings of special low poly scenery objects used in the background. Those objects are typically rendered as a simple quad or a single triangle.
+The file specifies the used texture, the size of the polygon, and a few additional parameters.
+<br>
+<br>
+Here is an example of an nl2bgp file:
+<br>
+<br>
+<tt>
+&lt;?xml&nbsp;version="1.0"&nbsp;encoding="UTF-8"?&gt;<br>
+&lt;root&gt;<br>
+&nbsp;&nbsp;&lt;backgroundplant&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;description&gt;A simple cedar tree&lt;/description&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;preview&gt;cedar.png&lt;/preview&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;param allowtriangles="true"/&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;param allowmirror="true"/&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;param trunksink="0.05"/&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;param height="20.0"/&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;param width="13"/&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;texture&gt;cedar.png&lt;/texture&gt;<br>
+&nbsp;&nbsp;&lt;/backgroundplant&gt;<br>
+&lt;/root&gt;<br>
+</tt>
+<br>
+<i>Notes:</i><br>
+The <b>texture</b> and the <b>preview</b> picture are referenced relative to the path of the nl2bgp file.<br>
+When the <b>allowtriangles</b> parameter is set to true, a single triangle is rendered instead of a quad. This might be suitable for triangle shaped trees, such as firs, and can be used to reduce the amount of polygons by 50%. For normal more rectangular shaped trees, set <b>allowtriangles</b> to false.<br>
+The <b>allowmirror</b> parameter will randomly mirror the objects for an improved perceived variation, when set to true.<br>
+The <b>height</b> parameter is in meters. It specifies the height of the polygon.<br>
+The <b>width</b> parameter is in meters. It specifies the width of the polygon.<br>
+The <b>trunksink</b> parameter (0..1) is optional and will shift the polygons downwards (0=no shift, 1=full shift). This can be used to compensate for textures that have a transparent border at the bottom of the texture which would make it appear as if it would float in air, without any extra shift or texture file editing.<br>
+<br>
+<br>
+<hr>
+<a name="nl2script"></a>
+<h3>NL2SCRIPT</h3>
+<i>The NoLimits 2 Script Description File</i><br><br>File extension: <b>.nl2script</b><br><br>
+An XML file format used to describe a script. All files such as the preview picture, classes and additional resource files are referenced using relative paths. The NLVM class files and resource files are referenced relatively to the the "classpath" property.
+Please note that the class specified inside the <i>&lt;class&gt;</i> tag is used without the file extension <i>.nlvm</i>. The paths used for classpath and resource files must use forward slashes (/) as folder delimiters.
+<br>
+<br>
+Here is an example of an nl2script file:
+<br>
+<br>
+<tt>
+&lt;?xml&nbsp;version="1.0"&nbsp;encoding="ISO-8859-1"?&gt;<br>
+&lt;root&gt;<br>
+&nbsp;&nbsp;&lt;script&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;description&gt;This is a description that will be shown in the Library&lt;/description&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;preview&gt;my_cool_preview_image.jpg&lt;/preview&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;classpath&gt;folder_a/folder_b/folder_c&lt;/classpath&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;class&gt;MyCoolScript&lt;/class&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;resource id="sound_a">coolsound1.ogg&lt;/resource&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;resource id="sound_b">coolsound2.ogg&lt;/resource&gt;<br>
+&nbsp;&nbsp;&lt;/script&gt;<br>
+&lt;/root&gt;<br>
+</tt>
+<br>
+<br>
+<hr>
+<a name="nlvm"></a>
+<h3>NLVM</h3>
+<i>The NoLimits Virtual Machine File</i><br><br>File extension: <b>.nlvm</b><br><br>
+ An ASCII text file format used to store scripting language classes (one class per file).
+<br>
+<br>
+<hr>
+<a name="nl2altpac"></a>
+<h3>NL2ALTPAC</h3>
+<i>The NoLimits 2 Animated Light Texture Pattern Creator File</i><br><br>File extension: <b>.nl2altpac</b><br><br>
+ An XML file format used to store the settings of the ALTPAC tool. All data (including the bulb pictures) is embedded into the XML file, no other files are referenced.
+<br>
+<br>
+<hr>
+<a name="csvspline"></a>
+<h3>CSV (Spline Import/Export)</h3>
+<i>Comma Separated Values file (Text)</i><br><br>File extension: <b>.csv</b><br><br>
+A text file that stores a table. Each line holds one row of the table. Each cell of one row of the table is separated by a tab character, even though it is called a Comma Separated Values file, this is only the generic name for a file of this kind.<br>
+<br>
+Each data point along the track is stored in a separated line. Each point is specified using 13 columns of data. In detail, each point consists of an ordinal number, a position vector that describes the position of the spline points, and three direction vectors that describe the orientation of the car along the spline. The first line contains the header names of each column:<br><br>
+<b>"No."</b> - The ordinal number of each data point. The first data point starts with 1.<br>
+<b>"PosX"</b> - The x-component of the spline position vector.<br>
+<b>"PosY"</b> - The y-component of the spline position vector.<br>
+<b>"PosZ"</b> - The z-component of the spline position vector.<br>
+<b>"FrontX"</b> - The x-component of a normalized tangent vector pointing in the front direction (ride direction) of the virtual car moving along the spline.<br>
+<b>"FrontY"</b> - The y-component of a normalized tangent vector pointing in the front direction (ride direction) of the virtual car moving along the spline.<br>
+<b>"FrontZ"</b> - The z-component of a normalized tangent vector pointing in the front direction (ride direction) of the virtual car moving along the spline.<br>
+<b>"LeftX"</b> - The x-component of a normalized binormal vector pointing in the left direction of the virtual car moving along the spline.<br>
+<b>"LeftY"</b> - The y-component of a normalized binormal vector pointing in the left direction of the virtual car moving along the spline.<br>
+<b>"LeftZ"</b> - The z-component of a normalized binormal vector pointing in the left direction of the virtual car moving along the spline.<br>
+<b>"UpX"</b> - The x-component of a normalized normal vector pointing in the up direction of the virtual car moving along the spline.<br>
+<b>"UpY"</b> - The y-component of a normalized normal vector pointing in the up direction of the virtual car moving along the spline.<br>
+<b>"UpZ"</b> - The z-component of a normalized normal vector pointing in the up direction of the virtual car moving along the spline.<br>
+<br>
+The front, left, and up vectors are three linear independent unit-length (normalized) vectors that together make up a local coordinate system used to describe the roll/banking of a roller coaster car along the spline.<br>
+When importing a spline, the FrontX/FrontY/FrontZ componments can be set to 0. In this case, the front vector will be computed internally using the spline positions. When importing a spline, the LeftX/LeftY/LeftZ values are ignored at all times, because the left vector can be computed internally based on front and up vectors (cross product). Therefore in order to import spline data, only the up vector is required and the front and left vectors can be set to 0. 
+<br>
+<br>
+<hr>
+<a name="xmlsupports"></a>
+<h3>XML (Supports Import/Export)</h3>
+<i>Supports Description File</i><br><br>File extension: <b>.xml</b><br><br>
+ An XML file format used to store all supports and their properties of a coaster. In order to understand the file format, it is recommended to simply export a file and inspect its content inside a text editor. The XML file format should be easy to read because most data and properties correspond to the values as seen in the editor.
+ In order to work properly, all support nodes (footers, free nodes, rail connectors, beam nodes) must have a unique <i>id</i>, which can be an arbitrary non-empty text. Beams are referencing two nodes, using the <i>start</i> and <i>end</i> id. The nodes referenced by the beam must be stored inside the file before the beam. 
+ Otherwise, there is no specific order in which elements need to be stored. 
+<br>
+<br>
+<hr>
+<a name="xmlscenery"></a>
+<h3>XML (Scenery Import/Export)</h3>
+<i>Scenery Description File</i><br><br>File extension: <b>.xml</b><br><br>
+ An XML file format used to store all scenery objects (file path of used objects and scenery instance properties) of a park. In order to understand the file format, it is recommended to simply export a file and inspect its content inside a text editor. The XML file format should be easy to read because most data and properties correspond to the values as seen in the editor.
+ There are two main tags: <i>object</i> and <i>instance</i>. The <i>object</i> tag stores the path of each used object, relative to the exported XML file. The <i>id</i> is a unique id that will be referenced by the <i>instance</i> tags.
+ Each scenery object instance is stored in an <i>instance</i> tag and needs to be stored after the object tag that is referenced. All properties of each instance are stored inside the <i>instance</i> tag.
+ The <i>id</i> is an arbitrary non-empty text. 
+<br>
+<br>
+<hr>
+<a name="coasterstyleids"></a>
+<h3>Coaster Style IDs</h3>
+Each coaster style has a unique number. The numbers are used inside the <a href="scriptingapi.html">Scripting API</a> and <a href="telemetry.html">Telemetry interface</a> to identify the coaster styles.
+<table border="1" cellpadding="5">
+  <tr><td><b>Name</b></td><td><b>ID</b></td></tr>
+  
+        <tr><td>Classic Looping Coaster</td><td>0</td></tr>
+      <tr><td>Corkscrew</td><td>1</td></tr>
+      <tr><td>Inverted 2-seat</td><td>2</td></tr>
+      <tr><td>Twisted Sitdown</td><td>3</td></tr>
+      <tr><td>Twisted Inverted</td><td>4</td></tr>
+      <tr><td>Hyper</td><td>5</td></tr>
+      <tr><td>Twisted Floorless</td><td>6</td></tr>
+      <tr><td>Twisted Standup</td><td>7</td></tr>
+      <tr><td>Twisted Hyper</td><td>8</td></tr>
+      <tr><td>Wooden Trailered 2-seat</td><td>9</td></tr>
+      <tr><td>Wooden Classic 4-seat</td><td>10</td></tr>
+      <tr><td>Wooden Classic 6-seat</td><td>11</td></tr>
+      <tr><td>Wooden Trailered 4-seat</td><td>12</td></tr>
+      <tr><td>LIM Launched</td><td>13</td></tr>
+      <tr><td>Inverted Face-2-Face</td><td>14</td></tr>
+      <tr><td>Inverted Impulse</td><td>15</td></tr>
+      <tr><td>Suspended</td><td>16</td></tr>
+      <tr><td>Vekoma Flying Dutchman</td><td>18</td></tr>
+      <tr><td>Maurer Spinning</td><td>20</td></tr>
+      <tr><td>Dive Coaster (10-seat)</td><td>21</td></tr>
+      <tr><td>4D</td><td>22</td></tr>
+      <tr><td>Twisted Flyer</td><td>23</td></tr>
+      <tr><td>Dive Coaster (10-seat) (no water scoops)</td><td>24</td></tr>
+      
+      <tr><td>Rocket Coaster</td><td>33</td></tr>
+      
+      <tr><td>Vekoma Minetrain without locomotive</td><td>34</td></tr>
+      <tr><td>Vekoma Minetrain with locomotive</td><td>35</td></tr>
+      <tr><td>Gerstlauer Eurofighter</td><td>36</td></tr>
+      <tr><td>Vekoma Motorbike</td><td>38</td></tr>
+      <tr><td>Gerstlauer Bobsled</td><td>39</td></tr>
+      <tr><td>Gerstlauer Spinning</td><td>41</td></tr>
+      <tr><td>Gerstlauer Eurofighter 2</td><td>47</td></tr>
+      <tr><td>Classic Looping Coaster (Modern)</td><td>49</td></tr>
+      <tr><td>Maurer X Car</td><td>50</td></tr>
+      <tr><td>Zamperla Spinning</td><td>55</td></tr>
+
+      <tr><td>Mack Launch</td><td>62</td></tr>
+
+      <tr><td>Hyper 4-seat staggered</td><td>63</td></tr>
+      <tr><td>Hyper 4-seat staggered with water scoops</td><td>64</td></tr>
+
+      <tr><td>Timberliners</td><td>71</td></tr>
+      <tr><td>Gerstlauer Infinity</td><td>73</td></tr>
+      <tr><td>Gerstlauer Infinity 2</td><td>74</td></tr>
+      <tr><td>Twisted Wing</td><td>76</td></tr>
+      
+      <tr><td>Hybrid Coaster</td><td>80</td></tr>
+      <tr><td>Hybrid Coaster (Launched)</td><td>81</td></tr>
+</table>
+</body>
+</html>

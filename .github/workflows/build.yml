@@ -1,0 +1,169 @@
+name: build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    name: linux-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++ ccache ninja-build \
+            libx11-dev libxext-dev libxcursor-dev libxi-dev libxrandr-dev libxss-dev libxfixes-dev libxtst-dev libxrender-dev \
+            libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libdrm-dev libgbm-dev libegl-dev libgl-dev libglx-dev \
+            libudev-dev libdbus-1-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libsndio-dev libibus-1.0-dev
+      - uses: actions/cache/restore@v4
+        with:
+          path: .ccache
+          key: ccache-linux-${{ matrix.arch }}-${{ hashFiles('cmake/**', 'CMakeLists.txt') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-linux-${{ matrix.arch }}-${{ hashFiles('cmake/**', 'CMakeLists.txt') }}-
+            ccache-linux-${{ matrix.arch }}-
+      - name: Configure
+        run: cmake --preset linux-${{ matrix.arch }} -DNL2_REVISION=${GITHUB_SHA::7} -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - name: Build
+        run: cmake --build --preset linux-${{ matrix.arch }} --target open_nolimits2 nolimits_nlp -- -k 0
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .ccache
+          key: ccache-linux-${{ matrix.arch }}-${{ hashFiles('cmake/**', 'CMakeLists.txt') }}-${{ github.sha }}
+      - name: Package
+        run: |
+          build=build/linux-${{ matrix.arch }}
+          strip "$build/Open NoLimits 2" "$build/nolimits-nlp"
+          .github/scripts/stage_package.sh "$build/Open NoLimits 2" open_nolimits2_linux_${{ matrix.arch }} "$build/nolimits-nlp" \
+            nolimits-nlp_linux_${{ matrix.arch }} "$build/generated_data"
+          tar --owner=0 --group=0 --numeric-owner --sort=name -C dist -cJf open-nolimits2-linux-${{ matrix.arch }}.tar.xz "Open NoLimits 2"
+          .github/scripts/verify_archive.sh open-nolimits2-linux-${{ matrix.arch }}.tar.xz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-nolimits2-linux-${{ matrix.arch }}
+          path: open-nolimits2-linux-${{ matrix.arch }}.tar.xz
+          compression-level: 0
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-2025
+          - arch: arm64
+            runner: windows-11-arm
+    name: windows-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.arch }}
+      - name: Install Ninja
+        shell: pwsh
+        run: if (-not (Get-Command ninja -ErrorAction SilentlyContinue)) { choco install ninja -y --no-progress }
+      - name: Configure
+        shell: bash
+        run: cmake --preset windows-${{ matrix.arch }} -DNL2_REVISION=${GITHUB_SHA::7}
+      - name: Build
+        shell: bash
+        run: cmake --build --preset windows-${{ matrix.arch }} --target open_nolimits2 nolimits_nlp -- -k 0
+      - name: Package
+        shell: bash
+        run: |
+          build=build/windows-${{ matrix.arch }}
+          .github/scripts/stage_package.sh "$build/Open NoLimits 2.exe" open_nolimits2_windows_${{ matrix.arch }}.exe "$build/nolimits-nlp.exe" \
+            nolimits-nlp_windows_${{ matrix.arch }}.exe "$build/generated_data"
+          cd dist
+          7z a -tzip -mx=9 ../open-nolimits2-windows-${{ matrix.arch }}.zip "Open NoLimits 2"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-nolimits2-windows-${{ matrix.arch }}
+          path: open-nolimits2-windows-${{ matrix.arch }}.zip
+          compression-level: 0
+
+  macos:
+    name: macos
+    runs-on: macos-15
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install tools
+        run: brew install ccache ninja
+      - uses: actions/cache/restore@v4
+        with:
+          path: .ccache
+          key: ccache-macos-${{ hashFiles('cmake/**', 'CMakeLists.txt') }}-${{ github.sha }}
+          restore-keys: |
+            ccache-macos-${{ hashFiles('cmake/**', 'CMakeLists.txt') }}-
+            ccache-macos-
+      - name: Build arm64 and x64
+        run: |
+          for arch in arm64 x64; do
+            cmake --preset macos-$arch -DNL2_REVISION=${GITHUB_SHA::7} -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+            cmake --build --preset macos-$arch --target open_nolimits2 nolimits_nlp
+          done
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .ccache
+          key: ccache-macos-${{ hashFiles('cmake/**', 'CMakeLists.txt') }}-${{ github.sha }}
+      - name: Build universal bundle
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^project(nl2 VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          bundle="universal/open_nolimits2_macos.app"
+          mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
+          lipo -create "build/macos-arm64/Open NoLimits 2" "build/macos-x64/Open NoLimits 2" -output "$bundle/Contents/MacOS/Open NoLimits 2"
+          lipo -create build/macos-arm64/nolimits-nlp build/macos-x64/nolimits-nlp -output universal/nolimits-nlp
+          strip -x "$bundle/Contents/MacOS/Open NoLimits 2" universal/nolimits-nlp
+          nm -gU "$bundle/Contents/MacOS/Open NoLimits 2" | grep _vkGetInstanceProcAddr
+          lipo -info "$bundle/Contents/MacOS/Open NoLimits 2" universal/nolimits-nlp
+          cat > "$bundle/Contents/Info.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>CFBundleExecutable</key><string>Open NoLimits 2</string>
+              <key>CFBundleIdentifier</key><string>org.opennolimits2.app</string>
+              <key>CFBundleName</key><string>Open NoLimits 2</string>
+              <key>CFBundleDisplayName</key><string>Open NoLimits 2</string>
+              <key>CFBundlePackageType</key><string>APPL</string>
+              <key>CFBundleShortVersionString</key><string>${version}</string>
+              <key>CFBundleVersion</key><string>${version}</string>
+              <key>LSMinimumSystemVersion</key><string>13.3</string>
+              <key>NSHighResolutionCapable</key><true/>
+              <key>SDL_FILESYSTEM_BASE_DIR_TYPE</key><string>parent</string>
+          </dict>
+          </plist>
+          PLIST
+          codesign --force --sign - "$bundle"
+          codesign --force --sign - universal/nolimits-nlp
+          .github/scripts/stage_package.sh "$bundle" open_nolimits2_macos.app universal/nolimits-nlp nolimits-nlp_macos build/macos-arm64/generated_data
+          COPYFILE_DISABLE=1 tar --no-xattrs --uid 0 --gid 0 --uname root --gname wheel -C dist -cJf open-nolimits2-macos.tar.xz "Open NoLimits 2"
+          .github/scripts/verify_archive.sh open-nolimits2-macos.tar.xz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-nolimits2-macos
+          path: open-nolimits2-macos.tar.xz
+          compression-level: 0

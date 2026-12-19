@@ -1,0 +1,346 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <title>News</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_news.png" alt="News">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<br>
+<br>
+<h2>Version Change Log</h2>
+
+<table border="1" cellpadding="2" cellspacing="0">
+<tr><td><b>Version</b></td><td><b>Changes</b></td><td><b>Module</b></td><td><b>Comment</b></td></tr>
+<tr><td>2.2.5.6</td><td>Added method 'getLightCount'</td><td>Scripting</td><td>class com.nolimitscoaster.SceneObject</td></tr>
+<tr><td></td><td>Added method 'getLightAt'</td><td>Scripting</td><td>class com.nolimitscoaster.SceneObject</td></tr>
+<tr><td></td><td>Added method 'getName'</td><td>Scripting</td><td>class com.nolimitscoaster.SceneObjectLight</td></tr>
+<tr><td></td><td>Improved light scripts (LightScript, LightsWithFlickerScript)</td><td>Scene Objects/Lights</td><td>Will not require the light sources to have a specific name anymore</td></tr>
+<tr><td></td><td>Increased number of custom scenery object colors from 4 to 8</td><td>Engine</td><td>Entity Colors</td></tr>
+<tr><td></td><td>Fixed a bug when the D3D11 renderer could not be used (Windows 7/Vista only)</td><td>Renderer</td><td>Related to the Windows 7 Platform Update</td></tr>
+<tr><td></td><td>Fixed a crash when a very long lift section with chain is frozen</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Replaced OGG/Vorbis DLLs with newer version</td><td>Engine</td><td></td></tr>
+<tr><td>2.2.5.3</td><td>Internal changes</td><td>Engine</td><td></td></tr>
+<tr><td>2.2.5.2</td><td>Fixed a crash when starting the program on AMD hardware</td><td>Renderer</td><td>Caused by AGSDriverGetLatestVersionInfo in AMD_AGS library on some systems with AMD graphics card</td></tr>
+<tr><td></td><td>Re-enabled automatic CrossFire detection</td><td>Renderer</td><td>The CrossFire detection was not causing any problems, instead AGSDriverGetLatestVersionInfo was the main problem for crashes.</td></tr>
+<tr><td>2.2.5.1</td><td>Fixed a possible crash when exiting a thread</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Removed automatic detection of CrossFire because of too many crashes related to the graphics driver or AMD_AGS library.</td><td>Renderer</td><td>Users with multiple GPUs in CrossFire mode can instead use the --multigpu command line switch to manually enable multi-GPU optimizations.</td></tr>
+<tr><td>2.2.5.0</td><td>Fixed the sound initialization code so that the Oculus headphones will be used in Oculus VR mode when available</td><td>Engine</td><td></td></tr>
+<tr><td>2.2.4.9</td><td>Fixed a render bug when multi GPUs were detected</td><td>Engine</td><td>resulted in black or white screens</td></tr>
+<tr><td></td><td>Fixed a render bug when GUI scaling was activated</td><td>Engine</td><td>resulted in too large GUI in VR mode</td></tr>
+<tr><td>2.2.4.8</td><td>Improved VR gui rendering</td><td>Engine</td><td>Less pixelated</td></tr>
+<tr><td></td><td>Fixed a bug with monitor V-Sync being possibly enabled in VR mode</td><td>Engine</td><td>V-Sync with monitor (60Hz) is now always disabled in VR mode</td></tr>
+<tr><td>2.2.4.7</td><td>Fixed a bug in the message event processing code for modal dialogs</td><td>Engine</td><td></td></tr>
+<tr><td>2.2.4.6</td><td>Some bug fixes and optimizations</td><td></td><td></td></tr>
+<tr><td></td><td>Improved VR gui rendering</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Experimental OpenVR support</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>V-Sync can be changed without a restart now. Removed <i>Triple Buffering</i> option.</td><td>Setup Dialog</td><td>Triple buffering will now automatically be used when it makes sense (e.g. when v-sync is enabled).</td></tr>
+<tr><td></td><td>Added distance and sqrDistance methods</td><td>Scripting</td><td>class nlvm.math3d.Vector3f</td></tr>
+<tr><td></td><td>Added cross method</td><td>Scripting</td><td>class nlvm.math3d.Vector3f</td></tr>
+<tr><td></td><td>Added embedded thumbnail preview images when saving package files</td><td>Engine</td><td>Will improve loading times of large preview images for new nl2pkg files</td></tr>
+<tr><td>2.2.4.2</td><td>Some bug fixes and optimizations</td><td></td><td></td></tr>
+<tr><td></td><td>Updated Oculus SDK to 1.3. The Runtime 1.3 or newer is required now</td><td>Engine</td><td>Updated for CV1 Support</td></tr>
+<tr><td></td><td>Added 3 more entity colors</td><td>NL2MAT</td><td>All entity colors can be accessed in shader core now using the Entity# registers.</td></tr>
+<tr><td></td><td>Added 4 configurable user colors</td><td>NL2SCO Editor</td><td>Those colors will be assigned to the Entity# registers in the shader core and can be customized in the scene object instance properties.</td></tr>
+<tr><td></td><td>Added getTerrainHeightAndNormal method</td><td>Scripting</td><td>class com.nolimitscoaster.Simulator</td></tr>
+<tr><td></td><td>Added getTerrainHeightAndNormalApprox method</td><td>Scripting</td><td>class com.nolimitscoaster.Simulator</td></tr>
+<tr><td></td><td>Added loadTextFile methods</td><td>Scripting</td><td>class com.nolimitscoaster.Tools</td></tr>
+<tr><td></td><td>Added loadBinaryFile methods</td><td>Scripting</td><td>class com.nolimitscoaster.Tools</td></tr>
+<tr><td></td><td>Added setEntityColor with slot index methods</td><td>Scripting</td><td>class com.nolimitscoaster.SceneObject and com.nolimitscoaster.SceneObjectElement</td></tr>
+<tr><td></td><td>Added Reflection Affected By Specular option</td><td>NL2MAT Editor</td><td>When enabled the reflections will be modulated with the specular color which is more realistic. This option was added to workaround older materials where reflections were not modulated by the specular color yet.</td></tr>
+<tr><td></td><td>Added <i>Improve Alpha Tested Mipmaps</i> option to NL2MAT Editor (Texture setup)</td><td>NL2MAT Editor</td><td>Can be used to improve rendering of mipmaps for alpha tested textures.</td></tr>
+<tr><td>2.2.3.9</td><td>Some bug fixes</td><td></td><td></td></tr>
+<tr><td>2.2.3.8</td><td>Fixed a bug that causes a crash when using many terrain layers</td><td>Engine</td><td></td></tr>
+<tr><td>2.2.3.7</td><td>Some bug fixes</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Updated Oculus SDK to 0.8. The Runtime 0.8 or newer is required now</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Improved shared virtual machine behaviour</td><td>Scripting</td><td>Coaster scripts can now share virtual machines with Scenery scripts</td></tr>
+<tr><td>2.2.3.5</td><td>Some bug fixes and optimizations</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Added Private Virtual Machine option</td><td>Scripting</td><td>In previous versions, VMs were always private. Now VMs can be shared (new default). Sharing the VM will reduce loading times and will allow the access of static variables among multiple scripts.</td></tr>
+<tr><td></td><td>Fixed Park Lamp to make use of shared Virtual Machine</td><td>Scenery</td><td>Reduces loading times when there are lots of Park Lamp objects</td></tr>
+<tr><td></td><td>Added script to Bench</td><td>Scenery</td><td>Added a script for having a camera for each bench</td></tr>
+<tr><td></td><td>Improved cubemap screenshot filtering</td><td>Engine</td><td>Filtering is now gamma-correct. Max passes increased to 1000.</td></tr>
+<tr><td></td><td>Improved fog rendering</td><td>Engine</td><td>Fog is computed per pixel now</td></tr>
+<tr><td></td><td>Improved reflections</td><td>Engine</td><td>Less artefacts when used with bump mapping</td></tr>
+<tr><td></td><td>Added No Editor Render option to NL2MAT Editor</td><td>NL2MAT Editor</td><td>Can be used to hide scripted objects in editor for speeding up rendering</td></tr>
+<tr><td></td><td>Fixed splash effect object, which now makes use of No Editor Render option</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Fixed clearance envelope object, which now makes use of No Editor Render option</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Fixed fog machine object, which now makes use of No Editor Render option</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added <i>Improve Colors With Zero Alpha</i> option to NL2MAT Editor (Texture setup)</td><td>NL2MAT Editor</td><td>Can be used to improve rendering of mipmaps for alpha blended or alpha tested textures.</td></tr>
+<tr><td></td><td>Simplified NL2MAT basic tab</td><td>NL2MAT Editor</td><td>Ambient color removed (in most cases it was identical with the diffuse color)</td></tr>
+<tr><td></td><td>Removed Fix Ambient option</td><td>NL2SCO Editor</td><td>This is not needed anymore because the engine does not use a specific ambient material color anymore (in most cases it is identical with the diffuse color and it was hardly used anyway).</td></tr>
+<tr><td></td><td>Improved fullscreen mode handling in D3D11 renderer</td><td>Engine</td><td>ALT-Tabbing will now minimize the window. Restoring original resolution now works properly.</td></tr>
+<tr><td></td><td>The shader core <i>Color</i> register now contains the color from the material or <i>Basic</i> tab in lighting modes</td><td>NL2MAT Shader Core</td><td>Before, it was set to white and the color was handled outside of the shader core. The new way is more intuitive and gives the shader core more control over the result.</td></tr>
+<tr><td></td><td>The shader core <i>Specular</i> register has 3 components (RGB) now and can be read and written inside the core. By default it contains the specular color from the material or <i>Basic</i> tab.</td><td>NL2MAT Shader Core</td><td>The register can be read and written now. E.g. the following code will mask the specular amount by the alpha component of Tex0:<br><tt>Specular = mul(Specular, Tex0.a);</tt></td></tr>
+<tr><td></td><td>Documented the behaviour of the alpha component of bump maps on the <i>Mode</i> tab inside the Texture setup.</td><td>NL2MAT Editor</td><td>For bump maps, the alpha component will be used as specular masks. This happens in default shader cores only. In custom shader cores, this will not happen automatically, anymore. Before, it was always used as a mask even when custom shader cores were used.</td></tr>
+<tr><td></td><td>Added getCoasterCount method</td><td>Scripting</td><td>class com.nolimitscoaster.Simulator</td></tr>
+<tr><td></td><td>Added getCoasterAt method</td><td>Scripting</td><td>class com.nolimitscoaster.Simulator</td></tr>
+<tr><td></td><td>Added setTextureAnimationFrameIndex method</td><td>Scripting</td><td>class com.nolimitscoaster.SceneObjectElement</td></tr>
+<tr><td>2.2.3.2</td><td>Added invalid parameter detection to some methods of StaticSound class</td><td>Scripting</td><td>E.g. StaticSound.loadFromFile will now check the flags parameter and will show a warning if the flags are unknown.</td></tr>
+<tr><td></td><td>Improved Pirate Ship script</td><td>Scenery/Rides</td><td>Now takes nearest seat when external ride view is activated</td></tr>
+<tr><td></td><td>Changed the menu item drawing for checked items with icons</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Some bug fixes and optimizations</td><td>Engine</td><td></td></tr>
+<tr><td>2.2.3.0</td><td>Added High DPI GUI Scaling</td><td>Engine</td><td>Scale mode can be changed in Setup</td></tr>
+<tr><td></td><td>Added Stereo 3D mode for 3D TVs</td><td>Renderer</td><td>See <a href="commandline.html">Command Line Parameters</a></td></tr>
+<tr><td></td><td>Added short cut for Message Window</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Added mouse cursors and icons for edit modes</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Added new Enterprise ride</td><td>Scenery/Rides</td><td>This is a new and highly detailed version. The old version will be kept for demonstation purposes.</td></tr>
+<tr><td></td><td>Added new Pirate Ship ride</td><td>Scenery/Rides</td><td>This is a new and highly detailed version. The old version will be kept for demonstation purposes.</td></tr>
+<tr><td></td><td>Added food stalls, house and trailer from Tango Park to library</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added Metal Floor material to library</td><td>Materials</td><td>Used frequently by flat rides</td></tr>
+<tr><td></td><td>Added Chrome material to library</td><td>Materials</td><td>Used frequently by flat rides</td></tr>
+<tr><td></td><td>Improved Doppel Looping park</td><td>Parks</td><td>Added fun fair scene</td></tr>
+<tr><td>2.2.1.2</td><td>Fixed more bugs introduced in 2.2.1.0</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Added additional spine type option (no planks) to Minetrain track</td><td>Coaster Styles</td><td></td></tr>
+<tr><td></td><td>Added auto scale option to Z-feather option</td><td>NL2MAT Editor</td><td>Will allow automatic scaling of z-feather distance when object gets scaled</td></tr>
+<tr><td></td><td>Improved volume fog demo object</td><td>Scenery</td><td>Makes use of new z-feather auto scale option</td></tr>
+<tr><td></td><td>Fixed a rare stack overflow crash</td><td>Supports</td><td></td></tr>
+<tr><td>2.2.1.1</td><td>Fixed some bugs introduced in 2.2.1.0</td><td>Engine</td><td></td></tr>
+<tr><td>2.2.1.0</td><td>Improved per pixel lighting for sun</td><td>Renderer</td><td></td></tr>
+<tr><td></td><td>Improved scenery overview window</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Improved plant deformation effect</td><td>NL2MAT Editor</td><td>Now works better with some DAE files</td></tr>
+<tr><td></td><td>Added ambient mask output register to Shader Core Language</td><td>NL2MAT Editor</td><td>Can be used to mask out the ambient light</td></tr>
+<tr><td></td><td>Added more swizzle options to Shader Core Language</td><td>NL2MAT Editor</td><td>r,g,b,a swizzles are now supported for input registers</td></tr>
+<tr><td></td><td>Various bug fixes and optimizations</td><td>Engine</td><td></td></tr>
+<tr><td>2.2.0.3</td><td>Fixed a bug with the autosprite 2 material option</td><td>NL2MAT Editor</td><td>Using autosprite 2 was previously crashing the program</td></tr>
+<tr><td></td><td>Fixed a bug with mouse movement on systems with text scaling activated</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Fixed bug on wing coaster's eddy brake</td><td>Coaster Styles</td><td></td></tr>
+<tr><td></td><td>Added local OpenAL dlls to Steam version</td><td>Steam version</td><td>Normally they are not needed, but ever so often, the OpenAL runtime is not installed correctly</td></tr>
+<tr><td></td><td>Improved chain on twisted coaster styles</td><td>Coaster Styles</td><td>Wider chain cover</td></tr>
+<tr><td></td><td>Improved Storm Valley park</td><td>Parks</td><td></td></tr>
+<tr><td>2.2.0.0</td><td>Added new default physics model v2.2</td><td>Coaster</td><td>Higher air-resistance than v.2</td></tr>
+<tr><td></td><td>Added Direct3D 11 renderer for improved performance and compatibility</td><td>Engine</td><td>Will automatically be used when available</td></tr>
+<tr><td></td><td>Added SLI/CrossFire detection and multi-GPU optimizations</td><td>Engine</td><td>Optimizations will automatically be used when multi-GPUs were detected</td></tr>
+<tr><td></td><td>Added telemetry server</td><td>Engine</td><td>See help reference for details</td></tr>
+<tr><td></td><td>Added high frame rate options (48Hz, 50Hz, 60Hz) for video export</td><td>Settings</td><td>Professional License only. Need to use custom preset.</td></tr>
+<tr><td></td><td>Added automatic key frame playback option</td><td>NL2SCO Editor</td><td>No scripting required</td></tr>
+<tr><td></td><td>Added methods for controlling key frame animation</td><td>Scripting</td><td>class SceneObject</td></tr>
+<tr><td></td><td>Added loading and assigning second UV map</td><td>Scene Objects</td><td>DAE files and NL2MAT editor</td></tr>
+<tr><td></td><td>Added Fake Water Sort Option to NL2MAT Editor</td><td>NL2MAT Editor</td><td>Helps to improve soft sprite rendering on transparent fake water surfaces</td></tr>
+<tr><td></td><td>Added Pre-Multiply-Alpha option</td><td>NL2MAT Editor</td><td>May help to improve specular hightlights on alpha blended surfaces. Source will be multiplied by alpha before blending takes place. Blend Src factor should instead be set to 1 when Pre-Multiply-Alpha is enabled.</td></tr>
+<tr><td></td><td>Added option to turn off lens flare effect</td><td>View Panel</td><td></td></tr>
+<tr><td></td><td>Added chromatic abberation post effect</td><td>View Panel</td><td>Advanced Effects needs to be turned on in Setup</td></tr>
+<tr><td></td><td>Added 4 new prefab supports with track default connector</td><td>Supports</td><td>Track Default Prefabs</td></tr>
+<tr><td></td><td>Added crosstie spacing option</td><td>Engine</td><td>Segment Settings</td></tr>
+<tr><td></td><td>Added dim option for supports and prefabs, can be used for indoor coasters</td><td>Supports</td><td>Support and Prefab Panel</td></tr>
+<tr><td></td><td>New coaster style Gerstlauer Infinity Coaster</td><td>Coaster Styles</td><td>With Permission from Gerstlauer Amusement Rides GmbH</td></tr>
+<tr><td></td><td>New coaster style Gerstlauer Infinity 2 Coaster</td><td>Coaster Styles</td><td>With Permission from Gerstlauer Amusement Rides GmbH</td></tr>
+<tr><td></td><td>New park Storm Valley with Gerstlauer Infinity coasters</td><td>Parks</td><td>Contributed by James Rivett (JAMMYD778)</td></tr>
+<tr><td></td><td>New park Venom with Gerstlauer Infinity 2 coaster</td><td>Parks</td><td>Contributed by Seth Parsons</td></tr>
+<tr><td></td><td>Improved motion blur video capturing</td><td>Video Export</td><td>Motion blur is faster now and directly shown when capturing the video</td></tr>
+<tr><td></td><td>Improved dynamic sky</td><td>Engine</td><td>Small changes to the colors and sunset</td></tr>
+<tr><td></td><td>Improved depth-of-field effect</td><td>Engine</td><td>Bug fixed in the filter offsets</td></tr>
+<tr><td></td><td>Improved soft sprites on water surfaces</td><td>Engine</td><td>Improved water materials and shaders</td></tr>
+<tr><td></td><td>Improved crosstie spacing on Hyper and Rocket coaster styles</td><td>Coaster styles</td><td>Increased density</td></tr>
+<tr><td></td><td>Improved fading of rail support connectors and track hardware in tunnels</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Fixed a bug in the Gyro Tower model</td><td>Scene Objects</td><td></td></tr>
+<tr><td></td><td>Improved precision of walk mode collision detection in the outer regions of a park</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Arrow keys can now be used to select items in tree views</td><td>Engine</td><td>e.g. in Coaster Style selection or Scenery Overview</td></tr>
+<tr><td></td><td>Some optimizations</td><td>Engine</td><td></td></tr>
+<tr><td>2.1.5.0</td><td>Improved collada import</td><td>Scene Objects</td><td>Now supports vertex color maps</td></tr>
+<tr><td></td><td>Added Gyro Drop ride</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added Freefall Catapult ride</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added Big Ferris Wheel ride</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added Round Up ride</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added Giant Swinging Disc ride</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added optional railing objects for rides</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added Park Lamp scene object</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added Park Bench scene object</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added Park Trashcan scene object</td><td>Scenery</td><td></td></tr>
+<tr><td></td><td>Added more spine options to the rocket coaster style</td><td>Coaster styles</td><td></td></tr>
+<tr><td></td><td>Added additional color mode (spine color) to the support options</td><td>Supports panel</td><td></td></tr>
+<tr><td></td><td>Added Giga Box support prefabs</td><td>Support prefabs</td><td></td></tr>
+<tr><td></td><td>Added pavement texture</td><td>Terrain Textures</td><td></td></tr>
+<tr><td></td><td>Added new park called 'Flatride Park' which demonstrates the new rides</td><td>Parks</td><td></td></tr>
+<tr><td></td><td>Added new park called 'Kings Land' which demonstrates the new Giga Box spine</td><td>Parks</td><td></td></tr>
+<tr><td></td><td>Improved update check</td><td>Update downloader</td><td>Files will now be downloaded to temp folder and will be deleted at next program start</td></tr>
+<tr><td></td><td>Fixed a bug with clip settings</td><td>NL2SCO Editor</td><td>'Clip All' will not override specific 'Clip Mesh' settings anymore</td></tr>
+<tr><td></td><td>A couple of small bug fixes</td><td></td><td></td></tr>
+<tr><td></td><td>Optimized help browser</td><td></td><td></td></tr>
+<tr><td>2.1.0.0</td><td>New coaster style Twisted Wing Coaster</td><td>Coaster Styles</td><td></td></tr>
+<tr><td></td><td>New park Peninsula Park with Twisted Wing Coaster</td><td>Parks</td><td></td></tr>
+<tr><td></td><td>New park Valhall with Twisted Wing Coaster and Twisted Standup Coaster</td><td>Parks</td><td>Contributed by Seth Parsons</td></tr>
+<tr><td></td><td>Fixed a bug in walk mode when falling through scene objects</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Improved thunder sound effects</td><td>Weather</td><td></td></tr>
+<tr><td></td><td>Improved dynamic fog and sun colors</td><td>Dynamic Sky</td><td></td></tr>
+<tr><td>2.0.9.0</td><td>Radical faster rendering of support beams</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when using byte for methods</td><td>Scripting</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when cameras were counted in getElementCount</td><td>Scripting</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when guide wheels were rotating in the wrong direction</td><td>Rocket coaster style</td><td></td></tr>
+<tr><td>2.0.8.2</td><td>Centered mouse when starting in Oculus Rift mode</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Vertical sync can be disabled now in Oculus Rift mode</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Fixed a bug with the water material preview</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Some optimizations</td><td>Engine</td><td></td></tr>
+<tr><td>2.0.8.1</td><td>Fixed a couple of issues with Oculus Rift</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Some optimizations</td><td>Engine</td><td></td></tr>
+<tr><td>2.0.8.0</td><td>Added Oculus Rift support</td><td>All</td><td></td></tr>
+<tr><td></td><td>Added experimental Collada (.DAE) support</td><td>All</td><td>Beta</td></tr>
+<tr><td></td><td>Added Quick Help pages</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Added Gyro Tower ride</td><td>Scene Objects</td><td></td></tr>
+<tr><td></td><td>Improved rain effect</td><td>Weather</td><td></td></tr>
+<tr><td></td><td>Improved dive coaster train</td><td>Coaster styles</td><td>Improved scaling and now using chassis color</td></tr>
+<tr><td></td><td>Several optimizations</td><td>Engine</td><td>Up to 5 percent higher framerates</td></tr>
+<tr><td></td><td>Fixed a bug when capturing videos and Advanced Effects was activated</td><td>Engine</td><td></td></tr>
+<tr><td>2.0.7.4</td><td>Steam version now checks for Professional License key and can be upgraded to Pro by purchasing the Pro Upgrade from our website</td><td>Info Dialog</td><td>Steam Version only</td></tr>
+<tr><td></td><td>Improved anti-rollbacks</td><td>Graphics</td><td></td></tr>
+<tr><td></td><td>Added browse mesh selection button in clip settings</td><td>NL2SCO editor</td><td></td></tr>
+<tr><td></td><td>Added random vote request message box when closing a park that was loaded from Workshop</td><td>Main Menu</td><td>Steam version only</td></tr>
+<tr><td></td><td>Added new method SceneObject.getAbsoluteMatrix</td><td>Scripting</td><td>This matrix contains the transformation including the base transformation from the SCO editor</td></tr>
+<tr><td></td><td>Added new park "Fenrir" contributed by Seth Parsons</td><td>Parks</td><td>This park was contributed by Turbocoaster (Seth Parsons) and demonstrates very nicely what cool scenery can be created from using support elements</td></tr>
+<tr><td></td><td>Fixed a bug when using continue statement in for-loop</td><td>Scripting</td><td>Using the continue statement in for-loops was causing an infinite loop</td></tr>
+<tr><td></td><td>Fixed a bug in matrixToPitchHeadBankPosScale that caused null pointer exception or invalid scale and translation values</td><td>Scripting</td><td>class com.nolimitscoaster.Tools</td></tr>
+<tr><td></td><td>Fixed a bug in SceneObject.getMatrix causing the matrix to contain the base transformation from the SCO editor</td><td>Scripting</td><td>Use the new SceneObject.getAbsoluteMatrix if you need the base transformation</td></tr>
+<tr><td></td><td>Fixed a rare crash when selecting scene objects</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Improved selection of flat objects</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when coaster styles with rear lead axles had the wrong custom car colors</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when the tick parameter is zero after taking a screenshot</td><td>Scripting</td><td>tick value for Script.onNextFrame(float tick)</td></tr>
+<tr><td>2.0.7.1</td><td>Fixed a bug that saved the wrong preview file path to the package</td><td>Save Package</td><td>Happened when the preview file was outside the park folder</td></tr>
+<tr><td></td><td>Fixed a bug with scripts that can cause problems when saving a package file</td><td>Save Package</td><td>Happened when the script contains a custom classpath</td></tr>
+<tr><td></td><td>When selecting a park preview picture that is large and located outside of the park folder, an optional smaller preview picture can be created automatically</td><td>Park Settings</td><td></td></tr>
+<tr><td>2.0.7.0</td><td>Added support for Steam Workshop</td><td>Editor and File Browser</td><td>Steam Version only</td></tr>
+<tr><td></td><td>Added button to close the loaded park from the main menu</td><td>Main Menu</td><td>Parks will not close automatically when exiting play mode now</td></tr>
+<tr><td></td><td>Added community YouTube tutorial links to help files</td><td>Help</td><td><a href="tutorials.html">Tutorials</a></td></tr>
+<tr><td></td><td>Improved rear bogie movement on classic wooden coaster cars</td><td>Coaster Styles</td><td>Classic Wooden Coasters (4 and 6 seater)</td></tr>
+<tr><td></td><td>Added button to help window for opening help files in external browser</td><td>Help</td><td></td></tr>
+<tr><td></td><td>Fixed a bug in the Save Package dialog when adding and removing additional files</td><td>Editor</td><td>Save Package</td></tr>
+<tr><td></td><td>Fixed a crash when parsing the custom shader core code</td><td>Editor</td><td>NL2MAT Editor</td></tr>
+<tr><td></td><td>Added detection of ATI X1000 series graphics cards</td><td>Engine</td><td></td></tr>
+<tr><td>2.0.6.0</td><td>Added editor background color option</td><td>Editor</td><td>Preferences</td></tr>
+<tr><td></td><td>Default editor background color is darker now</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when roll points had the wrong banking after undoing a mirror coaster command</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Increased storage track length in Dive Park to prevent a coaster crash</td><td>Parks</td><td></td></tr>
+<tr><td></td><td>Improved transfer track in Forest Mountain Park to improve train switching</td><td>Parks</td><td>Vampire Bat</td></tr>
+<tr><td></td><td>Rain sound now stops when paused</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Lowered transfer support structure so that it will not intersect with catwalks</td><td>Hyper Coaster Style</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when getViewPos returned data from the previous frame</td><td>Scripting</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when the switchRampC2 method raised an invalid arguments exception</td><td>Scripting</td><td>Was only happening in the 32bit version</td></tr>
+<tr><td></td><td>Left mouse button can now be assigned to commands</td><td>Setup</td><td></td></tr>
+<tr><td></td><td>Improved walk mode which now handles standing on rotating objects better</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Improved transparent screenshots</td><td>Play Mode</td><td>Should now look better when field of view effect is used</td></tr>
+<tr><td></td><td>Added a method to query the player's orientation (getViewMatrix)</td><td>Scripting</td><td>class com.nolimitscoaster.Simulator</td></tr>
+<tr><td></td><td>Added a class to query button states</td><td>Scripting</td><td>class com.nolimitscoaster.Button</td></tr>
+<tr><td></td><td>Improved API documentation for some classes</td><td>Scripting</td><td></td></tr>
+<tr><td></td><td>Added a special action keyboard command which can be used in scripts</td><td>Setup</td><td>Assigned to left mouse button by default</td></tr>
+<tr><td></td><td>Added Ultra HD presets to video export options</td><td>Setup</td><td>Professional version only</td></tr>
+<tr><td></td><td>Maximum video export size is now 1280x720 for standard license</td><td>Setup</td><td>Standard version only</td></tr>
+<tr><td></td><td>Video export now renders with highest LOD</td><td>Play Mode</td><td>This bevaviour can be turned off in Setup</td></tr>
+<tr><td></td><td>Built-in screenshots now render with highest LOD</td><td>Play Mode</td><td>This bevaviour can be turned off in Setup</td></tr>
+<tr><td></td><td>Added metal foot step sounds to library</td><td>Library</td><td>Can be used for custom materials</td></tr>
+<tr><td></td><td>Improved direction of diagonal beams on Mack launch coaster track</td><td>Coaster styles</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when the player cannot move because of a too high initial view position</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when the main menu was located on the top of the screen after exiting play mode while video export was in progress</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Fixed a Spline display bug when changing display options</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Improved detection of corrupted 3ds files</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Fixed some possible crashs when exiting the program and menus or dialogs are still opened</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Default key for Emergency Stop is now F8</td><td>Settings</td><td>The old key (F12) might interfere with the Steam screenshot shortcut</td></tr>
+<tr><td></td><td>Fixed a possible crash when exiting the program while device is lost</td><td>Renderer</td><td></td></tr>
+<tr><td>2.0.5.3</td><td>Fixed a Steam Overlay bug</td><td>Engine</td><td>Only Steam version was affected</td></tr>
+<tr><td>2.0.5.2</td><td>Added a Direct3D error check to prevent crashes in case of a lost device</td><td>Renderer</td><td></td></tr>
+<tr><td>2.0.5.1</td><td>Fixed a bug that can cause a hanging application when using the park file browser</td><td>Preview Image Loader</td><td></td></tr>
+<tr><td>2.0.5.0</td><td>Fixed a stream sound bug when exporting video, that may cause a hanging application</td><td>Sound</td><td></td></tr>
+<tr><td></td><td>Fixed a bug that caused getTrainOnSection() to always return the first train for station blocks</td><td>Scripting</td><td>class com.nolimitscoaster.Block</td></tr>
+<tr><td></td><td>Added a method to query the application version</td><td>Scripting</td><td>class com.nolimitscoaster.NoLimits</td></tr>
+<tr><td></td><td>Less cryptic error and warning messages</td><td>Scripting</td><td></td></tr>
+<tr><td></td><td>Fixed a bug that made it possible to change a final variable after declaration</td><td>Scripting</td><td>Older scripts that change final variables may need to be changed in order to prevent error messages.</td></tr>
+<tr><td></td><td>Conditional expressions with a reference value now accept a null constant for the other value</td><td>Scripting</td><td>e.g.: 'String s = i > 0 ? "Hello" : null;'. Full compatible type checking like in Java is still not implemented.</td></tr>
+<tr><td></td><td>Fixed a crash when an empty initializer step was used in a for statement</td><td>Scripting</td><td>e.g.: 'for (; i&lt;c; ++i)'</td></tr>
+<tr><td></td><td>Fixed a bug that can cause a crash when undo is used in Insert/Add Vertex edit mode</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Fixed a crash when deselecting the current coaster in the ride panel in fly-by-view</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Fixed a rare crash when exiting play mode and the ride panel is open</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>The 'Downloads' category now remembers the last opened folder</td><td>Park File Browser</td><td></td></tr>
+<tr><td></td><td>Added file version check to park file loader</td><td>Files</td><td></td></tr>
+<tr><td></td><td>Further optimized loading of encrypted parks</td><td>Engine</td><td>This was causing hickups when scripts played streamed sounds from large encrypted packages</td></tr>
+<tr><td></td><td>A couple of minor optimizations here and there</td><td>All</td><td></td></tr>
+<tr><td>2.0.4.2</td><td>Fixed a memory leak bug</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Improved detection of corrupted 3ds files</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Fixed a flickering spot volume bug</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Improved spot volumes and halos</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Optimized loading of encrypted parks</td><td>Engine</td><td>Loading of encrypted parks used to be very very slow</td></tr>
+<tr><td></td><td>Added some small optimizations here and there</td><td>Engine</td><td></td></tr>
+<tr><td>2.0.4.1</td><td>Fixed a critical bug introduced by 2.0.4.0, that can cause a crash</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Improved loading and freezing times</td><td>Engine</td><td>Around 10 percent faster on average tracks</td></tr>
+<tr><td></td><td>Improved unfreeze and park closing times</td><td>Engine</td><td></td></tr>
+<tr><td></td><td>Scene Object paths are now displayed relative to park file path in overview</td><td>Editor</td><td>Scenery Overview</td></tr>
+<tr><td></td><td>Fixed a shadow display issue with spot lights caused by a missing file</td><td>Files</td><td></td></tr>
+<tr><td>2.0.4.0</td><td>Global engine optimizations</td><td>Engine</td><td>Performance increase around 10 percent or better</td></tr>
+<tr><td></td><td>Special optimizations when having lots of light sources</td><td>Engine</td><td>Better scaling with number of light sources</td></tr>
+<tr><td></td><td>Special optimizations when having lots of 3D tree objects</td><td>Engine</td><td>Better scaling with number of trees</td></tr>
+<tr><td></td><td>New and improved asynchronous preview image loading</td><td>Multi File Browser</td><td></td></tr>
+<tr><td></td><td>Fixed some issues with 3 tube Euro-Fighter track</td><td>Coasterstyles</td><td></td></tr>
+<tr><td></td><td>Fixed a tree near station in Hybris Park that intersects with walk mode</td><td>Parks</td><td></td></tr>
+<tr><td></td><td>Improved specular light effect on water</td><td>Water</td><td></td></tr>
+<tr><td>2.0.3.0</td><td>Improved rendering speed in editor</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Added Professional Tab</td><td>Editor</td><td>Professional License only</td></tr>
+<tr><td></td><td>Added Import Track Spline option</td><td>Editor</td><td>Professional License only</td></tr>
+<tr><td></td><td>Added Export Track Spline option</td><td>Editor</td><td>Professional License only</td></tr>
+<tr><td></td><td>Added Pursuit View</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Improved sound quality in Fly-By view</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Fixed a bug that may cause a crash when the window gets resized</td><td>Renderer</td><td></td></tr>
+<tr><td></td><td>Fixed broken loading of interlaced PNG files that may cause an Out of Memory crash</td><td>PNG Loader</td><td></td></tr>
+<tr><td></td><td>Fixed a bug that might cause a crash in class ExternalRideView</td><td>Scripting</td><td></td></tr>
+<tr><td></td><td>Fixed a bug that caused weird looking flanges on large pipes and support boxes</td><td>Supports</td><td></td></tr>
+<tr><td></td><td>Fixed a font rendering bug when LCD mode is set to Simple</td><td>Font Renderer</td><td></td></tr>
+<tr><td>2.0.2.2</td><td>Fixed a bug that might cause a crash</td><td>Track Engine</td><td></td></tr>
+<tr><td></td><td>Fixed a bug that caused a 'push sum exceeds 1' warning</td><td>Progress window</td><td></td></tr>
+<tr><td></td><td>Fixed a missing catwalk bug</td><td>Catwalks and railings</td><td></td></tr>
+<tr><td></td><td>Fixed a cartexture mapping bug</td><td>Twisted Inverted style</td><td></td></tr>
+<tr><td>2.0.2.0</td><td>Generated catwalks now take the catwalk color</td><td>Wooden Support Generator</td><td>Existing structures will not change</td></tr>
+<tr><td></td><td>Fixed a bug and improved precision of saving and inserting elements</td><td>NL2ELEMs</td><td></td></tr>
+<tr><td></td><td>Fixed a water rendering bug on NVidia GF6/7</td><td>Renderer</td><td></td></tr>
+<tr><td></td><td>Fixed several intersection glitches</td><td>Coasterstyles</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when hidden wireframe tracks were not hidden when loaded from main menu</td><td>Play Mode</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when two identical files with different case-spellings were added to the recent file list</td><td>Recent Files</td><td></td></tr>
+<tr><td></td><td>More intuitive error message when saving XML files to folder with no write access</td><td>XML files</td><td>Elements, terrain setups and ALTPAC setup files</td></tr>
+<tr><td></td><td>Some default paths were changed from installation folder to the NL2 users files path</td><td>Editor</td><td>Save elements, save terrain setups, save ALTPAC setup</td></tr>
+<tr><td></td><td>Using snap setup for adding footers and updating cursor display on status bar</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Removed double error message when creating new park with already existing folder</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Fixed a bug in scripted operation mode that did not disable block advance buttons after switching to automatic mode from manual block mode</td><td>Scripted Operation Mode</td><td></td></tr>
+<tr><td></td><td>Fixed a bug in the block system controller script of the Scripted Park demo coaster</td><td>Parks</td><td></td></tr>
+<tr><td></td><td>The file browser will now stay at the current item when the preview size is changed</td><td>Multi File Browser</td><td></td></tr>
+<tr><td></td><td>Improved walking on wooden catwalks</td><td>Walkmode</td><td></td></tr>
+<tr><td></td><td>Optimized wooden footer mount LOD</td><td>Supports</td><td></td></tr>
+<tr><td></td><td>The reference for the Coaster class now mentions that the coaster needs to be in scripted operation mode for some methods</td><td>Help</td><td>class com.nolimitscoaster.Coaster</td></tr>
+<tr><td></td><td>Reduced chain and anti-rollback friction on lift sections</td><td>All</td><td>The friction was too high and might have caused a too slow acceleration while leaving the lift</td></tr>
+<tr><td></td><td>Improved error message on graphics cards that are not supported</td><td>Renderer</td><td></td></tr>
+<tr><td>2.0.1.7</td><td>Added shortcut key labels to menu</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Improved loading and freezing times (around 2.5 times faster on large wooden coasters)</td><td>Renderer</td><td></td></tr>
+<tr><td></td><td>Improved rendering performance on large wooden coasters (typically 7 percent faster depending on graphics card)</td><td>All</td><td>Renderer</td></tr>
+<tr><td></td><td>Fixed a crash when exiting from Editor while context menu opened</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Fixed a crash when optimizing wooden support beams</td><td>Supports</td><td></td></tr>
+<tr><td></td><td>Fixed several glitches</td><td>All</td><td></td></tr>
+<tr><td></td><td>Added time demo mode. Will run for 3 minutes and will print average and total frames (the higher the better)</td><td>All</td><td>use -t as commandline parameter when starting exe</td></tr>
+<tr><td>2.0.1.4</td><td>Fixed a crash when loading parks with individual car setups</td><td>All</td><td></td></tr>
+<tr><td></td><td>Fixed a bug and possible crash when multiple coasters having tunnels through terrain</td><td>Terrain and Tunnels</td><td></td></tr>
+<tr><td></td><td>Fixed twisted brake textures</td><td>Twisted Coaster Styles</td><td></td></tr>
+<tr><td></td><td>Fixed several small glitches</td><td>All</td><td></td></tr>
+<tr><td></td><td>Improved BMP file loader supporting more formats</td><td>BMP files</td><td></td></tr>
+<tr><td></td><td>Improved image resizing</td><td>All</td><td>Previews and mipmaps</td></tr>
+<tr><td>2.0.1.2</td><td>Fixed a crash when using shuttle mode</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Fixed a crash when connecting short pieces of track to switches</td><td>Editor</td><td></td></tr>
+<tr><td></td><td>Fixed file filters in scene object browser</td><td>NL2SCO Editor</td><td></td></tr>
+<tr><td></td><td>Fixed broken clearance envelope demo object</td><td>Scene Objects</td><td></td></tr>
+<tr><td>2.0.1.0</td><td>Fixed a crash when no sound devices are available</td><td>Sound Layer</td><td></td></tr>
+<tr><td></td><td>Fixed a bug in StreamSound to Train assignment</td><td>Scripting</td><td></td></tr>
+<tr><td></td><td>Fixed a font rendering bug when Windows text magnification was set to 125%</td><td>Help Window</td><td></td></tr>
+<tr><td></td><td>Fixed a typo in the scripting examples</td><td>Help</td><td>Scripting API - The Basics</td></tr>
+<tr><td></td><td>Fixed a crash in the wooden support generator</td><td>Wooden Support Generator</td><td></td></tr>
+<tr><td></td><td>Fixed a crash when exiting from minimized state</td><td>All</td><td></td></tr>
+<tr><td></td><td>Fixed a crash when setting 8 terrain layers</td><td>Terrain Settings</td><td></td></tr>
+<tr><td></td><td>Fixed a bug when changing transfer table display structure</td><td>Editor</td><td>Transfer Table Settings</td></tr>
+<tr><td></td><td>Fixed a couple of minor display bugs</td><td>All</td><td></td></tr>
+<tr><td></td><td>Fixed a texture format incompatibility issue</td><td>Renderer</td><td></td></tr>
+<tr><td></td><td>Added some general optimizations</td><td>Renderer</td><td></td></tr>
+<tr><td></td><td>Fixed a performance issue related to blending on AMD graphics cards</td><td>Renderer</td><td></td></tr>
+<tr><td></td><td>Added missing signs to Tango Park</td><td>Parks</td><td></td></tr>
+<tr><td></td><td>Improved dynamic weather script in Hybris Park</td><td>Parks</td><td></td></tr>
+<tr><td></td><td>Added 'Fix Ambient Materials' option to NL2SCO editor</td><td>NL2SCO Editor</td><td>Can be used for 3DS files exported from Sketchup, which saves black ambient materials</td></tr>
+<tr><td></td><td>Added station row separator LOD</td><td>Stations</td><td></td></tr>
+<tr><td></td><td>Added tutorial for creating straight track</td><td>Help</td><td></td></tr>
+<tr><td>2.0.0.2</td><td>Fixed a bug: It was not possible to close the application window in main menu</td><td>Demo Version</td><td>Full version not affected</td></tr>
+<tr><td>2.0.0.1</td><td>Fixed a crash when exiting the demo from play mode</td><td>Demo Version</td><td>Full version not affected</td></tr>
+<tr><td>2.0.0.0</td><td>Initial Release</td><td>All</td><td></td></tr>
+</table>
+Page: <a href="news.html">1</a> <a href="news2.html">2</a> <a href="news3.html">3</a> 4
+</body>
+</html>

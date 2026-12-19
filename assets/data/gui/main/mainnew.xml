@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="" contentx="158" contenty="338" contentwidth="792" contentheight="69" closeable="false" resizable="false" moveable="false" border="false" fading="false" shadow="false" centered="false">
+      <views>
+        <view type="buttonview" style="menu" x="10" y="10" w="115" h="50">
+          <tooltip>Load and play parks</tooltip>
+          <customfocusorderpos x="0" y="0"/>
+          <title>PLAY</title>
+          <event baseid="nl2.main.play"/>
+        </view>
+        <view type="buttonview" style="menu" x="135" y="10" w="142" h="50">
+          <tooltip>Open the editor to create or edit parks</tooltip>
+          <customfocusorderpos x="20" y="0"/>
+          <title>EDITOR</title>
+          <event baseid="nl2.main.edit"/>
+        </view>
+        <view type="buttonview" style="menu" x="287" y="10" w="127" h="50">
+          <tooltip>Change application settings</tooltip>
+          <customfocusorderpos x="30" y="0"/>
+          <title>SETUP</title>
+          <event baseid="nl2.main.setup"/>
+        </view>
+        <view type="buttonview" style="menu" x="424" y="10" w="111" h="50">
+          <tooltip>Show the help window</tooltip>
+          <customfocusorderpos x="40" y="0"/>
+          <title>HELP</title>
+          <event baseid="nl2.main.help"/>
+        </view>
+        <view type="buttonview" style="menu" x="545" y="10" w="112" h="50">
+          <tooltip>Show credits and version information</tooltip>
+          <customfocusorderpos x="50" y="0"/>
+          <title>INFO</title>
+          <event baseid="nl2.main.info"/>
+        </view>
+        <view type="buttonview" style="menu" x="668" y="10" w="115" h="50">
+          <tooltip>This will quit the application</tooltip>
+          <customfocusorderpos x="60" y="0"/>
+          <title>QUIT</title>
+          <event baseid="nl2.main.quit"/>
+        </view>
+        <view type="imagemapview" x="102" y="0" w="32" h="32">
+          <tooltip>Close the currently loaded park</tooltip>
+          <customfocusorderpos x="10" y="0"/>
+          <stringvalue>base:data/gui/main/close_button1.png</stringvalue>
+          <event baseid="nl2.main.close"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

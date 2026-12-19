@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Import / Export Tab</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_reference.png" alt="Reference">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="reference.html">Reference Index</a>
+<a href="editor.html">Editor</a>
+<br>
+<br>
+<h2>Import / Export Tab</h2>
+Contains all import and export functions for track, supports, terrain and scenery.
+
+<br>
+<br>
+
+<h3>Export Track</h3>
+This option allows the longest track of the currently selected coaster to be exported to a CSV (comma separated values) text file.
+The file will be written using a specific data format. Read the <a href="fileformats.html#csvspline">CSV File Format</a> description for more information about this data format.
+
+
+<br>
+<br>
+
+<h3>Import Track</h3>
+This option allows to import a track spline from a series of points stored inside a CSV (comma separated values) text file. A park needs to be loaded and a current coaster needs to be selected, which must not be frozen. This option will add a piece of track based on interpolating the points stored in the file.
+The file needs to contain specific data. Use the Export Track option to check out the data format or read the <a href="fileformats.html#csvspline">CSV File Format</a> description for more information about this data format.
+
+
+<br>
+<br>
+
+<h3>Export Track Speeds</h3>
+This option allows to export the speeds along the track of the currently selected coaster to a text file.
+
+<br>
+<br>
+
+<h3>Export Track Sections</h3>
+This option allows to export the track sections (stations, lifts, brakes, transports and so on) of the currently selected coaster to a text file.
+
+<br>
+<br>
+
+<h3>Export Supports</h3>
+This option allows to export the supports of the currently selected coaster to an XML data file. 
+The file will be written using a NoLimits 2 specific XML data format. Read the <a href="fileformats.html#xmlsupports">XML Supports File Format</a> description for more information about this data format.
+
+
+<br>
+<br>
+
+<h3>Import Supports</h3>
+This option allows to import supports from an XML data file. A park needs to be loaded and a current coaster needs to be selected, which must not be frozen. 
+The file format is a NoLimits 2 specific XML data format. Use the <i>Export Supports</i> option to check out the data format or read the <a href="fileformats.html#xmlsupports">XML Supports File Format</a> description for more information about this data format.
+
+
+<br>
+<br>
+
+<h3>Export Terrain</h3>
+This option allows to export the terrain of the currently opened park, either to an XML data file or to a 3D model file (Wavefront OBJ). A park with a terrain needs to be loaded.
+
+<br>
+<br>
+
+<h3>Import Terrain</h3>
+This option allows to import terrain from an XML data file written by <i>Export Terrain</i>. A park needs to be loaded.
+
+<br>
+<br>
+
+<h3>Terrain from Scenery</h3>
+This option allows to set the terrain height based on a scenery object. A park needs to be loaded and a single scenery object needs to be selected. This option will sample the scenery object and set the terrain height so that it will match the upper faces of the scenery object (or the lower faces, depending on the scan option).
+This option is designed to set the terrain from a scenery object with a pseudo terrain layout. After the scenery object was sampled and the terrain was set, this pseudo terrain scenery object might be deleted.
+
+<br>
+<br>
+
+<h3>Export Scenery</h3>
+This option allows to export all scenery object settings of the currently opened park to an XML data file. 
+The file will be written using a NoLimits 2 specific XML data format. Read the <a href="fileformats.html#xmlscenery">XML Scenery File Format</a> description for more information about this data format.
+
+<br>
+<br>
+
+<h3>Import Scenery</h3>
+This option allows to import scenery objects from an XML data file. A park needs to be loaded. 
+The file format is a NoLimits 2 specific XML data format. Use the <i>Export Scenery</i> option to check out the data format or read the <a href="fileformats.html#xmlscenery">XML Scenery File Format</a> description for more information about this data format.
+
+</body>
+</html>

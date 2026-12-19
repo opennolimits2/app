@@ -1,0 +1,101 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <title>Scripting API - Introduction</title>
+</head>
+<body background="../graphics/background2.png">
+<img src="../graphics/heading_scriptingapi.png" alt="Scripting API">
+<br>
+<br>
+<a href="../index.html">Home</a>
+<a href="scriptingapi.html">Scripting API Index</a>
+<br>
+<br>
+<h2>Introduction</h2>
+
+<ul>
+  <li><a href="#whatiscriptinglanguage">What is a Scripting Language</a></li>
+  <li><a href="#whatmeansali">What means API</a></li>
+  <li><a href="#whatcanitdo">What can it do</a></li>
+  <li><a href="#howdoesitwork">What does the language provide</a></li>
+  <li><a href="#whatyouneed">What you need</a></li>  
+</ul>
+<br>
+
+<hr>
+
+<a name="whatiscriptinglanguage"></a>
+<h3>What is a Scripting Language</h3>
+Open NoLimits 2 comes with a powerful scripting language. A scripting language is a text based programming language that can be used to extend the application by doing 
+things, the standard user interface does not provide. 
+The difference between a normal programming language and a scripting language is, that normal languages typically transform the code into executable machine or byte code before execution, while a scripting language directly executes the text files with the source code without any previously done translation.
+
+<br>
+
+<a name="whatmeansali"></a>
+<h3>What means API</h3>
+API stands for Application Programming Interface. It is the set of protocols, interfaces and documentation to access the supported scripting features of the Open NoLimits 2 application. While developing scripts for Open NoLimits 2, you will want to check out these pages, especially the <a href="../api/index.html">Class Overview</a> with all available interfaces and protocols.
+These pages provide information about what interface does what.
+
+<br>
+
+<a name="whatcanitdo"></a>
+<h3>What can it do</h3>
+You can create scripts and add them to scene objects, coasters, environments. You can also write plugins for the editor. The editor plugin API is quite small at the moment, it only allows to change terrain height markers. The scripting engine is highly extensible, we will add more features in future versions, when we are able to better understand what features our users want.
+The full power of the scripting engine comes to life when scripts will be assigned to scene objects, coasters or environments. Every instance of scene object or coaster will have it is own script running. Here is a short list of what you can do:
+
+<ul>
+  <li>Move, rotate, scale scene objects</li>
+  <li>Move, rotate, scale sub objects (elements/layers) relatively to parent sub objects</li>
+  <li>Hide scene objects</li>
+  <li>Play sounds</li>
+  <li>Detect when trains are running over trigger points</li>
+  <li>Create internal track triggers</li>  
+  <li>Change the scene object's entity color (that might affect NL2MAT materials used by the scene object)</li>
+  <li>Add external ride cameras</li>
+</ul>
+
+
+The water splash effect is a good example of what is possible with the scripting engine. It does quite a lot from the above list. It is an NL2SCO scene object that has a script included. At initialization time, the script will detect the location of its scene object (the hint box). It will hide the box, so that it
+becomes invisible in play mode. It will then detect the nearest coaster track. It will create a track trigger point at the nearest track and will wait for a train to pass by that track trigger. Everytime a train will pass by, it will animated a couple of sub objects from the scene object's 3D model file. Each water effect sprite is a sub object of the model file. 
+The scene object uses custom <a href="nl2mateditor.html">NL2MAT materials</a> with a sprite effect. The script implements a particle system that is animating the sub objects to fullfill the effect of water splashes.
+
+<br>
+
+<a name="howdoesitwork"></a>
+<h3>What does the language provide</h3>
+
+The script files are text files that are added to a scene object, coaster or environment and will be executed for every instance of scene object, coaster or environment while running the <a href="play.html">Play Mode</a>.
+For scene objects, you need to create a NL2SCO file to add the script to it. For environments, the script needs to be added using the <a href="environmenteditor.html">Environment Editor</a>. Scripts can be added to coasters directly from using the <a href="coastertab.html">coaster tab</a> inside the <a href="editor.html">editor</a>.
+The scripting language is an object oriented programming language very similar to existing object oriented languages like Java&trade;, C# or C++. You can do all things that you typically can do in these kind of languages. There is also a small set of helper classes that you can use. Here is a short list of language features:
+
+<ul>
+  <li>Several internal data types including bool, integer and floating point types</li>
+  <li>Math operators such as addition, subtraction, multiplication, division, modulo</li>
+  <li>Loops including for, while, do while</li>
+  <li>If/else and switches</li>
+  <li>Classes and inheritence</li>
+  <li>Virtual and static methods</li>
+  <li>Interfaces and abstract classes</li>
+  <li>Multi-Dimensional arrays</li>
+  <li>String manipulation</li>
+  <li>Garbage collector based memory allocation</li>
+  <li>Each script can use several classes organized as packages (modules)</li>
+</ul>
+
+
+<a name="whatyouneed"></a>
+<h3>What you need</h3>
+The script files are text files, so all you need is a text editor of your choice. Also you need to have some advanced programming skills, prefably in an object oriented programming language. If yes, you will be ready to start right away. If not, we recommend to get familar with the Java&trade; or C# programming languages first, both are closest to the NoLimits scripting language.
+
+<br>
+<br>
+<hr>
+
+Java and Oracle are registered trademarks of Oracle and/or its affiliates. Other names may be trademarks of their respective owners.
+<br>
+<br>
+
+</body>
+</html>

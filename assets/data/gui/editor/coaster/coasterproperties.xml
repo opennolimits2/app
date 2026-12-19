@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Coaster Properties" contentx="1620" contenty="540" contentwidth="600" contentheight="462" closeable="true" resizable="true" mincontentwidth="600" mincontentheight="462" moveable="true" border="true" shadow="true" centered="false">
+      <views>
+        <view type="tabview" taboffsetx="0" x="8" y="8" w="584" h="414" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="8" stickyrightborder="8" stickytopborder="8" stickybottomborder="40">
+          <view type="view" x="0" y="0" w="580" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="textfieldview" readonly="false" border="true" alignright="false" x="88" y="24" w="278" stickyleft="true" stickyright="false" stickytop="false" stickybottom="false" stickyleftborder="88" stickyrightborder="100" stickytopborder="0" stickybottomborder="0">
+              <tooltip>The name of the coaster</tooltip>
+              <event baseid="name.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="39" y="24" w="37" h="13">
+              <title>Name:</title>
+            </view>
+            <view type="borderview" borderstyle="normal" x="88" y="72" w="484" h="286" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="88" stickyrightborder="8" stickytopborder="72" stickybottomborder="8">
+              <view type="scrollview" x="0" y="0" w="480" h="283" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="textfieldview" readonly="false" border="false" alignright="false" multiline="true" autowrap="true" x="0" y="0" w="480" h="283">
+                  <tooltip>Optional description of the coaster</tooltip>
+                  <event baseid="description.textfield"/>
+                </view>
+              </view>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="8" y="76" w="68" h="13">
+              <title>Description:</title>
+            </view>
+            <title>Info</title>
+          </view>
+          <view type="view" x="0" y="0" w="580" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="borderview" borderstyle="normal" x="8" y="8" w="564" h="168" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="8" stickyrightborder="8" stickytopborder="8" stickybottomborder="190">
+              <view type="scrollview" x="0" y="0" w="560" h="165" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="treeview" selectmode="single" rootalwaysopen="true" x="0" y="0" w="560" h="165">
+                  <event baseid="styles.tree"/>
+                </view>
+              </view>
+            </view>
+            <view type="view" x="0" y="178" w="580" h="188" stickyleft="true" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+              <view type="borderview" borderstyle="normal" x="8" y="10" w="156" h="116">
+                <view type="imageview" x="0" y="0" w="152" h="113" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                  <event baseid="stylepreview.image"/>
+                </view>
+              </view>
+              <view type="labelview" halign="left" valign="top" x="172" y="14" w="60" h="13">
+                <tooltip>The name of the coaster style</tooltip>
+                <title>Stylename</title>
+                <event baseid="stylename.label"/>
+              </view>
+              <view type="labelview" halign="left" valign="top" x="172" y="34" w="81" h="13">
+                <title>Stylecomment</title>
+                <event baseid="stylecomment.label"/>
+              </view>
+              <view type="labelview" halign="right" valign="top" x="175" y="62" w="62" h="13">
+                <title>Worn Type:</title>
+              </view>
+              <view type="comboboxview" x="248" y="62" w="120">
+                <tooltip>The worn level of the coaster</tooltip>
+                <event baseid="worntype.combobox"/>
+              </view>
+              <view type="checkboxview" x="394" y="62" w="69">
+                <title>Option 0</title>
+                <event baseid="styleoption0.checkbox"/>
+              </view>
+              <view type="checkboxview" x="394" y="82" w="69">
+                <title>Option 1</title>
+                <event baseid="styleoption1.checkbox"/>
+              </view>
+              <view type="comboboxview" x="248" y="90" w="120">
+                <tooltip>The paint style of rails (Steel coasters only)</tooltip>
+                <event baseid="railtype.combobox"/>
+              </view>
+              <view type="labelview" halign="right" valign="top" x="183" y="94" w="54" h="13">
+                <title>Rail Type:</title>
+              </view>
+              <view type="checkboxview" x="394" y="102" w="69">
+                <title>Option 2</title>
+                <event baseid="styleoption2.checkbox"/>
+              </view>
+              <view type="checkboxview" x="208" y="124" w="175">
+                <tooltip>When enabled, some steel supports will be made of metal without paint</tooltip>
+                <title>No Paint on Steel Supports</title>
+                <event baseid="nopaint.checkbox"/>
+              </view>
+              <view type="checkboxview" x="394" y="122" w="69">
+                <title>Option 3</title>
+                <event baseid="styleoption3.checkbox"/>
+              </view>
+              <view type="checkboxview" x="394" y="142" w="69">
+                <title>Option 4</title>
+                <event baseid="styleoption4.checkbox"/>
+              </view>
+              <view type="checkboxview" x="394" y="162" w="69">
+                <title>Option 5</title>
+                <event baseid="styleoption5.checkbox"/>
+              </view>
+            </view>
+            <title>Style</title>
+          </view>
+          <view type="view" x="0" y="0" w="580" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="comboboxview" x="118" y="20" w="188">
+              <tooltip>The operation mode of the coaster</tooltip>
+              <event baseid="operationmode.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="14" y="21" w="94" h="13">
+              <title>Operation Mode:</title>
+            </view>
+            <view type="comboboxview" x="118" y="60" w="188">
+              <tooltip>The physics model (friction model) of the simulation</tooltip>
+              <event baseid="frictionmodel.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="27" y="61" w="84" h="13">
+              <title>Physics Model:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="88" w="80">
+              <tooltip>Speed loss that is the same at any speed</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="rollingresistance.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="50" y="92" w="146" h="13">
+              <title>Rolling Resistance:</title>
+              <event baseid="rollingresistance.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="296" y="92" w="30" h="13">
+              <title>1</title>
+              <event baseid="rollingresistanceunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="114" w="80">
+              <tooltip>Speed loss that grows with the square of the speed, like air resistance</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="airdrag.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="50" y="118" w="146" h="13">
+              <title>Air Drag:</title>
+              <event baseid="airdrag.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="296" y="118" w="30" h="13">
+              <title>1/m</title>
+              <event baseid="airdragunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="140" w="80">
+              <tooltip>Speed loss that grows evenly with the speed</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="linearterm.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="50" y="144" w="146" h="13">
+              <title>Linear Term:</title>
+              <event baseid="linearterm.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="296" y="144" w="30" h="13">
+              <title>1/s</title>
+              <event baseid="lineartermunit.label"/>
+            </view>
+            <view type="comboboxview" x="118" y="180" w="188">
+              <tooltip>Where the spline sits: at the center of rails, at the heartline of the riders (depends on coaster style) or at a custom offset</tooltip>
+              <event baseid="splinepostype.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="17" y="181" w="94" h="13">
+              <title>Spline Position:</title>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="208" w="80">
+              <tooltip>The spline offset on the local x-axis, editable with Custom</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="coroffsetx.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="50" y="212" w="146" h="13">
+              <title>Offset-X:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="296" y="212" w="30" h="13">
+              <title>Unit</title>
+              <event baseid="coroffsetxunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="210" y="234" w="80">
+              <tooltip>The spline offset on the local y-axis, editable with Custom</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="coroffsety.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="50" y="238" w="146" h="13">
+              <title>Offset-Y:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="296" y="238" w="30" h="13">
+              <title>Unit</title>
+              <event baseid="coroffsetyunit.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="170" y="273">
+              <tooltip>Angle offset that shifts the range of the lower and upper 4D rotation limits</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="4dangle1.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="63" y="275" w="97" h="13">
+              <title>4D Range Offset:</title>
+              <event baseid="4dangle1.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="235" y="275" w="6" h="13">
+              <title>°</title>
+              <event baseid="4dangle3.label"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="170" y="303">
+              <tooltip>The 4D rotation that should be used on tracks where it is not possible to add 4D parameter points (e.g. on transfer tracks and switch tracks)</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="4dangle2.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="29" y="305" w="131" h="13">
+              <title>4D Angle on Transfers:</title>
+              <event baseid="4dangle2.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="235" y="305" w="6" h="13">
+              <title>°</title>
+              <event baseid="4dangle4.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="255" y="275" w="35" h="13">
+              <title>Range</title>
+              <event baseid="4dangle5.label"/>
+            </view>
+            <title>Mode</title>
+          </view>
+          <view type="view" x="0" y="0" w="580" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="spinbuttonview" intvaluebuddy="numtrains.textfield" x="178" y="20"/>
+            <view type="spinbuttonview" intvaluebuddy="carspertrain.textfield" x="358" y="20">
+              <event baseid="carspertrain.spinbutton"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="130" y="20" w="48">
+              <tooltip>The number of trains</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="numtrains.textfield"/>
+            </view>
+            <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="310" y="20" w="48">
+              <tooltip>The number of cars per train</tooltip>
+              <stringvalue>0</stringvalue>
+              <event baseid="carspertrain.textfield"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="15" y="21" w="103" h="13">
+              <title>Number of Trains:</title>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="213" y="21" w="86" h="13">
+              <title>Cars per Train:</title>
+            </view>
+            <view type="comboboxview" x="110" y="50" w="110">
+              <event baseid="harnesstype.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="18" y="52" w="82" h="13">
+              <title>Harness Type:</title>
+              <event baseid="harnesstype.label"/>
+            </view>
+            <view type="checkboxview" x="20" y="80" w="119">
+              <tooltip>When activated, the trains will play no roll sound effects</tooltip>
+              <title>Mute Roll Sounds</title>
+              <event baseid="mutetrainsroll.checkbox"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="30" y="128" w="40" h="13">
+              <title>Train...</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="230" y="128" w="32" h="13">
+              <title>Car...</title>
+            </view>
+            <view type="comboboxview" x="50" y="148" w="88">
+              <tooltip>Selects the current train for individual setup</tooltip>
+              <event baseid="indtrain.combobox"/>
+            </view>
+            <view type="comboboxview" x="250" y="148" w="88">
+              <tooltip>Selects the current car for individual setup</tooltip>
+              <event baseid="indcar.combobox"/>
+            </view>
+            <view type="buttonview" x="50" y="188">
+              <tooltip>Open the individual color and texture setup window</tooltip>
+              <title>Color Setup</title>
+              <event baseid="indtrainsetup.button"/>
+            </view>
+            <view type="buttonview" x="250" y="188">
+              <tooltip>Open the individual color and texture setup window</tooltip>
+              <title>Color Setup</title>
+              <event baseid="indcarsetup.button"/>
+            </view>
+            <view type="checkboxview" x="50" y="230" w="108">
+              <tooltip>Put the train backwards on the track</tooltip>
+              <title>Run Backwards</title>
+              <event baseid="indtrainbackwards.checkbox"/>
+            </view>
+            <view type="checkboxview" x="50" y="258" w="141">
+              <tooltip>Trains removed from the track will not be simulated or displayed at all</tooltip>
+              <title>Removed From Track</title>
+              <event baseid="indtrainremovefromtrack.checkbox"/>
+            </view>
+            <view type="comboboxview" x="91" y="294" w="148">
+              <tooltip>Selects the start block of the train</tooltip>
+              <event baseid="indtrainstartblock.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="18" y="296" w="66" h="13">
+              <title>Start Block:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="18" y="344" w="160" h="13" stickyleft="false" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="9">
+              <title>* Has Individual Color Setup</title>
+              <event baseid="indcolorsetup.label"/>
+            </view>
+            <title>Trains</title>
+          </view>
+          <view type="view" x="0" y="0" w="580" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="labelview" halign="left" valign="top" x="30" y="17" w="20" h="13">
+              <title>Car</title>
+              <event baseid="carcolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="130" y="17" w="48" h="13">
+              <title>Harness</title>
+              <event baseid="harnesscolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="230" y="17" w="46" h="13">
+              <title>Chassis</title>
+              <event baseid="chassiscolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="330" y="17" w="40" h="13">
+              <title>Wheels</title>
+              <event baseid="wheelcolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="430" y="17" w="51" h="13">
+              <title>Wheels 2</title>
+              <event baseid="wheel2color.label"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="30" y="35">
+              <event baseid="car.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="130" y="35">
+              <event baseid="harness.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="230" y="35">
+              <event baseid="chassis.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="330" y="35">
+              <event baseid="wheel.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="430" y="35">
+              <event baseid="wheel2.colorfield"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="30" y="87" w="26" h="13">
+              <title>Seat</title>
+              <event baseid="seatcolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="130" y="87" w="32" h="13">
+              <title>Bogie</title>
+              <event baseid="bogiecolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="230" y="87" w="37" h="13">
+              <title>Accent</title>
+              <event baseid="accentcolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="330" y="87" w="48" h="13">
+              <title>Accent 2</title>
+              <event baseid="accent2color.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="430" y="87" w="28" h="13">
+              <title>Floor</title>
+              <event baseid="floorcolor.label"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="30" y="105">
+              <event baseid="seat.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="130" y="105">
+              <event baseid="bogie.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="230" y="105">
+              <event baseid="accent.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="330" y="105">
+              <event baseid="accent2.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="430" y="105">
+              <event baseid="floor.colorfield"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="30" y="177" w="58" h="13">
+              <title>Wireframe</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="130" y="177" w="62" h="13">
+              <title>Cross Ties</title>
+              <event baseid="crosstiescolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="230" y="177" w="51" h="13">
+              <title>Catwalks</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="330" y="177" w="37" h="13">
+              <title>Tunnel</title>
+              <event baseid="tunnelcolor.label"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="30" y="195">
+              <tooltip>The color used for the wireframe display (when it is not the current coaster)</tooltip>
+              <event baseid="wireframe.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="130" y="195">
+              <event baseid="crossties.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="230" y="195">
+              <event baseid="catwalk.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="330" y="195">
+              <tooltip>The tunnel color (will be ignored for concrete or wooden tunnels)</tooltip>
+              <event baseid="tunnel.colorfield"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="30" y="247" w="27" h="13">
+              <title>Rails</title>
+              <event baseid="railscolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="130" y="247" w="62" h="13">
+              <title>Main Spine</title>
+              <event baseid="mainspinecolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="230" y="247" w="52" h="13">
+              <title>Supports</title>
+              <event baseid="supportscolor.label"/>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="330" y="247" w="54" h="13">
+              <title>Handrails</title>
+              <event baseid="handrailscolor.label"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="30" y="265">
+              <event baseid="rails.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="130" y="265">
+              <event baseid="mainspine.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="230" y="265">
+              <event baseid="supports.colorfield"/>
+            </view>
+            <view type="colorfieldview" autotooltipfromcolor="false" x="330" y="265">
+              <event baseid="handrails.colorfield"/>
+            </view>
+            <view type="comboboxview" x="150" y="328" w="150">
+              <tooltip>The main spine color scheme</tooltip>
+              <event baseid="spinecolorscheme.combobox"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="22" y="332" w="120" h="13">
+              <title>Spine Color Scheme:</title>
+            </view>
+            <title>Colors</title>
+          </view>
+          <view type="view" x="0" y="0" w="580" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="borderview" borderstyle="normal" x="8" y="20" w="564" h="306" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="8" stickyrightborder="8" stickytopborder="20" stickybottomborder="40">
+              <view type="scrollview" x="0" y="0" w="560" h="303" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+                <view type="listview" wideselection="true" selectmode="single" eleminsettop="1" eleminsetbottom="1" eleminsetleft="1" eleminsetright="1" x="0" y="0" w="560" h="303">
+                  <event baseid="scripts.list"/>
+                </view>
+              </view>
+            </view>
+            <view type="buttonview" x="8" y="334" w="88" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="8" stickyrightborder="0" stickytopborder="0" stickybottomborder="8">
+              <tooltip>Add a script to the coaster</tooltip>
+              <title>Add</title>
+              <event baseid="addscriptdesc.button"/>
+            </view>
+            <view type="buttonview" x="108" y="334" w="88" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="108" stickyrightborder="0" stickytopborder="0" stickybottomborder="8">
+              <tooltip>Add a script (from a script description file) to the coaster</tooltip>
+              <title>Add From File</title>
+              <event baseid="addscriptdescfile.button"/>
+            </view>
+            <view type="buttonview" x="208" y="334" w="88" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="208" stickyrightborder="0" stickytopborder="0" stickybottomborder="8">
+              <tooltip>Remove a script from the coaster</tooltip>
+              <title>Remove</title>
+              <event baseid="removescript.button"/>
+            </view>
+            <view type="buttonview" x="308" y="334" w="88" stickyleft="true" stickyright="false" stickytop="false" stickybottom="true" stickyleftborder="308" stickyrightborder="0" stickytopborder="0" stickybottomborder="8">
+              <tooltip>Edit the script description settings</tooltip>
+              <title>Settings</title>
+              <event baseid="scriptsettings.button"/>
+            </view>
+            <title>Scripts</title>
+          </view>
+          <view type="view" x="0" y="0" w="580" h="378" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <visible>false</visible>
+            <view type="labelview" halign="right" valign="top" x="133" y="25" w="122" h="13">
+              <title>Total Length of Track:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="25" w="30" h="13">
+              <title>Label</title>
+              <event baseid="totaltracklength.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="83" y="55" w="172" h="13">
+              <title>Length of Track (w/o Storage):</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="55" w="30" h="13">
+              <title>Label</title>
+              <event baseid="withoutstoragelength.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="185" y="85" w="70" h="13">
+              <title>Max. Height:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="85" w="30" h="13">
+              <title>Label</title>
+              <event baseid="maxheight.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="188" y="115" w="67" h="13">
+              <title>Min. Height:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="115" w="30" h="13">
+              <title>Label</title>
+              <event baseid="minheight.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="123" y="145" w="132" h="13">
+              <title>Max. Height Difference:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" enabletooltip="true" x="270" y="145" w="30" h="13">
+              <tooltip>Difference between max and min height of track.</tooltip>
+              <title>Label</title>
+              <event baseid="maxheightdif.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="112" y="175" w="143" h="13">
+              <title>Max. Height over Terrain:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="175" w="30" h="13">
+              <tooltip>The maximum height between track and terrain below the track.</tooltip>
+              <title>Label</title>
+              <event baseid="maxheightoverterrain.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="177" y="205" w="78" h="13">
+              <title>Highest Drop:</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="205" w="30" h="13">
+              <title>Label</title>
+              <event baseid="highestdrop.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="116" y="235" w="139" h="13">
+              <title>Max. Speed (estimated):</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="235" w="30" h="13">
+              <title>Label</title>
+              <event baseid="maxspeed.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="62" y="265" w="193" h="13">
+              <title>Max. Vertical G-Force (estimated):</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="265" w="30" h="13">
+              <title>Label</title>
+              <event baseid="maxvertg.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="65" y="295" w="190" h="13">
+              <title>Min. Vertical G-Force (estimated):</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="295" w="30" h="13">
+              <title>Label</title>
+              <event baseid="minvertg.label"/>
+            </view>
+            <view type="labelview" halign="right" valign="top" x="65" y="325" w="190" h="13">
+              <title>Max. Lateral G-Force (estimated):</title>
+            </view>
+            <view type="labelview" halign="left" valign="top" x="270" y="325" w="30" h="13">
+              <title>Label</title>
+              <event baseid="maxlatg.label"/>
+            </view>
+            <title>Statistics</title>
+          </view>
+        </view>
+        <view type="buttonview" x="332" y="418" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="188" stickytopborder="0" stickybottomborder="8">
+          <title>Help</title>
+          <event baseid="gui.help"/>
+        </view>
+        <view type="buttonview" x="420" y="418" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="100" stickytopborder="0" stickybottomborder="8">
+          <title>OK</title>
+          <event baseid="gui.ok"/>
+        </view>
+        <view type="buttonview" x="508" y="418" stickyleft="false" stickyright="true" stickytop="false" stickybottom="true" stickyleftborder="0" stickyrightborder="12" stickytopborder="0" stickybottomborder="8">
+          <title>Cancel</title>
+          <event baseid="gui.cancel"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

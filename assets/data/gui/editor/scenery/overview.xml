@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Scene Objects Overview" contentx="1673" contenty="478" contentwidth="497" contentheight="565" closeable="true" resizable="true" mincontentwidth="200" mincontentheight="565" moveable="true" border="true" alwaysactive="true" shadow="true" centered="false">
+      <views>
+        <view type="borderview" borderstyle="normal" x="10" y="10" w="377" h="545" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="10" stickyrightborder="110" stickytopborder="10" stickybottomborder="10">
+          <view type="scrollview" x="0" y="0" w="373" h="542" stickyleft="true" stickyright="true" stickytop="true" stickybottom="true" stickyleftborder="0" stickyrightborder="0" stickytopborder="0" stickybottomborder="0">
+            <view type="treeview" selectmode="custom" rootalwaysopen="true" x="0" y="0" w="373" h="542">
+              <event baseid="scenery.tree"/>
+            </view>
+          </view>
+        </view>
+        <view type="buttonview" x="397" y="20" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <tooltip>Choose the selected object for the &apos;Add Object&apos; edit mode</tooltip>
+          <title>Choose</title>
+          <event baseid="choose.button"/>
+        </view>
+        <view type="buttonview" x="397" y="70" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <title>Reload</title>
+          <event baseid="reload.button"/>
+        </view>
+        <view type="buttonview" x="397" y="110" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <tooltip>Opens the NL2SCO Editor for a selected object</tooltip>
+          <title>Edit</title>
+          <event baseid="edit.button"/>
+        </view>
+        <view type="buttonview" x="397" y="160" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <tooltip>Open the properties for the object selected in the list</tooltip>
+          <title>Properties</title>
+          <event baseid="properties.button"/>
+        </view>
+        <view type="buttonview" x="397" y="210" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <tooltip>Replace the selected objects with another object type</tooltip>
+          <title>Replace</title>
+          <event baseid="replace.button"/>
+        </view>
+        <view type="buttonview" x="397" y="260" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="160" stickybottomborder="0">
+          <tooltip>Delete the objects selected in the list</tooltip>
+          <title>Delete</title>
+          <event baseid="delete.button"/>
+        </view>
+        <view type="buttonview" x="397" y="290" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <tooltip>Delete all references to scene objects that could not be loaded</tooltip>
+          <title>Delete Invalid</title>
+          <event baseid="deleteinvalid.button"/>
+        </view>
+        <view type="buttonview" x="397" y="340" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="10" stickybottomborder="0">
+          <tooltip>Lock the instances from the list so that they cannot be accidently moved</tooltip>
+          <title>Lock</title>
+          <event baseid="lock.button"/>
+        </view>
+        <view type="buttonview" x="397" y="370" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="40" stickybottomborder="0">
+          <tooltip>Unlock the instances from the list so that they can be moved again</tooltip>
+          <title>Unlock</title>
+          <event baseid="unlock.button"/>
+        </view>
+        <view type="buttonview" x="397" y="420" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="10" stickybottomborder="0">
+          <tooltip>Make the instances from the list invisible</tooltip>
+          <title>Hide</title>
+          <event baseid="hide.button"/>
+        </view>
+        <view type="buttonview" x="397" y="450" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="10" stickybottomborder="0">
+          <tooltip>Make selected invisible instances visible again</tooltip>
+          <title>Unhide</title>
+          <event baseid="unhide.button"/>
+        </view>
+        <view type="buttonview" x="397" y="490" w="90" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="10" stickybottomborder="0">
+          <tooltip>Make all invisible instances visible again</tooltip>
+          <title>Unhide All</title>
+          <event baseid="unhideall.button"/>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>

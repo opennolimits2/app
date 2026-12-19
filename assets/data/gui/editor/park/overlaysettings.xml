@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <gui version="1.0">
+    <window title="Overlay Settings" contentx="1037" contenty="599" contentwidth="378" contentheight="314" closeable="true" resizable="false" mincontentwidth="38" mincontentheight="19" moveable="true" border="true" shadow="true" centered="false">
+      <views>
+        <view type="comboboxview" x="90" y="11" w="200">
+          <tooltip>The viewport of the overlay setting</tooltip>
+          <event baseid="overlayviewport.combobox"/>
+        </view>
+        <view type="buttonview" x="70" y="45" w="60">
+          <tooltip>Clear the current setting</tooltip>
+          <title>Clear</title>
+          <event baseid="overlayclear.button"/>
+        </view>
+        <view type="buttonview" x="140" y="45" w="60">
+          <tooltip>Load a saved overlay preset</tooltip>
+          <title>Load</title>
+          <event baseid="overlayload.button"/>
+        </view>
+        <view type="buttonview" x="210" y="45" w="60">
+          <tooltip>Save the current overlay preset</tooltip>
+          <title>Save</title>
+          <event baseid="overlaysave.button"/>
+        </view>
+        <view type="buttonview" x="308" y="45" w="60" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <title>Help</title>
+          <event baseid="gui.help"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="20" y="47" w="40" h="14">
+          <title>Preset:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="false" x="70" y="85" w="263" stickyleft="true" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="70" stickyrightborder="45" stickytopborder="0" stickybottomborder="0">
+          <tooltip>The overlay image file</tooltip>
+          <event baseid="overlayimage.textfield"/>
+        </view>
+        <view type="buttonview" x="338" y="85" w="30" stickyleft="false" stickyright="true" stickytop="false" stickybottom="false" stickyleftborder="0" stickyrightborder="10" stickytopborder="0" stickybottomborder="0">
+          <tooltip>Select the overlay image file</tooltip>
+          <title>...</title>
+          <event baseid="overlaybrowseimage.button"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="21" y="87" w="39" h="14">
+          <title>Image:</title>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="110" y="115">
+          <tooltip>The center of the overlay on the X-axis</tooltip>
+          <stringvalue>0</stringvalue>
+          <event baseid="overlaycenterx.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="46" y="117" w="54" h="14">
+          <title>Center X:</title>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="175" y="117" w="23" h="14">
+          <title>Unit</title>
+          <stringvalue>Unit</stringvalue>
+          <event baseid="overlaycenterxunit.label"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="false" x="240" y="120">
+          <event baseid="test1.textfield"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="110" y="145">
+          <tooltip>The center of the overlay on the Y-axis</tooltip>
+          <stringvalue>0</stringvalue>
+          <event baseid="overlaycentery.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="48" y="147" w="52" h="14">
+          <title>Center Y:</title>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="175" y="147" w="23" h="14">
+          <title>Unit</title>
+          <stringvalue>Unit</stringvalue>
+          <event baseid="overlaycenteryunit.label"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" intmode="true" x="240" y="150">
+          <stringvalue>0</stringvalue>
+          <event baseid="test2.textfield"/>
+        </view>
+        <view type="buttonview" x="310" y="150" w="40">
+          <title>Set</title>
+          <event baseid="testset.button"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="110" y="175">
+          <tooltip>The center of the overlay on the Z-axis</tooltip>
+          <stringvalue>0</stringvalue>
+          <event baseid="overlaycenterz.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="46" y="177" w="54" h="14">
+          <title>Center Z:</title>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="175" y="177" w="23" h="14">
+          <title>Unit</title>
+          <event baseid="overlaycenterzunit.label"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="240" y="180">
+          <stringvalue>0</stringvalue>
+          <event baseid="test3.textfield"/>
+        </view>
+        <view type="buttonview" x="310" y="180" w="40">
+          <title>Get</title>
+          <event baseid="testget.button"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="110" y="205">
+          <tooltip>The size of the overlay</tooltip>
+          <stringvalue>0</stringvalue>
+          <event baseid="overlayscale.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="73" y="207" w="27" h="14">
+          <title>Size:</title>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="175" y="207" w="23" h="14">
+          <title>Unit</title>
+          <event baseid="overlayscaleunit.label"/>
+        </view>
+        <view type="sliderview" x="110" y="275" w="200">
+          <tooltip>The transparency of the overlay</tooltip>
+          <event baseid="overlaytransparency.slider"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="18" y="277" w="82" h="14">
+          <title>Transparency:</title>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="320" y="277" w="7" h="14">
+          <title>0</title>
+          <event baseid="overlaytransparency.label"/>
+        </view>
+        <view type="textfieldview" readonly="false" border="true" alignright="true" floatmode="true" x="110" y="235">
+          <tooltip>The rotation of the overlay in degrees</tooltip>
+          <stringvalue>0</stringvalue>
+          <event baseid="overlayrotation.textfield"/>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="49" y="237" w="51" h="14">
+          <title>Rotation:</title>
+        </view>
+        <view type="labelview" halign="left" valign="top" x="175" y="237" w="6" h="14">
+          <title>°</title>
+        </view>
+        <view type="labelview" halign="right" valign="top" x="20" y="12" w="62" h="14">
+          <title>View Type:</title>
+        </view>
+      </views>
+    </window>
+  </gui>
+</root>
